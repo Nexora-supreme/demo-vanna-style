@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanna Style — Frizerski salon Ludbreg (DEMO)</title>
+  <meta name="description" content="Frizerski salon Obrt Vanna Style, Koprivnička 28, Ludbreg. Šišanje, farbanje, pranje i feniranje, online rezervacija termina bez plaćanja unaprijed i poklon-bonovi.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171412'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23D6B67B' stroke-width='2'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='27' font-weight='600' fill='%23D6B67B' text-anchor='middle'%3EVS%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Diskretna DEMO oznaka -->
+  <div class="demo-bar" role="status">
+    <strong>DEMO PRIKAZ</strong>
+    Prijedlog nove web stranice za Obrt Vanna Style · Narudžbe i poklon-bonovi su demonstracijski i ne šalju stvarne e-mailove.
+  </div>
+
+  <!-- Zaglavlje -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#vrh" class="brand" aria-label="Vanna Style početna">
+        <span class="brand-name">Vanna Style</span>
+        <span class="brand-sub">Frizerski salon · Ludbreg</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Glavna navigacija">
+        <a href="#cjenik">Usluge i cjenik</a>
+        <a href="#obilazak">Video-obilazak</a>
+        <a href="#galerija">Galerija</a>
+        <a href="#poklon-bon">Poklon-bonovi</a>
+        <a href="#recenzije">Recenzije</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#rezervacija" class="btn btn-gold btn-sm header-cta">Rezerviraj termin</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Izbornik</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="vrh">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Koprivnička 28 · 42230 Ludbreg</span>
+          <h1>Kosa s kojom izlazite <em>sigurni u sebe</em>.</h1>
+          <p class="hero-lead">
+            Miran boutique frizerski salon s posvećenim osobnim pristupom. Šišanje, farbanje te pranje i feniranje — uz brzu online rezervaciju termina bez plaćanja unaprijed.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#rezervacija" class="btn btn-gold">Rezerviraj termin</a>
+            <a href="#cjenik" class="btn btn-outline-light">Pogledaj cjenik</a>
+            <a href="#obilazak" class="btn btn-outline-light">Video-obilazak</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-frame">
+            <picture>
+              <source srcset="assets/img/01-salon-pregled.webp" type="image/webp">
+              <img src="assets/img/01-salon-pregled.jpg" alt="Unutrašnjost frizerskog salona Vanna Style u Ludbregu" width="1530" height="1912" loading="eager" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="hero-badge">
+            <span class="hero-badge-title">Obrt Vanna Style</span>
+            <span class="hero-badge-sub">Koprivnička 28 · Tel. 042 810 586</span>
+          </div>
+        </div>
+
+        <div class="hero-facts">
+            <div>
+              <span class="hero-fact-label">Radno vrijeme</span>
+              <span class="hero-fact-val">Pon–Pet 09–17 · Sub 08–14</span>
+            </div>
+            <div>
+              <span class="hero-fact-label">Rezervacija</span>
+              <span class="hero-fact-val">Bez plaćanja unaprijed</span>
+            </div>
+            <div>
+              <span class="hero-fact-label">Fleksibilnost</span>
+              <span class="hero-fact-val">Termin se može izmijeniti</span>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- USLUGE I OBVEZNI RH B2C CJENIK -->
+    <section class="section" id="cjenik">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Transparentan cjenik</span>
+          <h2>Usluge i važeći cjenik salona</h2>
+          <p>
+            Sve cijene izražene su u eurima s jasnim prikazom bazne cijene na dan 10. 9. 2026. i oznakom posebnog oblika prodaje. Plaćanje se obavlja u salonu nakon usluge.
+          </p>
+        </div>
+
+        <div class="price-card">
+          <div class="price-list" role="table" aria-label="Važeći cjenik usluga Obrta Vanna Style">
+            <div class="price-row" role="row">
+              <div role="cell">
+                <h3 class="price-title">Šišanje</h3>
+                <p class="price-meta">Precizno oblikovanje prilagođeno vašoj kosi i svakodnevnom održavanju.</p>
+              </div>
+              <div role="cell">
+                <span class="price-pill">Posebni oblik prodaje: NE</span>
+              </div>
+              <div class="price-amount" role="cell">
+                <span class="price-eur">12,00 EUR</span>
+                <span class="price-base">Bazna cijena (10. 9. 2026.): 12,00 EUR</span>
+              </div>
+              <div role="cell">
+                <button type="button" class="btn btn-outline-dark btn-sm" data-select-service="sisanje">Odaberi</button>
+              </div>
+            </div>
+
+            <div class="price-row" role="row">
+              <div role="cell">
+                <h3 class="price-title">Farbanje</h3>
+                <p class="price-meta">Postojana, ujednačena boja i njega za sjaj i zdrav izgled kose.</p>
+              </div>
+              <div role="cell">
+                <span class="price-pill price-pill-promo">Posebni oblik prodaje: DA</span>
+              </div>
+              <div class="price-amount" role="cell">
+                <span class="price-eur">40,00 EUR</span>
+                <span class="price-base">Bazna cijena (10. 9. 2026.): 40,00 EUR</span>
+              </div>
+              <div role="cell">
+                <button type="button" class="btn btn-outline-dark btn-sm" data-select-service="farbanje">Odaberi</button>
+              </div>
+            </div>
+
+            <div class="price-row" role="row">
+              <div role="cell">
+                <h3 class="price-title">Pranje i feniranje</h3>
+                <p class="price-meta">Opuštajuće pranje i uredna, postojana frizura za svaki dan ili posebnu prigodu.</p>
+              </div>
+              <div role="cell">
+                <span class="price-pill">Posebni oblik prodaje: NE</span>
+              </div>
+              <div class="price-amount" role="cell">
+                <span class="price-eur">10,00 EUR</span>
+                <span class="price-base">Bazna cijena (10. 9. 2026.): 10,00 EUR</span>
+              </div>
+              <div role="cell">
+                <button type="button" class="btn btn-outline-dark btn-sm" data-select-service="pranje-feniranje">Odaberi</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="price-legal-bar">
+            <p class="price-legal-note">
+              <strong>Zakonska objava cjenika (RH):</strong> Strojno čitljiv cjenik dostupan je u UTF-8 CSV formatu (separator <code>;</code>) pod propisanim nazivom <code>64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261218_1100.csv</code>, a isti sadržaj dostupan je i na <code>/cjenik.csv</code>. Svaka izmjena cijena objavljuje se najkasnije do 11:00 sati na dan primjene, a prethodni cjenik ostaje javno dostupan 15 dana u arhivi.
+            </p>
+            <div class="price-legal-links">
+              <a href="64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261218_1100.csv" class="btn btn-dark btn-sm" download>Strojno čitljiv cjenik (.csv)</a>
+              <a href="cjenik.csv" class="btn btn-outline-dark btn-sm" download>Prečac /cjenik.csv</a>
+              <a href="arhiva/index.html" class="btn btn-outline-dark btn-sm">Arhiva cjenika (15 dana)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERAKTIVNO ONLINE NARUČIVANJE TERMINA (DEMO) -->
+    <section class="section section-soft" id="rezervacija">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Online naručivanje · DEMO</span>
+          <h2>Rezervirajte svoj termin u manje od minute</h2>
+          <p>
+            Odaberite uslugu, željeni dan i slobodan sat. Rezervacija je besplatna — ne plaća se unaprijed, a termin možete naknadno izmijeniti.
+          </p>
+        </div>
+
+        <div class="booking-shell">
+          <div class="panel">
+            <p class="step-label"><span class="step-num">1</span> Odaberite uslugu (moguća i kombinacija)</p>
+            <div class="service-options" id="booking-services"></div>
+
+            <p class="step-label"><span class="step-num">2</span> Odaberite datum i slobodan sat</p>
+            <div class="cal-head">
+              <span class="cal-month" id="cal-month"></span>
+              <div class="cal-nav">
+                <button type="button" id="cal-prev" aria-label="Prethodni mjesec">‹</button>
+                <button type="button" id="cal-next" aria-label="Sljedeći mjesec">›</button>
+              </div>
+            </div>
+
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Pon</span><span>Uto</span><span>Sri</span><span>Čet</span><span>Pet</span><span>Sub</span><span>Ned</span>
+            </div>
+            <div class="cal-days" id="cal-days"></div>
+            <div class="cal-legend">
+              <span>Pon–Pet: 09:00–17:00</span>
+              <span>Sub: 08:00–14:00</span>
+              <span>Nedjelja: zatvoreno</span>
+            </div>
+
+            <div class="slots-wrap">
+              <p class="step-label" style="margin-bottom:0.65rem;">Slobodni termini za <span id="slots-date-label"></span></p>
+              <div class="slots-grid" id="slots-grid"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <p class="step-label"><span class="step-num">3</span> Sažetak i potvrda (DEMO)</p>
+
+            <div class="edit-notice" id="edit-notice" hidden></div>
+
+            <form id="booking-form" novalidate>
+              <div class="booking-summary-box">
+                <div class="summary-row"><span>Usluge</span><strong id="sum-services">Šišanje</strong></div>
+                <div class="summary-row"><span>Datum</span><strong id="sum-date">—</strong></div>
+                <div class="summary-row"><span>Vrijeme</span><strong id="sum-slot">—</strong></div>
+                <div class="summary-row total"><span>Ukupno (plaćanje u salonu)</span><span id="sum-total">12,00 EUR</span></div>
+              </div>
+
+              <div class="field">
+                <label for="book-name">Ime i prezime (opcionalno u demou)</label>
+                <input type="text" id="book-name" name="name" autocomplete="name" placeholder="npr. Ana Kovač">
+              </div>
+
+              <div class="field">
+                <label for="book-contact">Telefon ili e-mail (opcionalno u demou)</label>
+                <input type="text" id="book-contact" name="contact" placeholder="Za podsjetnik na termin u live verziji">
+              </div>
+
+              <div class="field">
+                <label for="book-note">Napomena (opcionalno)</label>
+                <input type="text" id="book-note" name="note" placeholder="npr. željena nijansa ili duljina kose">
+              </div>
+
+              <ul class="rules-list">
+                <li>Ne plaća se unaprijed pri rezervaciji.</li>
+                <li>Termin se može izmijeniti prema dogovoru.</li>
+                <li>DEMO način: ne šalju se stvarni e-mailovi ni poruke.</li>
+              </ul>
+
+              <p class="error-msg" id="booking-error" role="alert"></p>
+
+              <button type="submit" class="btn btn-dark" style="width:100%;">Potvrdi termin (DEMO)</button>
+              <p style="font-size:0.78rem;color:var(--muted);margin:0.75rem 0 0;text-align:center;">
+                Rezervacijom prihvaćate <button type="button" data-open-modal="modal-terms" style="background:none;border:none;padding:0;color:var(--gold-text);font-weight:700;cursor:pointer;text-decoration:underline;">Opće uvjete rezervacije (demo)</button>.
+              </p>
+            </form>
+
+            <div id="booking-confirm" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO-OBILAZAK SALONA (probni kadar) -->
+    <section class="section section-dark" id="obilazak">
+      <div class="container video-showcase">
+        <div>
+          <span class="section-eyebrow">Video-obilazak salona</span>
+          <span class="video-badge">PROBNI VIDEO-KADAR (5 s)</span>
+          <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.6vw,3.1rem);font-weight:500;line-height:1.08;margin:0 0 1rem;">
+            Zavirite u salon prije prvog dolaska
+          </h2>
+          <p style="color:var(--light-muted);margin:0 0 1.5rem;">
+            Prikazan je kratki probni kadar (5 s) koji vodi od vanjskog ulaza na Koprivničkoj 28 prema unutrašnjosti salona Vanna Style. Puni 1080p video-obilazak salona još je u izradi i bit će ugrađen čim bude gotov.
+          </p>
+          <a href="#rezervacija" class="btn btn-gold">Rezerviraj termin</a>
+        </div>
+
+        <div class="video-card">
+          <video id="tour-video" controls playsinline preload="metadata" poster="assets/img/07-salon-vanjski-ulaz.webp">
+            <source src="assets/video/vanna-style-obilazak.mp4" type="video/mp4">
+            Vaš preglednik ne podržava reprodukciju HTML5 videa.
+          </video>
+          <div class="video-caption">
+            <span>Vanna Style · Probni kadar ulaza (5 s)</span>
+            <span>Koprivnička 28, Ludbreg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIJA SVIH 7 FOTOGRAFIJA -->
+    <section class="section" id="galerija">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Stvaran prostor salona</span>
+          <h2>Galerija salona Vanna Style</h2>
+          <p>
+            Svih sedam kadrova prostora u punom 4:5 formatu. Kliknite bilo koju fotografiju za uvećani pregled.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item" data-gallery-idx="0" tabindex="0" role="button" aria-label="Uvećaj fotografiju: Pregled salona">
+            <div class="gallery-media">
+              <picture>
+                <source srcset="assets/img/01-salon-pregled.webp" type="image/webp">
+                <img src="assets/img/01-salon-pregled.jpg" alt="Najširi pregled unutrašnjosti salona Vanna Style" width="1530" height="1912" loading="lazy">
+              </picture>
+            </div>
+            <figcaption>
+              <div><strong>Pregled salona</strong>Radna mjesta, recepcija i zona pranja</div>
+              <span class="gallery-zoom-hint">Uvećaj</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-gallery-idx="1" tabindex="0" role="button" aria-label="Uvećaj fotografiju: Lijeva radna zona">
+            <div class="gallery-media">
+              <picture>
+                <source srcset="assets/img/02-salon-radna-mjesta.webp" type="image/webp">
+                <img src="assets/img/02-salon-radna-mjesta.jpg" alt="Lijeva radna zona s ogledalom i frizerskom stolicom" width="1530" height="1912" loading="lazy">
+              </picture>
+            </div>
+            <figcaption>
+              <div><strong>Lijeva radna zona</strong>Ogledalo, radna ploha i stolica</div>
+              <span class="gallery-zoom-hint">Uvećaj</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-gallery-idx="2" tabindex="0" role="button" aria-label="Uvećaj fotografiju: Radna mjesta uz prozor">
+            <div class="gallery-media">
+              <picture>
+                <source srcset="assets/img/03-salon-stolice-prozor.webp" type="image/webp">
+                <img src="assets/img/03-salon-stolice-prozor.jpg" alt="Desna strana salona uz prozor s dnevnim svjetlom" width="1530" height="1912" loading="lazy">
+              </picture>
+            </div>
+            <figcaption>
+              <div><strong>Radna mjesta uz prozor</strong>Prirodno dnevno svjetlo</div>
+              <span class="gallery-zoom-hint">Uvećaj</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-gallery-idx="3" tabindex="0" role="button" aria-label="Uvećaj fotografiju: Zona za pranje kose">
+            <div class="gallery-media">
+              <picture>
+                <source srcset="assets/img/04-salon-pranje-kose.webp" type="image/webp">
+                <img src="assets/img/04-salon-pranje-kose.jpg" alt="Zona za pranje i njegu kose u salonu Vanna Style" width="1530" height="1912" loading="lazy">
+              </picture>
+            </div>
+            <figcaption>
+              <div><strong>Zona za pranje kose</strong>Miran kutak za njegu i opuštanje</div>
+              <span class="gallery-zoom-hint">Uvećaj</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-gallery-idx="4" tabindex="0" role="button" aria-label="Uvećaj fotografiju: Recepcija i pult">
+            <div class="gallery-media">
+              <picture>
+                <source srcset="assets/img/05-salon-recepcija.webp" type="image/webp">
+                <img src="assets/img/05-salon-recepcija.jpg" alt="Recepcija i pult frizerskog salona Vanna Style" width="1530" height="1912" loading="lazy">
+              </picture>
+            </div>
+            <figcaption>
+              <div><strong>Recepcija i pult</strong>Doček gostiju i dogovor termina</div>
+              <span class="gallery-zoom-hint">Uvećaj</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-gallery-idx="5" tabindex="0" role="button" aria-label="Uvećaj fotografiju: Dolazak u salon">
+            <div class="gallery-media">
+              <picture>
+                <source srcset="assets/img/06-salon-dolazak-ulaz.webp" type="image/webp">
+                <img src="assets/img/06-salon-dolazak-ulaz.jpg" alt="Pogled pri ulasku u frizerski salon Vanna Style" width="1530" height="1912" loading="lazy">
+              </picture>
+            </div>
+            <figcaption>
+              <div><strong>Dolazak u salon</strong>Topao i uredan prvi dojam</div>
+              <span class="gallery-zoom-hint">Uvećaj</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-gallery-idx="6" tabindex="0" role="button" aria-label="Uvećaj fotografiju: Vanjski ulaz">
+            <div class="gallery-media">
+              <picture>
+                <source srcset="assets/img/07-salon-vanjski-ulaz.webp" type="image/webp">
+                <img src="assets/img/07-salon-vanjski-ulaz.jpg" alt="Vanjski ulaz u salon Vanna Style na adresi Koprivnička 28, Ludbreg" width="1530" height="1912" loading="lazy">
+              </picture>
+            </div>
+            <figcaption>
+              <div><strong>Vanjski ulaz</strong>Koprivnička 28, 42230 Ludbreg</div>
+              <span class="gallery-zoom-hint">Uvećaj</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- POKLON-BONOVI (DEMO) -->
+    <section class="section section-soft" id="poklon-bon">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Poklon-bonovi · DEMO</span>
+          <h2>Poklonite trenutak pažnje dragoj osobi</h2>
+          <p>
+            Odaberite uslugu ili komplet i odmah pogledajte kako izgleda vaš personalizirani poklon-bon salona Vanna Style.
+          </p>
+        </div>
+
+        <div class="voucher-grid">
+          <form class="panel" id="voucher-form" novalidate>
+            <div class="field">
+              <label for="voucher-service">Odaberite uslugu ili komplet</label>
+              <select id="voucher-service">
+                <option value="v-sisanje">Šišanje — 12,00 EUR</option>
+                <option value="v-farbanje" selected>Farbanje — 40,00 EUR</option>
+                <option value="v-feniranje">Pranje i feniranje — 10,00 EUR</option>
+                <option value="v-komplet-1">Šišanje + Pranje i feniranje — 22,00 EUR</option>
+                <option value="v-komplet-2">Farbanje + Šišanje + Pranje i feniranje — 62,00 EUR</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="voucher-to">Ime primatelja</label>
+              <input type="text" id="voucher-to" placeholder="npr. Maja Novak">
+            </div>
+
+            <div class="field">
+              <label for="voucher-from">Od koga je poklon (opcionalno)</label>
+              <input type="text" id="voucher-from" placeholder="npr. Od obitelji">
+            </div>
+
+            <div class="field">
+              <label for="voucher-msg">Kratka posveta (opcionalno)</label>
+              <textarea id="voucher-msg" rows="2" placeholder="Sretan rođendan! Uživaj u vremenu za sebe."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-dark" style="width:100%;">Naruči poklon-bon (DEMO)</button>
+            <div id="voucher-confirm" hidden></div>
+          </form>
+
+          <div class="voucher-preview" aria-live="polite">
+            <div class="voucher-top">
+              <div>
+                <span class="voucher-label">Poklon-bon · Vanna Style</span>
+                <div style="font-size:0.78rem;color:var(--light-muted);margin-top:0.2rem;">Koprivnička 28, Ludbreg</div>
+              </div>
+              <div class="voucher-monogram" aria-hidden="true">VS</div>
+            </div>
+
+            <div class="voucher-body">
+              <span class="voucher-for">Za</span>
+              <div class="voucher-recipient" id="vp-recipient">Ime drage osobe</div>
+              <div class="voucher-service" id="vp-service">Farbanje</div>
+              <p class="voucher-message" id="vp-msg">„Malo vremena samo za tebe u salonu Vanna Style.“</p>
+            </div>
+
+            <div class="voucher-foot">
+              <div>
+                <div id="vp-from">Vanna Style · Ludbreg</div>
+                <div>Rezervacija termina: 042 810 586</div>
+              </div>
+              <div class="voucher-price-tag" id="vp-price">40,00 EUR</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOOGLE RECENZIJE (0 IZMIŠLJENIH RECENZIJA) -->
+    <section class="section" id="recenzije">
+      <div class="container">
+        <div class="reviews-card">
+          <div>
+            <span class="section-eyebrow">Iskustva klijenata</span>
+            <h2 style="font-family:var(--font-serif);font-size:clamp(1.9rem,3.2vw,2.65rem);font-weight:500;line-height:1.1;margin:0 0 0.75rem;">
+              Pročitajte ili ostavite Google recenziju
+            </h2>
+            <p style="color:var(--muted);margin:0;">
+              Najbolja preporuka su stvarni dojmovi naših klijenata. Posjetite profil salona Vanna Style na Google Kartama za pregled postojećih recenzija ili podijelite svoje iskustvo nakon posjeta.
+            </p>
+            <p class="reviews-note">
+              <strong>Napomena o autentičnosti recenzija (ZZP čl. 36. st. 5. t. 3.):</strong> U ovom demo prikazu ne prikazuju se izmišljene recenzije. U produkcijskoj verziji stranice automatski se povezuju isključivo stvarne, neizmijenjene recenzije objavljene putem Google profila salona.
+            </p>
+          </div>
+          <div class="reviews-action">
+            <a href="https://www.google.com/maps/search/?api=1&query=Vanna+Style+Koprivni%C4%8Dka+28+Ludbreg" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+              Otvori Google recenzije
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- KONTAKT I ZAKONSKO PODNOŽJE -->
+  <footer class="section section-dark" id="kontakt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Kontakt i dolazak</span>
+        <h2>Posjetite nas u Ludbregu</h2>
+        <p>Za pitanja, dogovor termina telefonom ili preuzimanje poklon-bona stojimo vam na raspolaganju.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Adresa</h3>
+          <p>Koprivnička 28, 42230 Ludbreg</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Koprivni%C4%8Dka+28+42230+Ludbreg" target="_blank" rel="noopener noreferrer" style="color:var(--gold);margin-top:0.5rem;">Otvori na Google Kartama →</a>
+        </div>
+
+        <div class="contact-card">
+          <h3>Telefon i e-mail</h3>
+          <a href="tel:+38542810586">Fiksni: 042 810 586</a>
+          <a href="tel:+385956580070">Mobitel: +385 95 658 0070</a>
+          <a href="mailto:hrescivana@gmail.com">hrescivana@gmail.com</a>
+        </div>
+
+        <div class="contact-card">
+          <h3>Radno vrijeme</h3>
+          <p>Ponedjeljak – Petak: 09:00 – 17:00</p>
+          <p>Subota: 08:00 – 14:00</p>
+          <p>Nedjelja: zatvoreno</p>
+        </div>
+      </div>
+
+      <div class="legal-footer">
+        <div>
+          <h4>Zakonski podaci obrta</h4>
+          <p><strong>Obrt Vanna Style</strong>, vl. Ivana Hrešć</p>
+          <p>Sjedište: Koprivnička 28, 42230 Ludbreg, Hrvatska</p>
+          <p>OIB: 64885821404 · MBO / Obrtni registar: 97380342</p>
+          <p>E-mail: <a href="mailto:hrescivana@gmail.com" style="text-decoration:underline;">hrescivana@gmail.com</a> · Tel: 042 810 586 / +385 95 658 0070</p>
+          <div class="legal-links">
+            <button type="button" class="link-btn" data-open-modal="modal-terms">Opći uvjeti rezervacije (demo)</button>
+            <button type="button" class="link-btn" data-open-modal="modal-privacy">Politika privatnosti i kolačići</button>
+            <a href="64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261218_1100.csv" class="link-btn" download>Cjenik (.csv)</a>
+            <a href="cjenik.csv" class="link-btn" download>/cjenik.csv</a>
+            <a href="arhiva/index.html" class="link-btn">Arhiva cjenika</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Pisani prigovor potrošača (ZZP čl. 10.)</h4>
+          <p>
+            Potrošači mogu podnijeti pisani prigovor osobno u poslovnim prostorijama salona (Koprivnička 28, 42230 Ludbreg), poštom na istu adresu ili putem elektroničke pošte na <a href="mailto:hrescivana@gmail.com" style="text-decoration:underline;">hrescivana@gmail.com</a>.
+          </p>
+          <p>
+            Obrt Vanna Style <strong>bez odgađanja pisano potvrđuje primitak prigovora</strong> (e-mailom ili u pisanom obliku) te na svaki zaprimljeni pisani prigovor odgovara u pisanom obliku najkasnije u roku od <strong>15 dana</strong> od dana zaprimanja prigovora.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Obrt Vanna Style · DEMO prikaz web stranice</span>
+        <span>Stranica koristi isključivo tehnički nužne kolačiće (bez analitičkih i marketinških kolačića).</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="modal-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="Pregled fotografije salona">
+    <div class="lightbox-dialog">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="Zatvori pregled">×</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="assets/img/01-salon-pregled.webp" alt="Pregled salona Vanna Style">
+      </div>
+      <div class="lightbox-bar">
+        <span class="lightbox-cap" id="lightbox-cap"></span>
+        <div class="lightbox-nav">
+          <button type="button" class="link-btn" id="lightbox-prev" aria-label="Prethodna fotografija">←</button>
+          <button type="button" class="link-btn" id="lightbox-next" aria-label="Sljedeća fotografija">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: OPĆI UVJETI REZERVACIJE (DEMO) -->
+  <div class="modal-backdrop" id="modal-terms" role="dialog" aria-modal="true" aria-labelledby="modal-terms-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Zatvori">×</button>
+      <h3 id="modal-terms-title">Opći uvjeti rezervacije termina (DEMO)</h3>
+      <p><em>Napomena: Ovo je prijedlog teksta općih uvjeta rezervacije u DEMO verziji — prije javne objave potrebna je završna potvrda vlasnice obrta.</em></p>
+
+      <h4>1. Pružatelj usluga</h4>
+      <p>Obrt Vanna Style, vl. Ivana Hrešć, Koprivnička 28, 42230 Ludbreg, OIB: 64885821404, MBO: 97380342, tel. 042 810 586 / +385 95 658 0070, e-mail: hrescivana@gmail.com.</p>
+
+      <h4>2. Rezervacija termina i plaćanje</h4>
+      <p>Online rezervacija termina je besplatna i ne zahtijeva plaćanje unaprijed. Sve usluge plaćaju se izravno u salonu prema važećem cjeniku objavljenom na stranici i u poslovnom prostoru.</p>
+
+      <h4>3. Izmjena i otkazivanje termina</h4>
+      <p>Rezervirani termin može se izmijeniti ili otkazati pravodobnom javom salonu putem telefona ili e-pošte kako bi termin mogao biti ponuđen drugim klijentima.</p>
+
+      <h4>4. Poklon-bonovi</h4>
+      <p>Poklon-bonovi mogu se iskoristiti za odabranu uslugu u salonu uz prethodnu rezervaciju termina. U ovom DEMO prikazu narudžba poklon-bona služi isključivo za testiranje prikaza.</p>
+
+      <h4>5. Pisani prigovori</h4>
+      <p>Pisani prigovori podnose se osobno u salonu, poštom na Koprivnička 28, 42230 Ludbreg ili e-poštom na hrescivana@gmail.com. Obrt Vanna Style bez odgađanja pisano potvrđuje primitak prigovora (e-mailom ili u pisanom obliku) te na prigovor odgovara u pisanom obliku najkasnije u roku od 15 dana od dana zaprimanja.</p>
+    </div>
+  </div>
+
+  <!-- MODAL: POLITIKA PRIVATNOSTI I KOLAČIĆI -->
+  <div class="modal-backdrop" id="modal-privacy" role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Zatvori">×</button>
+      <h3 id="modal-privacy-title">Politika privatnosti i kolačići (GDPR)</h3>
+      <p><em>Napomena: Prijedlog teksta za DEMO prikaz — prije produkcijske objave potvrditi s vlasnicom i po potrebi stručnom osobom.</em></p>
+
+      <h4>1. Voditelj obrade</h4>
+      <p>Obrt Vanna Style, vl. Ivana Hrešć, Koprivnička 28, 42230 Ludbreg, OIB: 64885821404. Kontakt za zaštitu osobnih podataka: hrescivana@gmail.com.</p>
+
+      <h4>2. Svrha i opseg obrade podataka</h4>
+      <p>U ovom DEMO prikazu podaci uneseni u obrasce za rezervaciju i poklon-bonove ostaju isključivo u vašem pregledniku i ne šalju se na vanjske poslužitelje. U produkcijskoj verziji podaci (ime, kontakt, odabrani termin) obrađuju se isključivo radi ugovaranja i potvrde frizerskog termina.</p>
+
+      <h4>3. Pravna osnova obrade (čl. 6. st. 1. GDPR-a)</h4>
+      <ul>
+        <li><strong>Izvršenje ugovora</strong> (čl. 6. st. 1. t. b): obrada podataka potrebna za rezervaciju, izmjenu i potvrdu termina te za poklon-bonove.</li>
+        <li><strong>Zakonska obveza</strong> (čl. 6. st. 1. t. c): obrada podataka pri zaprimanju i rješavanju pisanih prigovora potrošača (ZZP čl. 10.).</li>
+        <li><strong>Legitimni interes</strong> (čl. 6. st. 1. t. f): zaštita prava obrta u slučaju spora te osiguranje sigurnog i ispravnog rada stranice.</li>
+      </ul>
+
+      <h4>4. Rokovi čuvanja podataka</h4>
+      <ul>
+        <li><strong>Podaci za rezervaciju termina:</strong> čuvaju se do izvršenja termina ili njegova otkazivanja, a najdulje koliko je potrebno za dogovor s klijentom.</li>
+        <li><strong>Pisani prigovori potrošača:</strong> čuvaju se najmanje 1 godinu od dana zaprimanja pisanog prigovora, u skladu sa Zakonom o zaštiti potrošača.</li>
+        <li>Podaci koji se moraju čuvati zbog drugih zakonskih obveza (npr. računovodstvenih) čuvaju se u rokovima propisanima tim propisima.</li>
+      </ul>
+
+      <h4>5. Kolačići (bez bannera za privolu)</h4>
+      <p>Ova mrežna stranica koristi <strong>isključivo tehnički nužne kolačiće</strong> (bez analitičkih, marketinških ili oglašivačkih kolačića trećih strana), stoga nije potreban skočni prozor za privolu kolačića. Slova (fontovi) poslužuju se lokalno s ove stranice, bez učitavanja s vanjskih poslužitelja.</p>
+
+      <h4>6. Prava ispitanika</h4>
+      <p>Imate pravo na pristup, ispravak, brisanje, ograničenje obrade i prigovor na obradu svojih osobnih podataka javljanjem na hrescivana@gmail.com, kao i pravo podnijeti pritužbu Agenciji za zaštitu osobnih podataka (AZOP).</p>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

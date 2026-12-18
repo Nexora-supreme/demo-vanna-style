@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171412'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23D6B67B' stroke-width='2'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='27' font-weight='600' fill='%23D6B67B' text-anchor='middle'%3EVS%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <title>Arhiva cjenika — Obrt Vanna Style (DEMO)</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --ink: #1A1614;
+      --muted: #4E4640;
+      --accent: #7B5C28;
+      --border: #E4DACB;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 2rem 1.25rem;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      font-weight: 500;
+      margin: 0 0 0.75rem;
+    }
+    p { color: var(--muted); margin: 0 0 1.25rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    a.btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      background: var(--ink);
+      color: #FAF7F2;
+      text-decoration: none;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-right: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    a.btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">DEMO PRIKAZ · Arhiva cjenika (15 dana)</span>
+    <h1>Arhiva cjenika — Obrt Vanna Style</h1>
+    <p>
+      U skladu sa Zakonom o zaštiti potrošača i Pravilnikom o načinu objave cjenika, svaka izmjena cijena
+      objavljuje se najkasnije do 11:00 sati na dan primjene, a prethodni važeći cjenik ostaje javno dostupan
+      najmanje 15 dana u ovoj arhivi.
+    </p>
+
+    <div class="card">
+      <strong>Trenutno važeći cjenik (od 18. 12. 2026.)</strong>
+      <table>
+        <thead>
+          <tr>
+            <th>Usluga</th>
+            <th>Cijena</th>
+            <th>Posebni oblik prodaje</th>
+            <th>Bazna cijena (10. 9. 2026.)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Šišanje</td><td>12,00 EUR</td><td>NE</td><td>12,00 EUR</td></tr>
+          <tr><td>Farbanje</td><td>40,00 EUR</td><td>DA</td><td>40,00 EUR</td></tr>
+          <tr><td>Pranje i feniranje</td><td>10,00 EUR</td><td>NE</td><td>10,00 EUR</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 1rem;">
+        <a class="btn" href="../64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261218_1100.csv" download>Strojno čitljiv cjenik (.csv)</a>
+        <a class="btn btn-outline" href="../cjenik.csv" download>Prečac /cjenik.csv</a>
+        <a class="btn btn-outline" href="../index.html">Povratak na stranicu salona</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>Prethodni cjenici (15-dnevna arhiva)</strong>
+      <p style="margin-top: 0.5rem; margin-bottom: 0;">
+        U ovom DEMO prikazu još nije bilo izmjena cjenika. Prilikom svake buduće izmjene cijena, prethodna
+        UTF-8 CSV datoteka s datumom važenja bit će automatski navedena ovdje i javno dostupna 15 dana.
+      </p>
+    </div>
+
+    <p style="font-size: 0.85rem;">
+      Obrt Vanna Style, vl. Ivana Hrešć · OIB: 64885821404 · MBO: 97380342 · Koprivnička 28, 42230 Ludbreg
+    </p>
+  </div>
+</body>
+</html>

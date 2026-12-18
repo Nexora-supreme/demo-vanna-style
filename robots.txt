@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Allow: /cjenik.csv
+Allow: /64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261218_1100.csv
+Allow: /arhiva/
