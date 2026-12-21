@@ -1,63 +1,22 @@
 (() => {
   "use strict";
 
-  const SERVICES = [
-    { id: "sisanje", name: "Šišanje", price: 12, promo: "NE", basePrice: 12 },
-    { id: "farbanje", name: "Farbanje", price: 40, promo: "DA", basePrice: 40 },
-    { id: "pranje-feniranje", name: "Pranje i feniranje", price: 10, promo: "NE", basePrice: 10 },
-  ];
-
   const VOUCHER_OPTIONS = [
-    { id: "v-sisanje", label: "Šišanje", price: 12 },
-    { id: "v-farbanje", label: "Farbanje", price: 40 },
-    { id: "v-feniranje", label: "Pranje i feniranje", price: 10 },
-    { id: "v-komplet-1", label: "Šišanje + Pranje i feniranje", price: 22 },
-    { id: "v-komplet-2", label: "Farbanje + Šišanje + Pranje i feniranje", price: 62 },
+    { id: "v-sisanje", label: "Šišanje (pranje)", price: 15 },
+    { id: "v-frizura", label: "Frizura, pranje, (šišanje)", price: 20 },
+    { id: "v-bojanje", label: "Bojanje, (šišanje), frizura, njega", price: 60 },
+    { id: "v-pramenovi", label: "Dvije vrste pramenova, (šišanje), frizura", price: 65 },
+    { id: "v-minival", label: "Minival, frizura, (šišanje)", price: 60 },
   ];
 
   const GALLERY_ITEMS = [
-    {
-      src: "assets/img/01-salon-pregled.webp",
-      fallback: "assets/img/01-salon-pregled.jpg",
-      title: "Pregled salona",
-      desc: "Svijetao, miran prostor s radnim mjestima, recepcijom i zonom pranja.",
-    },
-    {
-      src: "assets/img/02-salon-radna-mjesta.webp",
-      fallback: "assets/img/02-salon-radna-mjesta.jpg",
-      title: "Lijeva radna zona",
-      desc: "Ogledalo, uredna radna ploha i udobna frizerska stolica.",
-    },
-    {
-      src: "assets/img/03-salon-stolice-prozor.webp",
-      fallback: "assets/img/03-salon-stolice-prozor.jpg",
-      title: "Radna mjesta uz prozor",
-      desc: "Prirodno dnevno svjetlo za precizno nijansiranje i završni izgled kose.",
-    },
-    {
-      src: "assets/img/04-salon-pranje-kose.webp",
-      fallback: "assets/img/04-salon-pranje-kose.jpg",
-      title: "Zona za pranje kose",
-      desc: "Odvojen kutak za opuštanje, pranje i njegu kose.",
-    },
-    {
-      src: "assets/img/05-salon-recepcija.webp",
-      fallback: "assets/img/05-salon-recepcija.jpg",
-      title: "Recepcija i pult",
-      desc: "Doček gostiju, savjetovanje i preuzimanje poklon-bonova.",
-    },
-    {
-      src: "assets/img/06-salon-dolazak-ulaz.webp",
-      fallback: "assets/img/06-salon-dolazak-ulaz.jpg",
-      title: "Dolazak u salon",
-      desc: "Pogled pri ulasku — topao i uredan ambijent od prvog koraka.",
-    },
-    {
-      src: "assets/img/07-salon-vanjski-ulaz.webp",
-      fallback: "assets/img/07-salon-vanjski-ulaz.jpg",
-      title: "Vanjski ulaz",
-      desc: "Koprivnička 28, 42230 Ludbreg — jednostavan dolazak i jasan ulaz.",
-    },
+    { src: "assets/img/01-salon-pregled.webp", title: "Pregled salona", desc: "Svijetao, miran prostor s radnim mjestima, recepcijom i zonom pranja." },
+    { src: "assets/img/02-salon-radna-mjesta.webp", title: "Lijeva radna zona", desc: "Ogledalo, uredna radna ploha i udobna frizerska stolica." },
+    { src: "assets/img/03-salon-stolice-prozor.webp", title: "Radna mjesta uz prozor", desc: "Prirodno dnevno svjetlo za precizno nijansiranje i završni izgled kose." },
+    { src: "assets/img/04-salon-pranje-kose.webp", title: "Zona za pranje kose", desc: "Odvojen kutak za opuštanje, pranje i njegu kose." },
+    { src: "assets/img/05-salon-recepcija.webp", title: "Recepcija i pult", desc: "Doček gostiju, savjetovanje i preuzimanje poklon-bonova." },
+    { src: "assets/img/06-salon-dolazak-ulaz.webp", title: "Dolazak u salon", desc: "Pogled pri ulasku — topao i uredan ambijent od prvog koraka." },
+    { src: "assets/img/07-salon-vanjski-ulaz.webp", title: "Vanjski ulaz", desc: "Koprivnička 28, 42230 Ludbreg — jednostavan dolazak i jasan ulaz." },
   ];
 
   const MONTHS_HR = [
@@ -65,13 +24,14 @@
     "srpanj", "kolovoz", "rujan", "listopad", "studeni", "prosinac",
   ];
 
-  const formatEur = (n) => n.toFixed(2).replace(".", ",") + " EUR";
-
-  const formatDateHr = (dateObj) => {
-    const d = String(dateObj.getDate()).padStart(2, "0");
-    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-    const y = dateObj.getFullYear();
-    return d + ". " + m + ". " + y + ".";
+  const formatEur = (n) => Number(n).toFixed(2).replace(".", ",") + " EUR";
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const toISO = (d) => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  const formatDateHr = (d) => pad2(d.getDate()) + ". " + pad2(d.getMonth() + 1) + ". " + d.getFullYear() + ".";
+  const minToTime = (m) => pad2(Math.floor(m / 60)) + ":" + pad2(m % 60);
+  const parseISO = (iso) => {
+    const p = iso.split("-").map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
   };
 
   /* Mobile Menu */
@@ -90,388 +50,89 @@
     });
   }
 
-  /* Booking State */
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const findNextOpenDay = (start) => {
-    const d = new Date(start);
-    d.setDate(d.getDate() + 1);
-    while (d.getDay() === 0) {
-      d.setDate(d.getDate() + 1);
+  /* Deterministic inline SVG QR code (0 external requests) */
+  const buildQrSvg = (seedStr) => {
+    const size = 21;
+    const grid = Array.from({ length: size }, () => Array(size).fill(false));
+    const drawFinder = (r0, c0) => {
+      for (let r = 0; r < 7; r++) {
+        for (let c = 0; c < 7; c++) {
+          const border = r === 0 || r === 6 || c === 0 || c === 6;
+          const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+          grid[r0 + r][c0 + c] = border || inner;
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+    let h = 2166136261;
+    for (let i = 0; i < seedStr.length; i++) {
+      h ^= seedStr.charCodeAt(i);
+      h = Math.imul(h, 16777619);
     }
-    return d;
-  };
-
-  const state = {
-    selectedServices: new Set(["sisanje"]),
-    viewYear: today.getFullYear(),
-    viewMonth: today.getMonth(),
-    selectedDate: findNextOpenDay(today),
-    selectedSlot: null,
-    activeBooking: null,
-    editingCode: null,
-  };
-
-  // Ensure initial calendar month matches selectedDate
-  state.viewYear = state.selectedDate.getFullYear();
-  state.viewMonth = state.selectedDate.getMonth();
-
-  const serviceListEl = document.getElementById("booking-services");
-  const calMonthEl = document.getElementById("cal-month");
-  const calDaysEl = document.getElementById("cal-days");
-  const calPrevBtn = document.getElementById("cal-prev");
-  const calNextBtn = document.getElementById("cal-next");
-  const slotsGridEl = document.getElementById("slots-grid");
-  const slotsDateLabelEl = document.getElementById("slots-date-label");
-  const sumServicesEl = document.getElementById("sum-services");
-  const sumDateEl = document.getElementById("sum-date");
-  const sumSlotEl = document.getElementById("sum-slot");
-  const sumTotalEl = document.getElementById("sum-total");
-  const bookingFormEl = document.getElementById("booking-form");
-  const bookingErrorEl = document.getElementById("booking-error");
-  const bookingConfirmEl = document.getElementById("booking-confirm");
-  const editNoticeEl = document.getElementById("edit-notice");
-
-  const BOOKED_KEY = "vanna-style-demo-rezervirani-termini";
-  const slotKey = (dateObj, time) => {
-    const y = dateObj.getFullYear();
-    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-    const d = String(dateObj.getDate()).padStart(2, "0");
-    return y + "-" + m + "-" + d + "_" + time;
-  };
-  const loadBooked = () => {
-    try {
-      const raw = window.sessionStorage.getItem(BOOKED_KEY);
-      const arr = raw ? JSON.parse(raw) : [];
-      return new Set(Array.isArray(arr) ? arr : []);
-    } catch (e) {
-      return new Set();
-    }
-  };
-  const bookedSlots = loadBooked();
-  const saveBooked = () => {
-    try { window.sessionStorage.setItem(BOOKED_KEY, JSON.stringify(Array.from(bookedSlots))); } catch (e) {}
-  };
-  const isBooked = (dateObj, time) => bookedSlots.has(slotKey(dateObj, time));
-  const releaseBooking = (booking) => {
-    if (booking && booking.key) {
-      bookedSlots.delete(booking.key);
-      saveBooked();
-    }
-  };
-
-  const getSlotsForDate = (dateObj) => {
-    const dow = dateObj.getDay();
-    if (dow === 0) return [];
-    const hours = dow === 6
-      ? ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00"]
-      : ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"];
-    const seed = dateObj.getDate() + dateObj.getMonth() * 7;
-    const busyIdx1 = seed % hours.length;
-    const busyIdx2 = (seed + 3) % hours.length;
-    return hours.map((time, idx) => ({
-      time,
-      busy: idx === busyIdx1 || idx === busyIdx2 || isBooked(dateObj, time),
-    }));
-  };
-
-  const pickFirstFreeSlot = (dateObj) => {
-    const slots = getSlotsForDate(dateObj);
-    const free = slots.find((s) => !s.busy);
-    return free ? free.time : null;
-  };
-
-  state.selectedSlot = pickFirstFreeSlot(state.selectedDate);
-
-  const renderServices = () => {
-    if (!serviceListEl) return;
-    serviceListEl.innerHTML = "";
-    SERVICES.forEach((srv) => {
-      const selected = state.selectedServices.has(srv.id);
-      const label = document.createElement("label");
-      label.className = "service-chip" + (selected ? " selected" : "");
-      label.innerHTML =
-        '<input type="checkbox" value="' + srv.id + '"' + (selected ? " checked" : "") + ">" +
-        '<span class="service-chip-name">' + srv.name + "</span>" +
-        '<span class="service-chip-price">' + formatEur(srv.price) + "</span>";
-      const input = label.querySelector("input");
-      input.addEventListener("change", () => {
-        if (input.checked) {
-          state.selectedServices.add(srv.id);
+    const isReserved = (r, c) =>
+      (r < 8 && c < 8) || (r < 8 && c >= size - 8) || (r >= size - 8 && c < 8);
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (isReserved(r, c)) continue;
+        if (r === 6 || c === 6) {
+          grid[r][c] = (r + c) % 2 === 0;
         } else {
-          state.selectedServices.delete(srv.id);
+          h = Math.imul(h ^ (r * 31 + c * 17), 16777619);
+          grid[r][c] = ((h >>> 24) & 1) === 1;
         }
-        renderServices();
-        renderSummary();
-      });
-      serviceListEl.appendChild(label);
-    });
-  };
-
-  const renderCalendar = () => {
-    if (!calDaysEl || !calMonthEl) return;
-    calMonthEl.textContent = MONTHS_HR[state.viewMonth] + " " + state.viewYear + ".";
-
-    const isCurrentMonth =
-      state.viewYear === today.getFullYear() && state.viewMonth === today.getMonth();
-    const maxDate = new Date(today.getFullYear(), today.getMonth() + 2, 1);
-    const isMaxMonth =
-      state.viewYear === maxDate.getFullYear() && state.viewMonth === maxDate.getMonth();
-
-    if (calPrevBtn) calPrevBtn.disabled = isCurrentMonth;
-    if (calNextBtn) calNextBtn.disabled = isMaxMonth;
-
-    calDaysEl.innerHTML = "";
-    const firstOfMonth = new Date(state.viewYear, state.viewMonth, 1);
-    const startOffset = (firstOfMonth.getDay() + 6) % 7; // Monday = 0
-    const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
-
-    for (let i = 0; i < startOffset; i++) {
-      const empty = document.createElement("span");
-      empty.className = "cal-day empty";
-      calDaysEl.appendChild(empty);
-    }
-
-    for (let day = 1; day <= daysInMonth; day++) {
-      const d = new Date(state.viewYear, state.viewMonth, day);
-      const isPast = d < today;
-      const isSunday = d.getDay() === 0;
-      const isSelected =
-        state.selectedDate &&
-        d.getFullYear() === state.selectedDate.getFullYear() &&
-        d.getMonth() === state.selectedDate.getMonth() &&
-        d.getDate() === state.selectedDate.getDate();
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "cal-day" + (isSelected ? " selected" : "");
-      btn.textContent = String(day);
-      btn.disabled = isPast || isSunday;
-      if (isSunday) {
-        btn.title = "Nedjelja — zatvoreno";
-        btn.setAttribute("aria-label", day + ". nedjelja, zatvoreno");
-      } else {
-        btn.setAttribute("aria-label", formatDateHr(d));
       }
-      btn.addEventListener("click", () => {
-        state.selectedDate = d;
-        state.selectedSlot = pickFirstFreeSlot(d);
-        renderCalendar();
-        renderSlots();
-        renderSummary();
-      });
-      calDaysEl.appendChild(btn);
     }
-  };
-
-  const renderSlots = () => {
-    if (!slotsGridEl || !slotsDateLabelEl) return;
-    slotsDateLabelEl.textContent = formatDateHr(state.selectedDate);
-    const slots = getSlotsForDate(state.selectedDate);
-    slotsGridEl.innerHTML = "";
-    slots.forEach((slot) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "slot-btn" + (state.selectedSlot === slot.time ? " selected" : "");
-      btn.disabled = slot.busy;
-      const bookedHere = isBooked(state.selectedDate, slot.time);
-      btn.innerHTML = slot.time + (slot.busy ? "<small>Zauzeto</small>" : "<small>Slobodno</small>");
-      if (bookedHere) btn.setAttribute("aria-label", slot.time + ", zauzeto (već rezervirano u demou)");
-      btn.addEventListener("click", () => {
-        state.selectedSlot = slot.time;
-        renderSlots();
-        renderSummary();
-      });
-      slotsGridEl.appendChild(btn);
-    });
-  };
-
-  const renderSummary = () => {
-    const picked = SERVICES.filter((s) => state.selectedServices.has(s.id));
-    const total = picked.reduce((acc, s) => acc + s.price, 0);
-    if (sumServicesEl) {
-      sumServicesEl.textContent = picked.length ? picked.map((s) => s.name).join(", ") : "Nije odabrano";
-    }
-    if (sumDateEl) sumDateEl.textContent = formatDateHr(state.selectedDate);
-    if (sumSlotEl) sumSlotEl.textContent = state.selectedSlot || "Odaberite sat";
-    if (sumTotalEl) sumTotalEl.textContent = formatEur(total);
-  };
-
-  if (calPrevBtn) {
-    calPrevBtn.addEventListener("click", () => {
-      state.viewMonth -= 1;
-      if (state.viewMonth < 0) {
-        state.viewMonth = 11;
-        state.viewYear -= 1;
+    let rects = "";
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (grid[r][c]) rects += '<rect x="' + (c + 1) + '" y="' + (r + 1) + '" width="1" height="1"/>';
       }
-      renderCalendar();
-    });
+    }
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (size + 2) + " " + (size + 2) + '" role="img" aria-label="QR kod Vanna Style Club">' +
+      '<rect width="100%" height="100%" fill="#FFFFFF"/>' +
+      '<g fill="#171412">' + rects + "</g></svg>"
+    );
+  };
+
+  const qrSvg = buildQrSvg("https://nexora-supreme.github.io/demo-vanna-style/#club");
+  const qrBox = document.getElementById("club-qr-box");
+  const qrModalBox = document.getElementById("club-qr-modal-box");
+  if (qrBox) qrBox.innerHTML = qrSvg;
+  if (qrModalBox) qrModalBox.innerHTML = qrSvg;
+
+  const btnPrintQr = document.getElementById("btn-print-qr");
+  if (btnPrintQr) {
+    btnPrintQr.addEventListener("click", () => window.print());
   }
 
-  if (calNextBtn) {
-    calNextBtn.addEventListener("click", () => {
-      state.viewMonth += 1;
-      if (state.viewMonth > 11) {
-        state.viewMonth = 0;
-        state.viewYear += 1;
-      }
-      renderCalendar();
-    });
-  }
+  /* Vanna Style Club Form (separate unchecked GDPR consent) */
+  const clubForm = document.getElementById("club-form");
+  const clubError = document.getElementById("club-error");
+  const clubConfirm = document.getElementById("club-confirm");
+  const clubGdpr = document.getElementById("club-gdpr");
+  if (clubGdpr) clubGdpr.checked = false;
 
-  // Quick-select buttons from Price List
-  document.querySelectorAll("[data-select-service]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.getAttribute("data-select-service");
-      if (!id) return;
-      state.selectedServices.clear();
-      state.selectedServices.add(id);
-      renderServices();
-      renderSummary();
-      const target = document.getElementById("rezervacija");
-      if (target) target.scrollIntoView({ behavior: "smooth" });
-    });
-  });
-
-  const showConfirmView = (booking) => {
-    if (!bookingFormEl || !bookingConfirmEl) return;
-    bookingFormEl.hidden = true;
-    bookingConfirmEl.hidden = false;
-    bookingConfirmEl.innerHTML =
-      '<div class="confirm-card">' +
-      '  <span class="confirm-code">DEMO POTVRDA · ' + booking.code + "</span>" +
-      '  <h3>Termin je rezerviran (DEMO)</h3>' +
-      "  <p>Ovo je demonstracijski prikaz rezervacije. Stvarni e-mailovi i SMS poruke nisu poslani, a plaćanje se obavlja tek u salonu.</p>" +
-      '  <div class="confirm-details">' +
-      "    <div><span>Usluge</span><strong>" + booking.servicesText + "</strong></div>" +
-      "    <div><span>Datum i vrijeme</span><strong>" + booking.dateText + " u " + booking.slot + "</strong></div>" +
-      "    <div><span>Klijent</span><strong>" + booking.name + "</strong></div>" +
-      "    <div><span>Plaćanje u salonu</span><strong>" + booking.totalText + "</strong></div>" +
-      "  </div>" +
-      '  <div class="confirm-actions">' +
-      '    <button type="button" class="btn btn-gold btn-sm" id="btn-edit-booking">Izmijeni termin</button>' +
-      '    <button type="button" class="btn btn-outline-light btn-sm" id="btn-cancel-booking">Otkaži (demo)</button>' +
-      '    <button type="button" class="btn btn-outline-light btn-sm" id="btn-another-booking">Rezerviraj još jedan termin</button>' +
-      "  </div>" +
-      "</div>";
-
-    const editBtn = document.getElementById("btn-edit-booking");
-    const cancelBtn = document.getElementById("btn-cancel-booking");
-
-    if (editBtn) {
-      editBtn.addEventListener("click", () => {
-        releaseBooking(booking);
-        state.editingCode = booking.code;
-        renderSlots();
-        renderSummary();
-        bookingConfirmEl.hidden = true;
-        bookingFormEl.hidden = false;
-        if (editNoticeEl) {
-          editNoticeEl.hidden = false;
-          editNoticeEl.textContent =
-            "Mijenjate postojeći DEMO termin (" + booking.code + "). Prethodni termin (" + booking.dateText + " u " + booking.slot + ") je privremeno oslobođen — odaberite datum, sat ili uslugu i potvrdite izmjenu.";
-        }
-      });
-    }
-
-    const anotherBtn = document.getElementById("btn-another-booking");
-    if (anotherBtn) {
-      anotherBtn.addEventListener("click", () => {
-        bookingConfirmEl.hidden = true;
-        bookingFormEl.hidden = false;
-        if (editNoticeEl) editNoticeEl.hidden = true;
-        if (bookingErrorEl) bookingErrorEl.textContent = "";
-        if (!state.selectedSlot || getSlotsForDate(state.selectedDate).some((sl) => sl.time === state.selectedSlot && sl.busy)) {
-          state.selectedSlot = pickFirstFreeSlot(state.selectedDate);
-        }
-        renderSlots();
-        renderSummary();
-      });
-    }
-
-    if (cancelBtn) {
-      cancelBtn.addEventListener("click", () => {
-        releaseBooking(booking);
-        state.activeBooking = null;
-        if (state.selectedSlot && getSlotsForDate(state.selectedDate).every((sl) => sl.time !== state.selectedSlot || sl.busy)) {
-          state.selectedSlot = pickFirstFreeSlot(state.selectedDate);
-        }
-        renderSlots();
-        renderSummary();
-        state.editingCode = null;
-        bookingConfirmEl.innerHTML =
-          '<div class="confirm-card">' +
-          '  <span class="confirm-code">OTKAZANO (DEMO)</span>' +
-          "  <h3>Demo termin je otkazan</h3>" +
-          "  <p>Termin " + booking.code + " je uklonjen iz demonstracijskog prikaza. Možete odmah odabrati novi termin.</p>" +
-          '  <button type="button" class="btn btn-gold btn-sm" id="btn-new-booking">Nova rezervacija</button>' +
-          "</div>";
-        const newBtn = document.getElementById("btn-new-booking");
-        if (newBtn) {
-          newBtn.addEventListener("click", () => {
-            bookingConfirmEl.hidden = true;
-            bookingFormEl.hidden = false;
-            if (editNoticeEl) editNoticeEl.hidden = true;
-          });
-        }
-      });
-    }
-  };
-
-  if (bookingFormEl) {
-    bookingFormEl.addEventListener("submit", (e) => {
+  if (clubForm && clubError && clubConfirm) {
+    clubForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const picked = SERVICES.filter((s) => state.selectedServices.has(s.id));
-      if (!picked.length) {
-        if (bookingErrorEl) bookingErrorEl.textContent = "Odaberite barem jednu uslugu.";
+      if (!clubGdpr || !clubGdpr.checked) {
+        clubError.textContent = "Za učlanjenje u Vanna Style Club i primanje podsjetnika potrebna je vaša izričita GDPR privola.";
         return;
       }
-      if (!state.selectedSlot) {
-        if (bookingErrorEl) bookingErrorEl.textContent = "Odaberite slobodan termin.";
-        return;
-      }
-      const chosen = getSlotsForDate(state.selectedDate).find((sl) => sl.time === state.selectedSlot);
-      const key = slotKey(state.selectedDate, state.selectedSlot);
-      if (isBooked(state.selectedDate, state.selectedSlot)) {
-        if (bookingErrorEl) bookingErrorEl.textContent =
-          "Termin " + formatDateHr(state.selectedDate) + " u " + state.selectedSlot + " je već rezerviran. Odaberite drugi slobodan termin.";
-        return;
-      }
-      if (!chosen || chosen.busy) {
-        if (bookingErrorEl) bookingErrorEl.textContent = "Odabrani termin je zauzet. Odaberite drugi slobodan termin.";
-        return;
-      }
-      if (bookingErrorEl) bookingErrorEl.textContent = "";
-
-      const nameVal = (document.getElementById("book-name")?.value || "").trim() || "Demo klijent";
-      const total = picked.reduce((acc, s) => acc + s.price, 0);
-      const code = state.editingCode || "VS-DEMO-" + String(1000 + Math.floor(Math.random() * 8999));
-
-      const booking = {
-        code,
-        servicesText: picked.map((s) => s.name).join(", "),
-        dateText: formatDateHr(state.selectedDate),
-        slot: state.selectedSlot,
-        name: nameVal,
-        totalText: formatEur(total),
-        key,
-      };
-      bookedSlots.add(key);
-      saveBooked();
-      renderSlots();
-      renderSummary();
-      state.activeBooking = booking;
-      state.editingCode = null;
-      if (editNoticeEl) editNoticeEl.hidden = true;
-      showConfirmView(booking);
+      clubError.textContent = "";
+      const name = (document.getElementById("club-name")?.value || "").trim() || "Članica kluba";
+      const code = "VS-CLUB-" + String(1000 + Math.floor(Math.random() * 8999));
+      clubConfirm.hidden = false;
+      clubConfirm.innerHTML =
+        '<div class="edit-notice" style="margin-top:0.9rem;margin-bottom:0;">' +
+        "<strong>DEMO članstvo aktivirano (" + code + ")</strong><br>" +
+        "Dobrodošli, " + name + "! Vaša digitalna kartica (1 € = 1 bod) je spremna u demo prikazu. Odjava s podsjetnika moguća je u svakom trenutku jednim klikom ili porukom „STOP“." +
+        "</div>";
     });
   }
-
-  renderServices();
-  renderCalendar();
-  renderSlots();
-  renderSummary();
 
   /* Gift Voucher Live Preview */
   const vSelect = document.getElementById("voucher-service");
@@ -487,11 +148,10 @@
   const voucherConfirm = document.getElementById("voucher-confirm");
 
   const updateVoucherPreview = () => {
-    const opt = VOUCHER_OPTIONS.find((o) => o.id === vSelect?.value) || VOUCHER_OPTIONS[0];
+    const opt = VOUCHER_OPTIONS.find((o) => o.id === vSelect?.value) || VOUCHER_OPTIONS[2];
     const toVal = (vTo?.value || "").trim();
     const fromVal = (vFrom?.value || "").trim();
     const msgVal = (vMsg?.value || "").trim();
-
     if (vPreviewTo) vPreviewTo.textContent = toVal || "Ime drage osobe";
     if (vPreviewSrv) vPreviewSrv.textContent = opt.label;
     if (vPreviewPrice) vPreviewPrice.textContent = formatEur(opt.price);
@@ -500,15 +160,17 @@
   };
 
   [vSelect, vTo, vFrom, vMsg].forEach((el) => {
-    if (el) el.addEventListener("input", updateVoucherPreview);
-    if (el) el.addEventListener("change", updateVoucherPreview);
+    if (el) {
+      el.addEventListener("input", updateVoucherPreview);
+      el.addEventListener("change", updateVoucherPreview);
+    }
   });
   updateVoucherPreview();
 
   if (voucherForm && voucherConfirm) {
     voucherForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const opt = VOUCHER_OPTIONS.find((o) => o.id === vSelect?.value) || VOUCHER_OPTIONS[0];
+      const opt = VOUCHER_OPTIONS.find((o) => o.id === vSelect?.value) || VOUCHER_OPTIONS[2];
       const toVal = (vTo?.value || "").trim() || "Draga osoba";
       const code = "VS-BON-DEMO-" + String(100 + Math.floor(Math.random() * 899));
       voucherConfirm.hidden = false;
@@ -516,12 +178,12 @@
         '<div class="edit-notice" style="margin-top:1rem;margin-bottom:0;">' +
         "<strong>DEMO narudžba poklon-bona potvrđena (" + code + ")</strong><br>" +
         "Za: " + toVal + " · Usluga: " + opt.label + " (" + formatEur(opt.price) + "). " +
-        "U ovom demo prikazu nema naplate ni slanja e-maila — u produkcijskoj verziji bon se preuzima u salonu ili stiže kao PDF na e-mail." +
+        "U ovom demo prikazu nema naplate ni slanja e-maila." +
         "</div>";
     });
   }
 
-  /* Lightbox for 7 Gallery Photos */
+  /* Lightbox */
   const lightboxEl = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCap = document.getElementById("lightbox-cap");
@@ -537,64 +199,724 @@
       lightboxImg.src = item.src;
       lightboxImg.alt = item.title + " — " + item.desc;
     }
-    if (lightboxCap) {
-      lightboxCap.textContent = (lightboxIdx + 1) + "/7 · " + item.title + " — " + item.desc;
-    }
+    if (lightboxCap) lightboxCap.textContent = (lightboxIdx + 1) + "/7 · " + item.title + " — " + item.desc;
     if (lightboxEl) lightboxEl.classList.add("open");
   };
-
-  const closeLightbox = () => {
-    if (lightboxEl) lightboxEl.classList.remove("open");
-  };
+  const closeLightbox = () => { if (lightboxEl) lightboxEl.classList.remove("open"); };
 
   document.querySelectorAll("[data-gallery-idx]").forEach((el) => {
-    el.addEventListener("click", () => {
-      const idx = Number(el.getAttribute("data-gallery-idx") || "0");
-      openLightbox(idx);
-    });
+    el.addEventListener("click", () => openLightbox(Number(el.getAttribute("data-gallery-idx") || "0")));
   });
-
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
   if (lightboxPrev) lightboxPrev.addEventListener("click", () => openLightbox(lightboxIdx - 1));
   if (lightboxNext) lightboxNext.addEventListener("click", () => openLightbox(lightboxIdx + 1));
-  if (lightboxEl) {
-    lightboxEl.addEventListener("click", (e) => {
-      if (e.target === lightboxEl) closeLightbox();
-    });
-  }
+  if (lightboxEl) lightboxEl.addEventListener("click", (e) => { if (e.target === lightboxEl) closeLightbox(); });
 
-  /* Legal Modals */
-  const openModal = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.classList.add("open");
-  };
-
-  const closeAllModals = () => {
-    document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
-  };
-
+  /* Legal & Utility Modals */
+  const openModal = (id) => { const el = document.getElementById(id); if (el) el.classList.add("open"); };
+  const closeAllModals = () => { document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open")); };
   document.querySelectorAll("[data-open-modal]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.getAttribute("data-open-modal");
-      if (id) openModal(id);
-    });
+    btn.addEventListener("click", () => { const id = btn.getAttribute("data-open-modal"); if (id) openModal(id); });
   });
-
-  document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-    btn.addEventListener("click", closeAllModals);
-  });
-
-  document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) backdrop.classList.remove("open");
-    });
-  });
-
+  document.querySelectorAll("[data-close-modal]").forEach((btn) => btn.addEventListener("click", closeAllModals));
+  document.querySelectorAll(".modal-backdrop").forEach((b) => b.addEventListener("click", (e) => { if (e.target === b) b.classList.remove("open"); }));
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeAllModals();
     if (lightboxEl && lightboxEl.classList.contains("open")) {
       if (e.key === "ArrowLeft") openLightbox(lightboxIdx - 1);
       if (e.key === "ArrowRight") openLightbox(lightboxIdx + 1);
     }
+  });
+
+  /* === Dynamic Data-Driven Price List (63 services) & Anti-Overlap 15-min Calendar === */
+  async function initDataDriven() {
+    const [cfgRes, uslRes] = await Promise.all([
+      fetch("data/config.json"),
+      fetch("data/usluge.json"),
+    ]);
+    const config = await cfgRes.json();
+    const uslugeData = await uslRes.json();
+    const ALL_SERVICES = uslugeData.usluge;
+    const MAIN_SERVICES = ALL_SERVICES.filter((u) => !u.isLengthSurcharge);
+    const LENGTH_SURCHARGES = [
+      { id: "kratka", naziv: "Kratka / standardna kosa", cijena_eur: 0, kalendar_slot_min: 0 },
+      ...ALL_SERVICES.filter((u) => u.isLengthSurcharge),
+    ];
+
+    /* 1. Social links from config.json (hidden if empty — 0 dead links) */
+    const socialEl = document.getElementById("social-links");
+    if (socialEl && config.drustveneMreze) {
+      const links = [];
+      if (config.drustveneMreze.instagram) {
+        links.push('<a class="link-btn" href="' + config.drustveneMreze.instagram + '" target="_blank" rel="noopener noreferrer">Instagram</a>');
+      }
+      if (config.drustveneMreze.facebook) {
+        links.push('<a class="link-btn" href="' + config.drustveneMreze.facebook + '" target="_blank" rel="noopener noreferrer">Facebook</a>');
+      }
+      if (links.length) {
+        socialEl.innerHTML = links.join("");
+        socialEl.hidden = false;
+      }
+    }
+
+    /* 2. Top "od" price cards & collapsible/filterable 63-service list */
+    const rangesGrid = document.getElementById("ranges-grid");
+    const surchargeNote = document.getElementById("surcharge-note");
+    const catChipsEl = document.getElementById("cat-chips");
+    const priceSearchEl = document.getElementById("price-search");
+    const priceListEl = document.getElementById("price-list");
+    const priceCountEl = document.getElementById("price-count-label");
+    const toggleBarEl = document.getElementById("price-toggle-bar");
+    const toggleBtnEl = document.getElementById("btn-toggle-all-prices");
+    const jumpFullBtn = document.getElementById("btn-jump-full-price");
+
+    if (surchargeNote && uslugeData.meta?.napomena_cijene) {
+      surchargeNote.textContent = uslugeData.meta.napomena_cijene;
+    }
+
+    const priceState = { category: "Sve", query: "", expanded: false };
+    const categories = ["Sve", ...Array.from(new Set(ALL_SERVICES.map((u) => u.kategorija)))];
+
+    if (rangesGrid && Array.isArray(uslugeData.rasponi)) {
+      rangesGrid.innerHTML = "";
+      uslugeData.rasponi.forEach((r) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "range-card";
+        btn.innerHTML =
+          '<span class="range-card-group">' + r.grupa + "</span>" +
+          '<span class="range-card-price">' + (r.cijenaOd || r.raspon) + "</span>" +
+          '<span class="range-card-desc">' + r.opis + "</span>";
+        btn.addEventListener("click", () => {
+          priceState.category = r.kategorijaFilter;
+          priceState.expanded = true;
+          renderPriceChips();
+          renderPriceList();
+          const target = document.getElementById("puni-cjenik");
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+        rangesGrid.appendChild(btn);
+      });
+    }
+
+    const renderPriceChips = () => {
+      if (!catChipsEl) return;
+      catChipsEl.innerHTML = "";
+      categories.forEach((cat) => {
+        const count = cat === "Sve" ? ALL_SERVICES.length : ALL_SERVICES.filter((u) => u.kategorija === cat).length;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cat-chip" + (priceState.category === cat ? " active" : "");
+        b.textContent = cat + " (" + count + ")";
+        b.addEventListener("click", () => {
+          priceState.category = cat;
+          priceState.expanded = true;
+          renderPriceChips();
+          renderPriceList();
+        });
+        catChipsEl.appendChild(b);
+      });
+    };
+
+    const renderPriceList = () => {
+      if (!priceListEl) return;
+      const q = priceState.query.trim().toLowerCase();
+      const filtered = ALL_SERVICES.filter((u) => {
+        const matchCat = priceState.category === "Sve" || u.kategorija === priceState.category;
+        const matchQ = !q || u.naziv.toLowerCase().includes(q) || u.kategorija.toLowerCase().includes(q) || (u.napomena || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const limit = (priceState.expanded || q || priceState.category !== "Sve") ? filtered.length : 10;
+      const visible = filtered.slice(0, limit);
+
+      if (priceCountEl) {
+        priceCountEl.textContent = "Prikazano " + visible.length + " od " + filtered.length + " usluga (ukupno " + ALL_SERVICES.length + ")";
+      }
+
+      if (toggleBarEl && toggleBtnEl) {
+        if (filtered.length > 10 && !q && priceState.category === "Sve") {
+          toggleBarEl.hidden = false;
+          toggleBtnEl.textContent = priceState.expanded
+            ? "Sažmi cjenik (prikaži prvih 10)"
+            : "Prikaži svih " + filtered.length + " usluga";
+        } else {
+          toggleBarEl.hidden = true;
+        }
+      }
+
+      priceListEl.innerHTML = "";
+      if (!visible.length) {
+        priceListEl.innerHTML = '<div style="padding:1.5rem;text-align:center;color:var(--muted);">Nema usluga za zadani pojam pretrage.</div>';
+        return;
+      }
+
+      visible.forEach((u) => {
+        const row = document.createElement("div");
+        row.className = "price-row-compact";
+        row.setAttribute("role", "row");
+        const metaParts = ["Okvirno " + u.okvirno_trajanje_min + " min"];
+        if (u.napomena) metaParts.push(u.napomena);
+        const actionHtml = u.isLengthSurcharge
+          ? '<span class="price-pill">Dodaje se uz glavnu uslugu</span>'
+          : '<button type="button" class="btn btn-outline-dark btn-sm" data-pick-service="' + u.id + '">' + (u.requiresSalonApproval ? "Zahtjev" : "Odaberi") + "</button>";
+        row.innerHTML =
+          '<div role="cell">' +
+          '  <span class="price-cat-tag">' + u.kategorija + "</span>" +
+          '  <h3 class="price-title">' + u.naziv + "</h3>" +
+          '  <p class="price-meta">' + metaParts.join(" · ") + "</p>" +
+          "</div>" +
+          '<div role="cell"><span class="price-pill">Posebni oblik prodaje: ' + u.posebni_oblik_prodaje + "</span></div>" +
+          '<div class="price-amount" role="cell">' +
+          '  <span class="price-eur">' + formatEur(u.cijena_eur) + "</span>" +
+          '  <span class="price-base">Bazna (10. 9. 2026.): ' + formatEur(u.bazna_cijena_eur) + "</span>" +
+          "</div>" +
+          '<div role="cell">' + actionHtml + "</div>";
+        priceListEl.appendChild(row);
+      });
+
+      priceListEl.querySelectorAll("[data-pick-service]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sid = btn.getAttribute("data-pick-service");
+          if (sid) selectServiceInBooking(sid);
+        });
+      });
+    };
+
+    if (priceSearchEl) {
+      priceSearchEl.addEventListener("input", () => {
+        priceState.query = priceSearchEl.value;
+        renderPriceList();
+      });
+    }
+    if (toggleBtnEl) {
+      toggleBtnEl.addEventListener("click", () => {
+        priceState.expanded = !priceState.expanded;
+        renderPriceList();
+      });
+    }
+    if (jumpFullBtn) {
+      jumpFullBtn.addEventListener("click", () => {
+        priceState.category = "Sve";
+        priceState.expanded = true;
+        renderPriceChips();
+        renderPriceList();
+      });
+    }
+
+    renderPriceChips();
+    renderPriceList();
+
+    /* 3. Smart Anti-Overlap 15-min Calendar (starts 2027-01-04) */
+    const STORAGE_KEY = "vanna-style-demo-v4-blocks";
+    const startMinDate = parseISO(config.kalendar.pocetakRezervacija || "2027-01-04");
+    const holidays = config.kalendar.blagdaniHR || {};
+    const stepMin = config.kalendar.korakMin || 15;
+    const longThreshold = config.kalendar.dugaUslugaPragMin || 150;
+    const longBanHours = config.kalendar.dugaUslugaZabranaZadnjaSata || 3;
+
+    const loadUserBlocks = () => {
+      try {
+        const raw = window.sessionStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    };
+    let userBlocks = loadUserBlocks();
+    const saveUserBlocks = () => {
+      try { window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(userBlocks)); } catch (e) {}
+    };
+
+    const getDemoBusyBlocks = (dateObj) => {
+      const dow = dateObj.getDay();
+      if (dow === 0) return [];
+      // Deterministic sample demo busy blocks (1 frizer = 1 klijent)
+      const d = dateObj.getDate();
+      if (dow === 6) return [{ startMin: 600, endMin: 660, demo: true }]; // Sub 10:00-11:00
+      return d % 2 === 0
+        ? [{ startMin: 660, endMin: 735, demo: true }, { startMin: 870, endMin: 915, demo: true }] // 11:00-12:15, 14:30-15:15
+        : [{ startMin: 630, endMin: 690, demo: true }, { startMin: 840, endMin: 900, demo: true }]; // 10:30-11:30, 14:00-15:00
+    };
+
+    const getWorkingWindow = (dateObj) => {
+      const iso = toISO(dateObj);
+      if (dateObj < startMinDate) return null;
+      if (dateObj.getDay() === 0) return null;
+      if (holidays[iso]) return null;
+      return dateObj.getDay() === 6 ? config.radnoVrijeme.sub : config.radnoVrijeme.ponPet;
+    };
+
+    const getAllBusyForDate = (dateObj) => {
+      const iso = toISO(dateObj);
+      return [...getDemoBusyBlocks(dateObj), ...userBlocks.filter((b) => b.dateISO === iso)];
+    };
+
+    const overlaps = (startMin, endMin, blocks) =>
+      blocks.some((b) => startMin < b.endMin && endMin > b.startMin);
+
+    const mainCategories = Array.from(new Set(MAIN_SERVICES.map((u) => u.kategorija)));
+
+    const bookState = {
+      category: MAIN_SERVICES[0].kategorija,
+      serviceId: MAIN_SERVICES[0].id,
+      lengthId: "kratka",
+      viewYear: startMinDate.getFullYear(),
+      viewMonth: startMinDate.getMonth(),
+      selectedDate: new Date(startMinDate),
+      selectedStartMin: null,
+      editingCode: null,
+    };
+
+    const bookCatEl = document.getElementById("book-category");
+    const bookSrvEl = document.getElementById("book-service");
+    const bookInfoEl = document.getElementById("book-service-info");
+    const lengthOptionsEl = document.getElementById("length-options");
+    const calendarSectionEl = document.getElementById("calendar-section");
+    const approvalSectionEl = document.getElementById("approval-section");
+    const calMonthEl = document.getElementById("cal-month");
+    const calDaysEl = document.getElementById("cal-days");
+    const calPrevBtn = document.getElementById("cal-prev");
+    const calNextBtn = document.getElementById("cal-next");
+    const slotsDateLabelEl = document.getElementById("slots-date-label");
+    const slotsRuleNoteEl = document.getElementById("slots-rule-note");
+    const slotsGridEl = document.getElementById("slots-grid");
+    const sumServicesEl = document.getElementById("sum-services");
+    const sumLengthEl = document.getElementById("sum-length");
+    const sumSlotLenEl = document.getElementById("sum-slot-len");
+    const sumDateEl = document.getElementById("sum-date");
+    const sumSlotEl = document.getElementById("sum-slot");
+    const sumTotalEl = document.getElementById("sum-total");
+    const bookingFormEl = document.getElementById("booking-form");
+    const bookingErrorEl = document.getElementById("booking-error");
+    const bookingConfirmEl = document.getElementById("booking-confirm");
+    const editNoticeEl = document.getElementById("edit-notice");
+    const submitBtnEl = document.getElementById("btn-submit-booking");
+
+    const getCurrentService = () => MAIN_SERVICES.find((u) => u.id === bookState.serviceId) || MAIN_SERVICES[0];
+    const getCurrentLength = () => LENGTH_SURCHARGES.find((l) => l.id === bookState.lengthId) || LENGTH_SURCHARGES[0];
+    const getTotalSlotMin = () => getCurrentService().kalendar_slot_min + getCurrentLength().kalendar_slot_min;
+    const getTotalPrice = () => getCurrentService().cijena_eur + getCurrentLength().cijena_eur;
+
+    const getSlotsForSelected = () => {
+      const win = getWorkingWindow(bookState.selectedDate);
+      if (!win) return [];
+      const slotMin = getTotalSlotMin();
+      const busy = getAllBusyForDate(bookState.selectedDate);
+      const isLong = slotMin >= longThreshold;
+      const latestAllowedStart = isLong ? (win.doMin - longBanHours * 60) : (win.doMin - slotMin);
+      const out = [];
+      for (let m = win.odMin; m + slotMin <= win.doMin; m += stepMin) {
+        if (isLong && m > latestAllowedStart) continue;
+        out.push({
+          startMin: m,
+          endMin: m + slotMin,
+          time: minToTime(m),
+          busy: overlaps(m, m + slotMin, busy),
+        });
+      }
+      return out;
+    };
+
+    const ensureValidSlot = () => {
+      const slots = getSlotsForSelected();
+      const stillFree = slots.find((s) => s.startMin === bookState.selectedStartMin && !s.busy);
+      if (stillFree) return;
+      const firstFree = slots.find((s) => !s.busy);
+      bookState.selectedStartMin = firstFree ? firstFree.startMin : null;
+    };
+
+    const renderServicePickers = () => {
+      if (bookCatEl) {
+        bookCatEl.innerHTML = mainCategories.map((c) => '<option value="' + c + '"' + (c === bookState.category ? " selected" : "") + ">" + c + "</option>").join("");
+      }
+      const inCat = MAIN_SERVICES.filter((u) => u.kategorija === bookState.category);
+      if (!inCat.some((u) => u.id === bookState.serviceId)) {
+        bookState.serviceId = inCat[0].id;
+      }
+      if (bookSrvEl) {
+        bookSrvEl.innerHTML = inCat.map((u) =>
+          '<option value="' + u.id + '"' + (u.id === bookState.serviceId ? " selected" : "") + ">" +
+          u.naziv + " — " + formatEur(u.cijena_eur) + " (slot " + u.kalendar_slot_min + " min)</option>"
+        ).join("");
+      }
+      const srv = getCurrentService();
+      if (bookInfoEl) {
+        bookInfoEl.textContent = "Okvirno trajanje: " + srv.okvirno_trajanje_min + " min · Kalendarski slot s pripremom: " + srv.kalendar_slot_min + " min" + (srv.napomena ? " · " + srv.napomena : "");
+      }
+      const isWedding = Boolean(srv.requiresSalonApproval);
+      if (calendarSectionEl) calendarSectionEl.hidden = isWedding;
+      if (approvalSectionEl) approvalSectionEl.hidden = !isWedding;
+      if (submitBtnEl) submitBtnEl.textContent = isWedding ? "Pošalji zahtjev na potvrdu salona (DEMO)" : "Potvrdi termin (DEMO)";
+    };
+
+    const renderLengthOptions = () => {
+      if (!lengthOptionsEl) return;
+      lengthOptionsEl.innerHTML = "";
+      LENGTH_SURCHARGES.forEach((opt) => {
+        const selected = bookState.lengthId === opt.id;
+        const label = document.createElement("label");
+        label.className = "length-chip" + (selected ? " selected" : "");
+        const priceTag = opt.cijena_eur > 0 ? "+" + formatEur(opt.cijena_eur) + " · +" + opt.kalendar_slot_min + " min" : "Bez doplate (+0 min)";
+        label.innerHTML =
+          '<input type="radio" name="hair-length" value="' + opt.id + '"' + (selected ? " checked" : "") + ">" +
+          "<strong>" + opt.naziv + "</strong>" +
+          "<span>" + priceTag + "</span>";
+        label.querySelector("input").addEventListener("change", () => {
+          bookState.lengthId = opt.id;
+          renderLengthOptions();
+          ensureValidSlot();
+          renderSlots();
+          renderSummary();
+        });
+        lengthOptionsEl.appendChild(label);
+      });
+    };
+
+    const renderCalendar = () => {
+      if (!calDaysEl || !calMonthEl) return;
+      calMonthEl.textContent = MONTHS_HR[bookState.viewMonth] + " " + bookState.viewYear + ".";
+      const isMinMonth = bookState.viewYear === startMinDate.getFullYear() && bookState.viewMonth === startMinDate.getMonth();
+      const isMaxMonth = bookState.viewYear === 2027 && bookState.viewMonth === 11;
+      if (calPrevBtn) calPrevBtn.disabled = isMinMonth;
+      if (calNextBtn) calNextBtn.disabled = isMaxMonth;
+
+      calDaysEl.innerHTML = "";
+      const firstOfMonth = new Date(bookState.viewYear, bookState.viewMonth, 1);
+      const offset = (firstOfMonth.getDay() + 6) % 7;
+      const daysInMonth = new Date(bookState.viewYear, bookState.viewMonth + 1, 0).getDate();
+
+      for (let i = 0; i < offset; i++) {
+        const sp = document.createElement("span");
+        sp.className = "cal-day empty";
+        calDaysEl.appendChild(sp);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const d = new Date(bookState.viewYear, bookState.viewMonth, day);
+        const iso = toISO(d);
+        const holidayName = holidays[iso];
+        const isBeforeStart = d < startMinDate;
+        const isSunday = d.getDay() === 0;
+        const isSelected = toISO(bookState.selectedDate) === iso;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.date = iso;
+        btn.className = "cal-day" + (isSelected ? " selected" : "") + (holidayName ? " holiday" : "");
+        btn.textContent = String(day);
+        btn.disabled = isBeforeStart || isSunday || Boolean(holidayName);
+        if (holidayName) {
+          btn.title = "Državni blagdan RH (" + holidayName + ") — zatvoreno";
+          btn.setAttribute("aria-label", formatDateHr(d) + " blagdan " + holidayName + ", zatvoreno");
+        } else if (isSunday) {
+          btn.title = "Nedjelja — zatvoreno";
+          btn.setAttribute("aria-label", formatDateHr(d) + " nedjelja, zatvoreno");
+        } else {
+          btn.setAttribute("aria-label", formatDateHr(d));
+        }
+        btn.addEventListener("click", () => {
+          bookState.selectedDate = d;
+          ensureValidSlot();
+          renderCalendar();
+          renderSlots();
+          renderSummary();
+        });
+        calDaysEl.appendChild(btn);
+      }
+    };
+
+    const renderSlots = () => {
+      if (!slotsGridEl || !slotsDateLabelEl) return;
+      slotsDateLabelEl.textContent = formatDateHr(bookState.selectedDate);
+      const slotMin = getTotalSlotMin();
+      const isLong = slotMin >= longThreshold;
+      const win = getWorkingWindow(bookState.selectedDate);
+
+      if (slotsRuleNoteEl) {
+        if (isLong && win) {
+          const cutoff = minToTime(win.doMin - longBanHours * 60);
+          slotsRuleNoteEl.hidden = false;
+          slotsRuleNoteEl.textContent =
+            "Ukupni slot je " + slotMin + " min (≥ 150 min): po pravilu salona ne nudi se u zadnja 3 sata radnog dana (najkasniji početak u " + cutoff + ").";
+        } else {
+          slotsRuleNoteEl.hidden = true;
+        }
+      }
+
+      const slots = getSlotsForSelected();
+      slotsGridEl.innerHTML = "";
+      if (!slots.length) {
+        slotsGridEl.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:0.88rem;margin:0;">Nema slobodnih termina za odabranu uslugu na ovaj dan. Odaberite drugi datum.</p>';
+        return;
+      }
+
+      slots.forEach((slot) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.startMin = String(slot.startMin);
+        btn.className = "slot-btn" + (bookState.selectedStartMin === slot.startMin ? " selected" : "");
+        btn.disabled = slot.busy;
+        btn.innerHTML = slot.time + (slot.busy ? "<small>Zauzeto</small>" : "<small>Slobodno</small>");
+        btn.addEventListener("click", () => {
+          bookState.selectedStartMin = slot.startMin;
+          renderSlots();
+          renderSummary();
+        });
+        slotsGridEl.appendChild(btn);
+      });
+    };
+
+    const renderSummary = () => {
+      const srv = getCurrentService();
+      const len = getCurrentLength();
+      const totalMin = getTotalSlotMin();
+      const isWedding = Boolean(srv.requiresSalonApproval);
+
+      if (sumServicesEl) sumServicesEl.textContent = srv.naziv;
+      if (sumLengthEl) sumLengthEl.textContent = len.cijena_eur > 0 ? len.naziv + " (+" + formatEur(len.cijena_eur) + ")" : len.naziv;
+      if (sumSlotLenEl) sumSlotLenEl.textContent = totalMin + " min (okvirno)";
+      if (sumTotalEl) sumTotalEl.textContent = formatEur(getTotalPrice());
+
+      if (isWedding) {
+        const wDate = document.getElementById("wedding-date")?.value || "po dogovoru";
+        const wTime = document.getElementById("wedding-time")?.value?.trim() || "Na potvrdu salona";
+        if (sumDateEl) sumDateEl.textContent = wDate;
+        if (sumSlotEl) sumSlotEl.textContent = wTime + " (zahtjev)";
+      } else {
+        if (sumDateEl) sumDateEl.textContent = formatDateHr(bookState.selectedDate);
+        if (sumSlotEl) {
+          sumSlotEl.textContent = bookState.selectedStartMin !== null
+            ? minToTime(bookState.selectedStartMin) + " – " + minToTime(bookState.selectedStartMin + totalMin)
+            : "Nema slobodnog termina";
+        }
+      }
+    };
+
+    function selectServiceInBooking(sid) {
+      const srv = MAIN_SERVICES.find((u) => u.id === sid);
+      if (!srv) return;
+      bookState.category = srv.kategorija;
+      bookState.serviceId = srv.id;
+      renderServicePickers();
+      ensureValidSlot();
+      renderSlots();
+      renderSummary();
+      const target = document.getElementById("rezervacija");
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    }
+
+    if (bookCatEl) {
+      bookCatEl.addEventListener("change", () => {
+        bookState.category = bookCatEl.value;
+        renderServicePickers();
+        ensureValidSlot();
+        renderSlots();
+        renderSummary();
+      });
+    }
+    if (bookSrvEl) {
+      bookSrvEl.addEventListener("change", () => {
+        bookState.serviceId = bookSrvEl.value;
+        renderServicePickers();
+        ensureValidSlot();
+        renderSlots();
+        renderSummary();
+      });
+    }
+    if (calPrevBtn) {
+      calPrevBtn.addEventListener("click", () => {
+        bookState.viewMonth -= 1;
+        if (bookState.viewMonth < 0) { bookState.viewMonth = 11; bookState.viewYear -= 1; }
+        renderCalendar();
+      });
+    }
+    if (calNextBtn) {
+      calNextBtn.addEventListener("click", () => {
+        bookState.viewMonth += 1;
+        if (bookState.viewMonth > 11) { bookState.viewMonth = 0; bookState.viewYear += 1; }
+        renderCalendar();
+      });
+    }
+    ["wedding-date", "wedding-time"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", renderSummary);
+    });
+
+    const releaseBlockByCode = (code) => {
+      userBlocks = userBlocks.filter((b) => b.code !== code);
+      saveUserBlocks();
+    };
+
+    const showConfirmView = (booking) => {
+      if (!bookingFormEl || !bookingConfirmEl) return;
+      bookingFormEl.hidden = true;
+      bookingConfirmEl.hidden = false;
+
+      if (booking.isWedding) {
+        bookingConfirmEl.innerHTML =
+          '<div class="confirm-card">' +
+          '  <span class="confirm-code">ZAHTJEV NA POTVRDU SALONA · ' + booking.code + "</span>" +
+          "  <h3>Zahtjev za vjenčanu frizuru zaprimljen (DEMO)</h3>" +
+          "  <p>Vjenčane frizure ne zaključavaju se automatski. U live verziji salon osobno potvrđuje termin i dogovara probnu frizuru.</p>" +
+          '  <div class="confirm-details">' +
+          "    <div><span>Usluga</span><strong>" + booking.serviceText + "</strong></div>" +
+          "    <div><span>Željeni datum</span><strong>" + booking.dateText + "</strong></div>" +
+          "    <div><span>Željeno vrijeme</span><strong>" + booking.timeText + "</strong></div>" +
+          "    <div><span>Klijent</span><strong>" + booking.name + "</strong></div>" +
+          "    <div><span>Okvirno (plaćanje u salonu)</span><strong>" + booking.totalText + "</strong></div>" +
+          "  </div>" +
+          '  <button type="button" class="btn btn-gold btn-sm" id="btn-another-booking">Novi upit / rezervacija</button>' +
+          "</div>";
+        const anotherBtn = document.getElementById("btn-another-booking");
+        if (anotherBtn) {
+          anotherBtn.addEventListener("click", () => {
+            bookingConfirmEl.hidden = true;
+            bookingFormEl.hidden = false;
+          });
+        }
+        return;
+      }
+
+      bookingConfirmEl.innerHTML =
+        '<div class="confirm-card">' +
+        '  <span class="confirm-code">DEMO POTVRDA · ' + booking.code + "</span>" +
+        "  <h3>Termin je rezerviran (DEMO)</h3>" +
+        "  <p>Slot " + booking.timeText + " (" + booking.slotMin + " min) je zaključan bez preklapanja u ovom demo prikazu. Stvarni e-mailovi nisu poslani, a plaćanje je tek u salonu.</p>" +
+        '  <div class="confirm-details">' +
+        "    <div><span>Usluga</span><strong>" + booking.serviceText + "</strong></div>" +
+        "    <div><span>Duljina</span><strong>" + booking.lengthText + "</strong></div>" +
+        "    <div><span>Datum i termin</span><strong>" + booking.dateText + " · " + booking.timeText + "</strong></div>" +
+        "    <div><span>Klijent</span><strong>" + booking.name + "</strong></div>" +
+        "    <div><span>Okvirno (plaćanje u salonu)</span><strong>" + booking.totalText + "</strong></div>" +
+        "  </div>" +
+        '  <div class="confirm-actions">' +
+        '    <button type="button" class="btn btn-gold btn-sm" id="btn-edit-booking">Izmijeni termin</button>' +
+        '    <button type="button" class="btn btn-outline-light btn-sm" id="btn-cancel-booking">Otkaži (demo)</button>' +
+        '    <button type="button" class="btn btn-outline-light btn-sm" id="btn-another-booking">Rezerviraj još jedan termin</button>' +
+        "  </div>" +
+        "</div>";
+
+      document.getElementById("btn-edit-booking")?.addEventListener("click", () => {
+        releaseBlockByCode(booking.code);
+        bookState.editingCode = booking.code;
+        bookingConfirmEl.hidden = true;
+        bookingFormEl.hidden = false;
+        if (editNoticeEl) {
+          editNoticeEl.hidden = false;
+          editNoticeEl.textContent = "Mijenjate DEMO termin (" + booking.code + "). Prethodni blok (" + booking.dateText + " " + booking.timeText + ") je oslobođen.";
+        }
+        renderSlots();
+        renderSummary();
+      });
+
+      document.getElementById("btn-another-booking")?.addEventListener("click", () => {
+        bookingConfirmEl.hidden = true;
+        bookingFormEl.hidden = false;
+        if (editNoticeEl) editNoticeEl.hidden = true;
+        if (bookingErrorEl) bookingErrorEl.textContent = "";
+        ensureValidSlot();
+        renderSlots();
+        renderSummary();
+      });
+
+      document.getElementById("btn-cancel-booking")?.addEventListener("click", () => {
+        releaseBlockByCode(booking.code);
+        bookState.editingCode = null;
+        ensureValidSlot();
+        renderSlots();
+        renderSummary();
+        bookingConfirmEl.innerHTML =
+          '<div class="confirm-card">' +
+          '  <span class="confirm-code">OTKAZANO (DEMO)</span>' +
+          "  <h3>Demo termin je otkazan</h3>" +
+          "  <p>Blok " + booking.timeText + " (" + booking.code + ") je oslobođen i ponovno dostupan u kalendaru.</p>" +
+          '  <button type="button" class="btn btn-gold btn-sm" id="btn-new-booking">Nova rezervacija</button>' +
+          "</div>";
+        document.getElementById("btn-new-booking")?.addEventListener("click", () => {
+          bookingConfirmEl.hidden = true;
+          bookingFormEl.hidden = false;
+          if (editNoticeEl) editNoticeEl.hidden = true;
+        });
+      });
+    };
+
+    if (bookingFormEl) {
+      bookingFormEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const srv = getCurrentService();
+        const len = getCurrentLength();
+        const nameVal = (document.getElementById("book-name")?.value || "").trim() || "Demo klijent";
+        const code = bookState.editingCode || "VS-DEMO-" + String(1000 + Math.floor(Math.random() * 8999));
+
+        if (srv.requiresSalonApproval) {
+          if (bookingErrorEl) bookingErrorEl.textContent = "";
+          const wDate = document.getElementById("wedding-date")?.value || "po dogovoru";
+          const wTime = document.getElementById("wedding-time")?.value?.trim() || "Po dogovoru sa salonom";
+          showConfirmView({
+            isWedding: true,
+            code,
+            serviceText: srv.naziv,
+            dateText: wDate,
+            timeText: wTime,
+            name: nameVal,
+            totalText: formatEur(getTotalPrice()),
+          });
+          return;
+        }
+
+        const slotMin = getTotalSlotMin();
+        const win = getWorkingWindow(bookState.selectedDate);
+        if (!win || bookState.selectedStartMin === null) {
+          if (bookingErrorEl) bookingErrorEl.textContent = "Odaberite slobodan datum i početak termina.";
+          return;
+        }
+        const startMin = bookState.selectedStartMin;
+        const endMin = startMin + slotMin;
+        if (endMin > win.doMin || (slotMin >= longThreshold && startMin > win.doMin - longBanHours * 60)) {
+          if (bookingErrorEl) bookingErrorEl.textContent = "Odabrani termin prelazi dopušteno radno vrijeme salona.";
+          return;
+        }
+        const busy = getAllBusyForDate(bookState.selectedDate);
+        if (overlaps(startMin, endMin, busy)) {
+          if (bookingErrorEl) {
+            bookingErrorEl.textContent = "Termin " + formatDateHr(bookState.selectedDate) + " u " + minToTime(startMin) + " se preklapa s već zauzetim terminom. Odaberite drugi slobodan termin.";
+          }
+          return;
+        }
+
+        if (bookingErrorEl) bookingErrorEl.textContent = "";
+        userBlocks.push({ dateISO: toISO(bookState.selectedDate), startMin, endMin, code });
+        saveUserBlocks();
+        bookState.editingCode = null;
+        if (editNoticeEl) editNoticeEl.hidden = true;
+        renderSlots();
+        renderSummary();
+
+        showConfirmView({
+          isWedding: false,
+          code,
+          serviceText: srv.naziv,
+          lengthText: len.naziv,
+          dateText: formatDateHr(bookState.selectedDate),
+          timeText: minToTime(startMin) + " – " + minToTime(endMin),
+          slotMin,
+          name: nameVal,
+          totalText: formatEur(getTotalPrice()),
+        });
+      });
+    }
+
+    renderServicePickers();
+    renderLengthOptions();
+    renderCalendar();
+    ensureValidSlot();
+    renderSlots();
+    renderSummary();
+  }
+
+  initDataDriven().catch((err) => {
+    console.error("Greška učitavanja podataka:", err);
   });
 })();

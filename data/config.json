@@ -1,0 +1,123 @@
+{
+  "obrt": {
+    "naziv": "Obrt Vanna Style",
+    "vlasnica": "Ivana Hrešć",
+    "oib": "64885821404",
+    "mbo": "97380342",
+    "adresa": "Koprivnička 28, 42230 Ludbreg",
+    "drzava": "Hrvatska",
+    "telefonFiksni": "042 810 586",
+    "telefonFiksniHref": "tel:+38542810586",
+    "telefonMobitel": "+385 95 658 0070",
+    "telefonMobitelHref": "tel:+385956580070",
+    "email": "hrescivana@gmail.com",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Vanna+Style+Koprivni%C4%8Dka+28+Ludbreg"
+  },
+  "radnoVrijeme": {
+    "tekstKratki": "Pon–Pet 09–17 · Sub 09–14",
+    "ponPet": {
+      "od": "09:00",
+      "do": "17:00",
+      "odMin": 540,
+      "doMin": 1020
+    },
+    "sub": {
+      "od": "09:00",
+      "do": "14:00",
+      "odMin": 540,
+      "doMin": 840
+    },
+    "ned": null
+  },
+  "kalendar": {
+    "pocetakRezervacija": "2027-01-04",
+    "korakMin": 15,
+    "minNajavaSati": 2,
+    "otkazDoSati": 24,
+    "dugaUslugaPragMin": 150,
+    "dugaUslugaZabranaZadnjaSata": 3,
+    "blagdaniHR": {
+      "2027-01-01": "Nova godina",
+      "2027-01-06": "Sveta tri kralja",
+      "2027-03-28": "Uskrs",
+      "2027-03-29": "Uskrsni ponedjeljak",
+      "2027-05-01": "Praznik rada",
+      "2027-05-27": "Tijelovo",
+      "2027-05-30": "Dan državnosti",
+      "2027-06-22": "Dan antifašističke borbe",
+      "2027-08-05": "Dan pobjede i domovinske zahvalnosti",
+      "2027-08-15": "Velika Gospa",
+      "2027-11-01": "Svi sveti",
+      "2027-11-18": "Dan sjećanja na žrtve Domovinskog rata",
+      "2027-12-25": "Božić",
+      "2027-12-26": "Sveti Stjepan",
+      "2028-01-01": "Nova godina",
+      "2028-01-06": "Sveta tri kralja",
+      "2028-04-16": "Uskrs",
+      "2028-04-17": "Uskrsni ponedjeljak",
+      "2028-05-01": "Praznik rada",
+      "2028-05-30": "Dan državnosti",
+      "2028-06-15": "Tijelovo",
+      "2028-06-22": "Dan antifašističke borbe",
+      "2028-08-05": "Dan pobjede i domovinske zahvalnosti",
+      "2028-08-15": "Velika Gospa",
+      "2028-11-01": "Svi sveti",
+      "2028-11-18": "Dan sjećanja na žrtve Domovinskog rata",
+      "2028-12-25": "Božić",
+      "2028-12-26": "Sveti Stjepan"
+    }
+  },
+  "cjenikMeta": {
+    "datumVazenja": "2026-12-21",
+    "referentniDatumBazneCijene": "10. 9. 2026.",
+    "propisaniCsvNaziv": "64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261221_1100.csv",
+    "arhivaPrethodniCsv": "arhiva/64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261218_1100.csv",
+    "arhivaPrethodniDatum": "18. 12. 2026."
+  },
+  "drustveneMreze": {
+    "instagram": "",
+    "facebook": ""
+  },
+  "loyalty": {
+    "naziv": "Vanna Style Club",
+    "bodoviPoEuru": 1,
+    "pragNagradeBodovi": 100,
+    "nagradaTekst": "5 € popusta ili gratis Maska / K18 peptide / Masaža vlasišta",
+    "razine": [
+      {
+        "naziv": "Srebrna razina",
+        "pragEurGod": 300,
+        "pogodnost": "Prioritetni podsjetnici i rođendanski poklon tretman"
+      },
+      {
+        "naziv": "Zlatna razina",
+        "pragEurGod": 600,
+        "pogodnost": "Besplatna njega uz bojanje + prioritetni termini i rođendanski poklon"
+      }
+    ],
+    "rodjendan": "Besplatna masaža vlasišta ili maska u mjesecu rođendana",
+    "preporuka": "5 € popusta za vas i 5 € za prijateljicu na sljedeći posjet",
+    "podsjetnici": [
+      {
+        "usluga": "Muško šišanje / fade",
+        "ritam": "svakih 3–4 tjedna"
+      },
+      {
+        "usluga": "Žensko šišanje",
+        "ritam": "svakih 6–8 tjedana"
+      },
+      {
+        "usluga": "Bojanje / izrast",
+        "ritam": "svakih 4–6 tjedana"
+      },
+      {
+        "usluga": "Pramenovi",
+        "ritam": "svakih 8–10 tjedana"
+      },
+      {
+        "usluga": "Minival",
+        "ritam": "svaka 3 mjeseca"
+      }
+    ]
+  }
+}
