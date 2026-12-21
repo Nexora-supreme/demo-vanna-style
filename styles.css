@@ -1963,3 +1963,6 @@ section[id], footer[id] {
     justify-items: start;
   }
 }
+
+/* v4.1: datum se ne lomi */
+#slots-date-label { white-space: nowrap; display: inline-block; }
