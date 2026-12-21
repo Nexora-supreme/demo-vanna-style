@@ -383,16 +383,8 @@
       try { window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(userBlocks)); } catch (e) {}
     };
 
-    const getDemoBusyBlocks = (dateObj) => {
-      const dow = dateObj.getDay();
-      if (dow === 0) return [];
-      // Deterministic sample demo busy blocks (1 frizer = 1 klijent)
-      const d = dateObj.getDate();
-      if (dow === 6) return [{ startMin: 600, endMin: 660, demo: true }]; // Sub 10:00-11:00
-      return d % 2 === 0
-        ? [{ startMin: 660, endMin: 735, demo: true }, { startMin: 870, endMin: 915, demo: true }] // 11:00-12:15, 14:30-15:15
-        : [{ startMin: 630, endMin: 690, demo: true }, { startMin: 840, endMin: 900, demo: true }]; // 10:30-11:30, 14:00-15:00
-    };
+    // Bez simuliranih zauzetih termina: zauzeto je samo ono što je stvarno rezervirano (sessionStorage).
+    const getDemoBusyBlocks = () => [];
 
     const getWorkingWindow = (dateObj) => {
       const iso = toISO(dateObj);
