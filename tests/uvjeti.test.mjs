@@ -146,6 +146,20 @@ const check = (cond, msg, detail) => current.checks.push({ ok: Boolean(cond), ms
 const has = (s, sub, msg) => check(String(s).includes(sub), msg, "nema „" + sub + "” u: " + String(s).slice(0, 400));
 const hasNot = (s, re, msg) => check(!re.test(String(s)), msg, "pronađeno " + re + " u: " + String(s).slice(0, 400));
 const norm = (t) => String(t).replace(/\s+/g, " ").trim();
+const FULL_URL = "https://nexora-supreme.github.io/demo-vanna-style/uvjeti/";
+/* Svaki broj telefona u zadanom području mora biti u jednom retku (bez loma unutar broja). */
+const PHONES_JS = (scope) => `(() => {
+  const root = document.querySelector(${JSON.stringify(scope)});
+  if (!root) return { count: 0, broken: ["nema " + ${JSON.stringify(scope)}] };
+  const els = [...root.querySelectorAll('.tel, a[href^="tel:"]')];
+  const broken = els.filter((e) => { const r = [...e.getClientRects()].filter((x) => x.width > 0); return r.length !== 1; }).map((e) => e.textContent);
+  const loose = (root.innerText.match(/\\+385 95 658 0070|042 810 586/g) || []).length;
+  return { count: els.length, loose, broken };
+})()`;
+async function phonesOneLine(p, scope, label) {
+  const r = await p.eval(PHONES_JS(scope));
+  check(r.count > 0 && r.broken.length === 0 && r.count >= r.loose, label + ": " + r.count + " brojeva telefona, svaki u jednom retku", JSON.stringify(r));
+}
 
 async function main() {
   fs.mkdirSync(SHOT_DIR, { recursive: true });
@@ -193,6 +207,8 @@ async function main() {
         const pageArticle = norm(await p.eval(`(async () => { const h = await (await fetch('uvjeti/index.html')).text(); const d = new DOMParser().parseFromString(h, 'text/html'); const a = d.getElementById('uvjeti-tekst'); a.querySelectorAll('h1,.eyebrow').forEach(e=>e.remove()); return a.textContent; })()`));
         check(modalText === pageArticle && modalText.length > 1500, "prozor prikazuje isti tekst kao stalna stranica (jedna verzija)", "duljina prozor " + modalText.length + ", stranica " + pageArticle.length);
         has(modalText, "PRIJEDLOG — NIJE ODOBRENO", "prozor: oznaka prijedloga");
+        has(modalText, FULL_URL, "prozor: puna stalna adresa uvjeta");
+        await phonesOneLine(p, "#terms-modal-body", "prozor uvjeta");
         await p.shot("A1-prozor-uvjeta-" + vp.name + ".png");
         await p.eval("document.querySelector('#modal-terms [data-close-modal]').click()");
         const afterModal = await p.eval("JSON.stringify(['book-name','book-contact','book-note'].map(i=>document.getElementById(i).value).concat([document.getElementById('sum-date').textContent, document.getElementById('sum-slot').textContent]))");
@@ -209,6 +225,8 @@ async function main() {
         const afterLink = await p.eval("JSON.stringify(['book-name','book-contact','book-note'].map(i=>document.getElementById(i).value).concat([document.getElementById('sum-date').textContent, document.getElementById('sum-slot').textContent]))");
         check(afterLink === before && (await p.eval("location.pathname")) === "/index.html", "nakon otvaranja stalne stranice obrazac i dalje sadrži unesene podatke", afterLink);
         await p.shot("A2-obrazac-prihvacanje-uvjeta-" + vp.name + ".png", "#booking-form");
+        await phonesOneLine(p, "#booking-demo-note", "demo napomena (termin)");
+        await phonesOneLine(p, ".legal-footer", "podnožje");
 
         // podnožje
         const foot = await p.eval(`(() => { const a = document.getElementById('footer-terms-link'); const d = document.querySelector('.legal-links a[download][href="uvjeti/index.html"]'); return { href: a && a.getAttribute('href'), target: a && a.target, dl: d && d.getAttribute('download') }; })()`);
@@ -224,6 +242,13 @@ async function main() {
         hasNot(conf, /e-mail(om)? (je )?(poslan|šaljemo|stiže)|potvrda je poslana/i, "potvrda ne tvrdi da je e-mail poslan");
         check(await p.eval("Boolean(document.querySelector('#booking-confirm a[href=\"uvjeti/index.html\"][target=\"_blank\"]') && document.querySelector('#booking-confirm a[href=\"uvjeti/index.html\"][download]'))"), "potvrda: poveznica na stalnu stranicu i preuzimanje uvjeta");
         await p.shot("B-potvrda-demo-termina-" + vp.name + ".png", "#booking-confirm");
+        await phonesOneLine(p, "#booking-confirm .confirm-demo", "potvrda termina");
+        // termin za manje od 24 h: pravilo izmjene/otkaza upućuje na telefon
+        await p.eval("document.getElementById('btn-another-booking').click()");
+        await p.eval("document.querySelector('#cal-days [data-date=\"2027-01-05\"]').click(); document.getElementById('btn-submit-booking').click()");
+        has(norm(await p.eval("document.getElementById('booking-policy').textContent")), "nazovite salon", "potvrda < 24 h upućuje na telefon");
+        await phonesOneLine(p, "#booking-policy", "pravilo izmjene/otkaza (< 24 h)");
+        await p.shot("B2-potvrda-manje-od-24h-" + vp.name + ".png", "#booking-confirm");
 
         /* C. Vjenčana frizura — demonstracijski zahtjev */
         await p.eval("document.getElementById('btn-another-booking').click()");
@@ -234,11 +259,13 @@ async function main() {
         has(wNote, "Salon ga ne prima", "prije slanja (vjenčana): salon ga ne prima");
         has(await p.eval("document.getElementById('btn-submit-booking').textContent"), "demonstracijski zahtjev", "gumb: „Pošalji demonstracijski zahtjev”");
         await p.shot("C1-vjencana-prije-slanja-" + vp.name + ".png", "#booking-form");
+        await phonesOneLine(p, "#booking-demo-note", "demo napomena (vjenčana)");
         await p.eval("document.getElementById('btn-submit-booking').click()");
         const wConf = norm(await p.eval("document.getElementById('booking-confirm').textContent"));
         has(wConf, "Demonstracijski zahtjev", "potvrda (vjenčana): demonstracijski zahtjev");
         has(wConf, "Salon ovaj zahtjev nije primio", "potvrda (vjenčana): salon ga nije primio");
         hasNot(wConf, /zaprimljen/i, "potvrda (vjenčana) ne kaže da je zahtjev zaprimljen");
+        await phonesOneLine(p, "#booking-confirm .confirm-demo", "potvrda (vjenčana)");
         await p.shot("C2-vjencana-potvrda-" + vp.name + ".png", "#booking-confirm");
       } catch (e) { check(false, "iznimka", e.stack || String(e)); }
       check(p.errors.length === 0, "nema JS grešaka ni upozorenja u konzoli", p.errors.join("\n"));
@@ -251,6 +278,11 @@ async function main() {
         await p.goto(origin + "/uvjeti/", "document.getElementById('uvjeti-tekst')");
         const t = norm(await p.eval("document.body.textContent"));
         has(t, "PRIJEDLOG — NIJE ODOBRENO", "oznaka prijedloga na stalnoj stranici");
+        check((t.split(FULL_URL).length - 1) === 2, "puna stalna adresa navedena na oba mjesta", String(t.split(FULL_URL).length - 1));
+        check(await p.eval(`[...document.querySelectorAll('a.url')].length === 2 && [...document.querySelectorAll('a.url')].every((a) => a.href === ${JSON.stringify(FULL_URL)})`), "adresa je poveznica na točan URL");
+        hasNot(await p.eval("document.body.innerHTML"), /<code>\/uvjeti\/<\/code>/, "nema više skraćene adrese /uvjeti/");
+        check(await p.eval("document.documentElement.scrollWidth <= innerWidth"), "puna adresa ne širi stranicu (bez vodoravnog pomicanja)", await p.eval("document.documentElement.scrollWidth + ' > ' + innerWidth"));
+        await phonesOneLine(p, "#uvjeti-tekst", "stalna stranica uvjeta");
         has(t, "čeka odobrenje vlasnice obrta", "oznaka prijedloga u podnožju stranice");
         has(t, "ne prelazi istaknutu cijenu", "cijena ne prelazi istaknutu cijenu");
         has(t, "samo ako klijent prije početka usluge izričito pristane", "druga/dodatna usluga samo uz izričit pristanak prije usluge");

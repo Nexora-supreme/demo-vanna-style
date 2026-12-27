@@ -365,8 +365,8 @@
     const longBanHours = numOr(kal.dugaUslugaZabranaZadnjaSata, 3);
     const obrt = config.obrt || {};
     const phoneHtml =
-      '<a href="' + (obrt.telefonFiksniHref || "tel:+38542810586") + '">' + (obrt.telefonFiksni || "042 810 586") + "</a>" +
-      (obrt.telefonMobitel ? ' ili <a href="' + obrt.telefonMobitelHref + '">' + obrt.telefonMobitel + "</a>" : "");
+      '<a class="tel" href="' + (obrt.telefonFiksniHref || "tel:+38542810586") + '">' + (obrt.telefonFiksni || "042 810 586") + "</a>" +
+      (obrt.telefonMobitel ? ' ili <a class="tel" href="' + obrt.telefonMobitelHref + '">' + obrt.telefonMobitel + "</a>" : "");
     const hoursWord = (h) => (h % 10 >= 2 && h % 10 <= 4 && (h % 100 < 12 || h % 100 > 14) ? "sata" : "sati");
     const noticeText = minNoticeH + " " + hoursWord(minNoticeH);
     const cancelText = cancelH + " " + hoursWord(cancelH);
