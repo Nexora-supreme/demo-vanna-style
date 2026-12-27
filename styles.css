@@ -2003,3 +2003,109 @@ section[id], footer[id] {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* Uvjeti rezervacije i demo napomene uz obrazac */
+.demo-disclaimer {
+  background: #F2ECE2;
+  border-left: 4px solid var(--dark);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  padding: 0.75rem 0.95rem;
+  margin: 0 0 1rem;
+}
+
+.demo-disclaimer a,
+.terms-accept a,
+.terms-modal-links a,
+.inline-link {
+  color: var(--gold-text);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.terms-accept {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 1rem;
+}
+
+.terms-accept-links,
+.terms-accept-privacy {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+.terms-accept-privacy {
+  color: var(--muted);
+}
+
+.inline-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.terms-modal-links {
+  font-size: 0.92rem;
+  margin: 0 0 1rem;
+}
+
+.terms-modal-body h2 {
+  font-size: 0.95rem;
+  margin: 1.25rem 0 0.35rem;
+  color: var(--gold-text);
+}
+
+.terms-modal-body .meta {
+  font-size: 0.85rem;
+}
+
+.terms-modal-body .notice {
+  background: #F4E9D2;
+  border: 1px solid #D9BF8C;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  margin: 0 0 0.85rem;
+}
+
+.terms-modal-body .notice p,
+.terms-modal-body .demo-note p {
+  color: #3F2C0E;
+  margin: 0;
+}
+
+.terms-modal-body .demo-note {
+  background: #F2ECE2;
+  border-left: 4px solid var(--dark);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 0.75rem 1rem;
+  margin: 0 0 0.85rem;
+}
+
+.confirm-card .confirm-demo {
+  background: #F4E9D2;
+  color: #3F2C0E;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  padding: 0.75rem 0.95rem;
+  margin: 0 0 1rem;
+}
+
+.confirm-card .confirm-demo a {
+  color: #3F2C0E;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.confirm-card .confirm-terms a {
+  color: var(--gold);
+  font-weight: 700;
+  text-decoration: underline;
+}

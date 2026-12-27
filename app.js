@@ -133,6 +133,41 @@
     if (e.key === "Escape") closeAllModals();
   });
 
+  /* Opći uvjeti: jedna verzija teksta — prozor prikazuje sadržaj stalne stranice uvjeti/index.html.
+     Prozor je samo sloj iznad stranice, pa uneseni podaci obrasca ostaju netaknuti. */
+  const TERMS_URL = "uvjeti/index.html";
+  const termsBodyEl = document.getElementById("terms-modal-body");
+  let termsLoaded = null;
+  const loadTerms = () => {
+    if (!termsLoaded) {
+      termsLoaded = fetch(TERMS_URL, { cache: "no-cache" })
+        .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+        .then((html) => {
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          const article = doc.getElementById("uvjeti-tekst");
+          if (!article || !termsBodyEl) throw new Error("Nema teksta uvjeta");
+          article.querySelectorAll("h1, .eyebrow").forEach((el) => el.remove());
+          termsBodyEl.innerHTML = "";
+          termsBodyEl.appendChild(document.importNode(article, true));
+          termsBodyEl.dataset.loaded = article.getAttribute("data-verzija") || "1";
+          return true;
+        })
+        .catch((err) => { console.warn("Uvjeti se nisu učitali u prozor:", err); termsLoaded = null; return false; });
+    }
+    return termsLoaded;
+  };
+  document.querySelectorAll("[data-terms-modal]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return; // nova kartica po želji korisnika
+      e.preventDefault();
+      loadTerms().then((ok) => {
+        if (ok) openModal("modal-terms");
+        else window.open(a.href, "_blank", "noopener");
+      });
+    });
+  });
+  loadTerms();
+
   /* === Dynamic Data-Driven Price List (63 services) & Anti-Overlap 15-min Calendar === */
   async function initDataDriven() {
     const [cfgRes, uslRes] = await Promise.all([
@@ -518,11 +553,22 @@
       clampViewMonth(now);
     };
 
+    const demoNoteEl = document.getElementById("booking-demo-note");
     const updateSubmitLabel = () => {
+      const wedding = isWeddingSelected();
+      if (demoNoteEl) {
+        demoNoteEl.innerHTML = wedding
+          ? "<strong>Samo demonstracija:</strong> ovo je demonstracijski zahtjev za vjenčanu frizuru. Salon ga ne prima i neće vam se javiti. Za stvarni dogovor nazovite salon: " + phoneHtml + "."
+          : "<strong>Samo demonstracija:</strong> potvrdom se ne stvara stvarna rezervacija i salon ovaj termin ne prima. Za stvarni termin nazovite salon: " + phoneHtml + ".";
+      }
       if (!submitBtnEl) return;
-      if (isWeddingSelected()) submitBtnEl.textContent = "Pošalji zahtjev na potvrdu salona (DEMO)";
+      if (wedding) submitBtnEl.textContent = "Pošalji demonstracijski zahtjev (DEMO)";
       else submitBtnEl.textContent = bookState.editing ? "Potvrdi izmjenu termina (DEMO)" : "Potvrdi termin (DEMO)";
     };
+    const termsLinksHtml =
+      '<p class="confirm-terms">Uvjeti koji bi vrijedili za stvarni termin: ' +
+      '<a href="uvjeti/index.html" target="_blank" rel="noopener">Opći uvjeti rezervacije (prijedlog) ↗</a> · ' +
+      '<a href="uvjeti/index.html" download="vanna-style-opci-uvjeti-rezervacije-prijedlog-2026-12-27.html">preuzmi kopiju</a></p>';
 
     const renderServicePickers = () => {
       if (bookCatEl) {
@@ -819,9 +865,10 @@
         currentBooking = null;
         bookingConfirmEl.innerHTML =
           '<div class="confirm-card">' +
-          '  <span class="confirm-code">ZAHTJEV NA POTVRDU SALONA · ' + booking.code + "</span>" +
-          "  <h3>Zahtjev za vjenčanu frizuru zaprimljen (DEMO)</h3>" +
-          "  <p>Vjenčane frizure ne zaključavaju se automatski. U live verziji salon osobno potvrđuje termin i dogovara probnu frizuru.</p>" +
+          '  <span class="confirm-code">DEMONSTRACIJSKI ZAHTJEV · ' + booking.code + "</span>" +
+          "  <h3>Demonstracijski zahtjev za vjenčanu frizuru (DEMO)</h3>" +
+          '  <div class="confirm-demo" role="note"><strong>Salon ovaj zahtjev nije primio.</strong> Ovo je samo demonstracija: zahtjev nije poslan salonu, nitko vam se neće javiti i termin nije rezerviran. E-mail se ne šalje. Za vjenčanu frizuru nazovite salon: ' + phoneHtml + ".</div>" +
+          "  <p>U stvarnoj verziji vjenčane frizure ne zaključavaju se automatski: salon osobno potvrđuje termin i dogovara probnu frizuru.</p>" +
           '  <div class="confirm-details">' +
           "    <div><span>Usluga</span><strong>" + booking.serviceText + "</strong></div>" +
           "    <div><span>Željeni datum</span><strong>" + booking.dateText + "</strong></div>" +
@@ -829,6 +876,7 @@
           "    <div><span>Klijent</span><strong>" + booking.name + "</strong></div>" +
           "    <div><span>Okvirno (plaćanje u salonu)</span><strong>" + booking.totalText + "</strong></div>" +
           "  </div>" +
+          termsLinksHtml +
           '  <button type="button" class="btn btn-gold btn-sm" id="btn-another-booking">Novi upit / rezervacija</button>' +
           "</div>";
         document.getElementById("btn-another-booking")?.addEventListener("click", () => {
@@ -841,9 +889,10 @@
       currentBooking = booking;
       bookingConfirmEl.innerHTML =
         '<div class="confirm-card">' +
-        '  <span class="confirm-code">DEMO POTVRDA · ' + booking.code + "</span>" +
-        "  <h3>" + (booking.wasEdited ? "Termin je izmijenjen (DEMO)" : "Termin je rezerviran (DEMO)") + "</h3>" +
-        "  <p>Slot " + booking.timeText + " (" + booking.slotMin + " min) je zaključan bez preklapanja u ovom demo prikazu. Stvarni e-mailovi nisu poslani, a plaćanje je tek u salonu.</p>" +
+        '  <span class="confirm-code">DEMO · ' + booking.code + "</span>" +
+        "  <h3>" + (booking.wasEdited ? "Demo termin je izmijenjen" : "Demo termin je zabilježen") + "</h3>" +
+        '  <div class="confirm-demo" role="note"><strong>Ovo nije stvarna rezervacija.</strong> Termin je zabilježen samo u vašem pregledniku radi demonstracije; salon ga nije primio i ne čuva vam ga. E-mail se ne šalje. Za stvarni termin nazovite salon: ' + phoneHtml + ".</div>" +
+        "  <p>Slot " + booking.timeText + " (" + booking.slotMin + " min) zauzet je bez preklapanja samo u ovom demo prikazu.</p>" +
         '  <div class="confirm-details">' +
         "    <div><span>Usluga</span><strong>" + booking.serviceText + "</strong></div>" +
         "    <div><span>Duljina</span><strong>" + booking.lengthText + "</strong></div>" +
@@ -852,6 +901,7 @@
         "    <div><span>Okvirno (plaćanje u salonu)</span><strong>" + booking.totalText + "</strong></div>" +
         "  </div>" +
         '  <p class="booking-policy" id="booking-policy"></p>' +
+        termsLinksHtml +
         '  <div class="confirm-actions">' +
         '    <button type="button" class="btn btn-gold btn-sm" id="btn-edit-booking">Izmijeni termin</button>' +
         '    <button type="button" class="btn btn-outline-light btn-sm" id="btn-cancel-booking">Otkaži (demo)</button>' +
@@ -902,6 +952,7 @@
           '<div class="confirm-card">' +
           '  <span class="confirm-code">OTKAZANO (DEMO)</span>' +
           "  <h3>Demo termin je otkazan</h3>" +
+          "  <p>Otkazan je samo demonstracijski termin u vašem pregledniku; salon nije primio ni rezervaciju ni otkaz.</p>" +
           "  <p>Blok " + booking.dateText + " " + booking.timeText + " (" + booking.code + ") je oslobođen i ponovno dostupan u kalendaru.</p>" +
           '  <button type="button" class="btn btn-gold btn-sm" id="btn-new-booking">Nova rezervacija</button>' +
           "</div>";

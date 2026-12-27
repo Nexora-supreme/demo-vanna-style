@@ -269,16 +269,23 @@
               <ul class="rules-list">
                 <li>Online rezervacija najmanje <strong>2 sata unaprijed</strong>.</li>
                 <li>Besplatan otkaz ili izmjena termina <strong>do 24 sata prije</strong> termina.</li>
-                <li>Ne plaća se unaprijed; točna cijena potvrđuje se u salonu prije usluge.</li>
+                <li>Ne plaća se unaprijed; cijena ne prelazi istaknutu cijenu iz cjenika (druga ili dodatna usluga samo uz vaš izričit pristanak prije usluge).</li>
                 <li>DEMO način: ne šalju se stvarni e-mailovi ni poruke.</li>
               </ul>
+
+              <div class="demo-disclaimer" id="booking-demo-note" role="note">
+                <strong>Samo demonstracija:</strong> potvrdom se ne stvara stvarna rezervacija i salon ovaj termin ne prima. Za stvarni termin nazovite salon: <a href="tel:+38542810586">042 810 586</a> ili <a href="tel:+385956580070">+385 95 658 0070</a>.
+              </div>
+
+              <p class="terms-accept" id="terms-accept">
+                Slanjem prihvaćate <a href="uvjeti/index.html" target="_blank" rel="noopener" data-terms-modal>Opće uvjete rezervacije</a> (prijedlog, čeka odobrenje vlasnice).
+                <span class="terms-accept-links"><a href="uvjeti/index.html" target="_blank" rel="noopener" id="link-terms-page">Stalna stranica uvjeta ↗</a> · <a href="uvjeti/index.html" download="vanna-style-opci-uvjeti-rezervacije-prijedlog-2026-12-27.html">Preuzmi kopiju</a></span>
+                <span class="terms-accept-privacy">Obradu podataka iz obrasca uređuje <button type="button" class="inline-link" data-open-modal="modal-privacy">Politika privatnosti</button>; prihvaćanje uvjeta nije privola.</span>
+              </p>
 
               <p class="error-msg" id="booking-error" role="alert"></p>
 
               <button type="submit" class="btn btn-dark" id="btn-submit-booking" style="width:100%;">Potvrdi termin (DEMO)</button>
-              <p style="font-size:0.78rem;color:var(--muted);margin:0.75rem 0 0;text-align:center;">
-                Rezervacijom prihvaćate <button type="button" data-open-modal="modal-terms" style="background:none;border:none;padding:0;color:var(--gold-text);font-weight:700;cursor:pointer;text-decoration:underline;">Opće uvjete rezervacije (demo)</button>.
-              </p>
             </form>
 
             <div id="booking-confirm" hidden></div>
@@ -580,7 +587,8 @@
           <p>OIB: 64885821404 · MBO / Obrtni registar: 97380342</p>
           <p>E-mail: <a href="mailto:hrescivana@gmail.com" style="text-decoration:underline;">hrescivana@gmail.com</a> · Tel: 042 810 586 / +385 95 658 0070</p>
           <div class="legal-links">
-            <button type="button" class="link-btn" data-open-modal="modal-terms">Opći uvjeti rezervacije (demo)</button>
+            <a href="uvjeti/index.html" class="link-btn" target="_blank" rel="noopener" id="footer-terms-link">Opći uvjeti rezervacije (prijedlog) ↗</a>
+            <a href="uvjeti/index.html" class="link-btn" download="vanna-style-opci-uvjeti-rezervacije-prijedlog-2026-12-27.html">Uvjeti — preuzmi kopiju</a>
             <button type="button" class="link-btn" data-open-modal="modal-club-rules">Pravila Vanna Style Cluba</button>
             <button type="button" class="link-btn" data-open-modal="modal-privacy">Politika privatnosti i kolačići</button>
             <a href="64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261221_1100.csv" class="link-btn" download>Cjenik (.csv)</a>
@@ -607,27 +615,19 @@
     </div>
   </footer>
 
-  <!-- MODAL: OPĆI UVJETI REZERVACIJE (DEMO) -->
+  <!-- MODAL: OPĆI UVJETI REZERVACIJE — sadržaj se učitava iz stalne stranice uvjeti/index.html (jedna verzija teksta) -->
   <div class="modal-backdrop" id="modal-terms" role="dialog" aria-modal="true" aria-labelledby="modal-terms-title">
     <div class="modal-dialog">
       <button type="button" class="modal-close" data-close-modal aria-label="Zatvori">×</button>
-      <h3 id="modal-terms-title">Opći uvjeti rezervacije termina (DEMO)</h3>
-      <p><em>Napomena: Ovo je prijedlog teksta općih uvjeta rezervacije u DEMO verziji — prije javne objave potrebna je završna potvrda vlasnice obrta.</em></p>
-
-      <h4>1. Pružatelj usluga</h4>
-      <p>Obrt Vanna Style, vl. Ivana Hrešć, Koprivnička 28, 42230 Ludbreg, OIB: 64885821404, MBO: 97380342, tel. 042 810 586 / +385 95 658 0070, e-mail: hrescivana@gmail.com.</p>
-
-      <h4>2. Rezervacija termina, trajanja i plaćanje</h4>
-      <p>Online rezervacija: termin je moguće rezervirati najmanje 2 sata unaprijed, unutar radnog vremena (Pon–Pet 09:00–17:00, Sub 09:00–14:00; nedjeljom i državnim blagdanima RH zatvoreno). Rezervacija je besplatna i ne zahtijeva plaćanje unaprijed. Navedena trajanja usluga su okvirna, a točna cijena prema važećem cjeniku potvrđuje se u salonu prije početka usluge. Vjenčane frizure ugovaraju se isključivo putem zahtjeva uz osobnu potvrdu salona.</p>
-
-      <h4>3. Izmjena i otkazivanje termina</h4>
-      <p>Rezervirani termin može se besplatno izmijeniti ili otkazati najkasnije 24 sata prije zakazanog termina.</p>
-
-      <h4>4. Poklon-bonovi</h4>
-      <p>Poklon-bonovi mogu se iskoristiti za odabranu uslugu u salonu uz prethodnu rezervaciju termina. U ovom DEMO prikazu narudžba poklon-bona služi isključivo za testiranje prikaza.</p>
-
-      <h4>5. Pisani prigovori (ZZP čl. 10.)</h4>
-      <p>Pisani prigovori podnose se osobno u salonu, poštom na Koprivnička 28, 42230 Ludbreg ili e-poštom na hrescivana@gmail.com. Obrt Vanna Style bez odgađanja pisano potvrđuje primitak prigovora (e-mailom ili u pisanom obliku) te na prigovor odgovara u pisanom obliku najkasnije u roku od 15 dana od dana zaprimanja.</p>
+      <h3 id="modal-terms-title">Opći uvjeti rezervacije termina (prijedlog)</h3>
+      <p class="terms-modal-links">
+        Isti tekst kao na stalnoj stranici:
+        <a href="uvjeti/index.html" target="_blank" rel="noopener">otvori stalnu stranicu ↗</a> ·
+        <a href="uvjeti/index.html" download="vanna-style-opci-uvjeti-rezervacije-prijedlog-2026-12-27.html">preuzmi kopiju</a>
+      </p>
+      <div class="terms-modal-body" id="terms-modal-body">
+        <p>Uvjeti se nalaze na stalnoj stranici: <a href="uvjeti/index.html" target="_blank" rel="noopener">Opći uvjeti rezervacije (prijedlog) ↗</a>.</p>
+      </div>
     </div>
   </div>
 

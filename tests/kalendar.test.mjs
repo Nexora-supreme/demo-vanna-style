@@ -97,7 +97,7 @@ async function launchChrome() {
   });
   return {
     send, listeners,
-    async close() { try { await send("Browser.close"); } catch {} proc.kill("SIGKILL"); fs.rmSync(dir, { recursive: true, force: true }); },
+    async close() { try { await send("Browser.close"); } catch {} proc.kill("SIGKILL"); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch {} },
   };
 }
 
@@ -259,7 +259,7 @@ scenario("02-5-1-2027-1200", { now: zg("2027-01-05 12:00"), tz: "Pacific/Kiritim
 scenario("03-tocno-2-sata", { now: zg("2027-01-05 12:00:00"), tz: "Asia/Tokyo" }, async (p) => {
   eq(await p.eval("T.selectedSlot()"), "14:00", "u 12:00:00 odabran 14:00 (točno 2 h)");
   await p.eval("T.submit()");
-  has(await p.eval("T.confirmText()"), "Termin je rezerviran", "potvrda uspješna točno 2 h prije");
+  has(await p.eval("T.confirmText()"), "Demo termin je zabilježen", "potvrda uspješna točno 2 h prije");
   has(await p.eval("T.confirmText()"), "14:00 – 14:45", "potvrđen termin 14:00–14:45");
   eq(await p.eval("T.editBtn().disabled && T.cancelBtn().disabled"), true, "termin < 24 h: izmjena/otkaz online odmah onemogućeni");
   has(await p.eval("T.policy()"), "042 810 586", "uputa na telefon salona");
@@ -303,7 +303,7 @@ scenario("05-izmjena-otkaz-prije-24h", { now: zg("2027-01-05 12:00"), tz: "Europ
   eq(await p.eval("T.blocks().length"), 1, "stari termin ostaje rezerviran tijekom izmjene");
   eq(await p.eval("T.selectedSlot()"), "09:00", "vlastiti stari termin se ne prikazuje kao zauzet");
   await p.eval("T.clickSlot('10:00'); T.submit()");
-  has(await p.eval("T.confirmText()"), "Termin je izmijenjen", "izmjena potvrđena");
+  has(await p.eval("T.confirmText()"), "Demo termin je izmijenjen", "izmjena potvrđena");
   eq(await p.eval("T.blocks().map(b=>[b.dateISO,b.startMin])"), [["2027-01-07", 600]], "u kalendaru je samo novi termin 10:00");
   await p.shot("05-izmjena-prije-24h-{vp}.png");
   // točno 24 h prije još vrijedi
