@@ -9,16 +9,6 @@
     { id: "v-minival", label: "Minival, frizura, (šišanje)", price: 60 },
   ];
 
-  const GALLERY_ITEMS = [
-    { src: "assets/img/01-salon-pregled.webp", title: "Pregled salona", desc: "Svijetao, miran prostor s radnim mjestima, recepcijom i zonom pranja." },
-    { src: "assets/img/02-salon-radna-mjesta.webp", title: "Lijeva radna zona", desc: "Ogledalo, uredna radna ploha i udobna frizerska stolica." },
-    { src: "assets/img/03-salon-stolice-prozor.webp", title: "Radna mjesta uz prozor", desc: "Prirodno dnevno svjetlo za precizno nijansiranje i završni izgled kose." },
-    { src: "assets/img/04-salon-pranje-kose.webp", title: "Zona za pranje kose", desc: "Odvojen kutak za opuštanje, pranje i njegu kose." },
-    { src: "assets/img/05-salon-recepcija.webp", title: "Recepcija i pult", desc: "Doček gostiju, savjetovanje i preuzimanje poklon-bonova." },
-    { src: "assets/img/06-salon-dolazak-ulaz.webp", title: "Dolazak u salon", desc: "Pogled pri ulasku — topao i uredan ambijent od prvog koraka." },
-    { src: "assets/img/07-salon-vanjski-ulaz.webp", title: "Vanjski ulaz", desc: "Koprivnička 28, 42230 Ludbreg — jednostavan dolazak i jasan ulaz." },
-  ];
-
   const MONTHS_HR = [
     "siječanj", "veljača", "ožujak", "travanj", "svibanj", "lipanj",
     "srpanj", "kolovoz", "rujan", "listopad", "studeni", "prosinac",
@@ -137,35 +127,6 @@
     });
   }
 
-  /* Lightbox */
-  const lightboxEl = document.getElementById("lightbox");
-  const lightboxImg = document.getElementById("lightbox-img");
-  const lightboxCap = document.getElementById("lightbox-cap");
-  const lightboxClose = document.getElementById("lightbox-close");
-  const lightboxPrev = document.getElementById("lightbox-prev");
-  const lightboxNext = document.getElementById("lightbox-next");
-  let lightboxIdx = 0;
-
-  const openLightbox = (idx) => {
-    lightboxIdx = (idx + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
-    const item = GALLERY_ITEMS[lightboxIdx];
-    if (lightboxImg) {
-      lightboxImg.src = item.src;
-      lightboxImg.alt = item.title + " — " + item.desc;
-    }
-    if (lightboxCap) lightboxCap.textContent = (lightboxIdx + 1) + "/7 · " + item.title + " — " + item.desc;
-    if (lightboxEl) lightboxEl.classList.add("open");
-  };
-  const closeLightbox = () => { if (lightboxEl) lightboxEl.classList.remove("open"); };
-
-  document.querySelectorAll("[data-gallery-idx]").forEach((el) => {
-    el.addEventListener("click", () => openLightbox(Number(el.getAttribute("data-gallery-idx") || "0")));
-  });
-  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-  if (lightboxPrev) lightboxPrev.addEventListener("click", () => openLightbox(lightboxIdx - 1));
-  if (lightboxNext) lightboxNext.addEventListener("click", () => openLightbox(lightboxIdx + 1));
-  if (lightboxEl) lightboxEl.addEventListener("click", (e) => { if (e.target === lightboxEl) closeLightbox(); });
-
   /* Legal & Utility Modals */
   const openModal = (id) => { const el = document.getElementById(id); if (el) el.classList.add("open"); };
   const closeAllModals = () => { document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open")); };
@@ -176,10 +137,6 @@
   document.querySelectorAll(".modal-backdrop").forEach((b) => b.addEventListener("click", (e) => { if (e.target === b) b.classList.remove("open"); }));
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeAllModals();
-    if (lightboxEl && lightboxEl.classList.contains("open")) {
-      if (e.key === "ArrowLeft") openLightbox(lightboxIdx - 1);
-      if (e.key === "ArrowRight") openLightbox(lightboxIdx + 1);
-    }
   });
 
   /* === Dynamic Data-Driven Price List (63 services) & Anti-Overlap 15-min Calendar === */
