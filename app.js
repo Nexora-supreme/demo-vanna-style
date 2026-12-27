@@ -306,7 +306,7 @@
     const jumpFullBtn = document.getElementById("btn-jump-full-price");
 
     if (surchargeNote && uslugeData.meta?.napomena_cijene) {
-      surchargeNote.textContent = uslugeData.meta.napomena_cijene;
+      surchargeNote.textContent = uslugeData.meta.napomena_cijene.replace(/^\s*\+\s*doplata za duljinu\/gustoću kose:\s*/i, "");
     }
 
     const priceState = { category: "Sve", query: "", expanded: false };
@@ -372,7 +372,19 @@
       const visible = filtered.slice(0, limit);
 
       if (priceCountEl) {
-        priceCountEl.textContent = "Prikazano " + visible.length + " od " + filtered.length + " usluga (ukupno " + ALL_SERVICES.length + ")";
+        const total = ALL_SERVICES.length;
+        const genitive = (n) => {
+          const last = n % 10, lastTwo = n % 100;
+          return last >= 1 && last <= 4 && !(lastTwo >= 11 && lastTwo <= 14) ? "usluge" : "usluga";
+        };
+        const isFiltered = Boolean(q) || priceState.category !== "Sve";
+        if (isFiltered && filtered.length === 0) {
+          priceCountEl.textContent = "Nema pronađenih usluga";
+        } else if (isFiltered) {
+          priceCountEl.textContent = "Prikazano " + visible.length + " od ukupno " + total + " " + genitive(total);
+        } else {
+          priceCountEl.textContent = "Prikazano " + visible.length + " od " + total + " " + genitive(total);
+        }
       }
 
       if (toggleBarEl && toggleBtnEl) {
