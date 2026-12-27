@@ -1973,3 +1973,33 @@ section[id], footer[id] {
   .visit-services span::before,
   .visit-services span + span::before { content: "◆"; margin: 0 0.55rem 0 0; }
 }
+/* Kalendar: prošli dani i pravilo izmjene/otkaza */
+.cal-day.past:disabled {
+  opacity: 0.55;
+}
+
+.confirm-card .booking-policy {
+  font-size: 0.85rem;
+  border-left: 3px solid var(--gold);
+  padding: 0.45rem 0 0.45rem 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.confirm-card .booking-policy.locked {
+  background: rgba(214, 182, 123, 0.12);
+  color: var(--light-ink);
+  border-radius: 0 6px 6px 0;
+}
+
+.confirm-card .booking-policy a,
+.error-msg a,
+.slots-empty a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.confirm-actions .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

@@ -16,13 +16,7 @@
 
   const formatEur = (n) => Number(n).toFixed(2).replace(".", ",") + " EUR";
   const pad2 = (n) => String(n).padStart(2, "0");
-  const toISO = (d) => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
-  const formatDateHr = (d) => pad2(d.getDate()) + ". " + pad2(d.getMonth() + 1) + ". " + d.getFullYear() + ".";
   const minToTime = (m) => pad2(Math.floor(m / 60)) + ":" + pad2(m % 60);
-  const parseISO = (iso) => {
-    const p = iso.split("-").map(Number);
-    return new Date(p[0], p[1] - 1, p[2]);
-  };
 
   /* Mobile Menu */
   const menuToggle = document.getElementById("menu-toggle");
@@ -318,19 +312,82 @@
     renderPriceChips();
     renderPriceList();
 
-    /* 3. Smart Anti-Overlap 15-min Calendar (starts 2027-01-04) */
+    /* 3. Kalendar bez preklapanja (15-min mreža). Sve vrijeme računa se prema Europe/Zagreb,
+          neovisno o vremenskoj zoni posjetitelja (uključujući ljetno/zimsko vrijeme). */
     const STORAGE_KEY = "vanna-style-demo-v4-blocks";
-    const startMinDate = parseISO(config.kalendar.pocetakRezervacija || "2027-01-04");
-    const holidays = config.kalendar.blagdaniHR || {};
-    const stepMin = config.kalendar.korakMin || 15;
-    const longThreshold = config.kalendar.dugaUslugaPragMin || 150;
-    const longBanHours = config.kalendar.dugaUslugaZabranaZadnjaSata || 3;
+    const TZ = "Europe/Zagreb";
+    const kal = config.kalendar || {};
+    const numOr = (v, def) => (Number.isFinite(Number(v)) && v !== null && v !== "" ? Number(v) : def);
+    const startISO = kal.pocetakRezervacija || "2027-01-04";
+    const endISO = kal.zadnjiDatum || "2027-12-31";
+    const holidays = kal.blagdaniHR || {};
+    const stepMin = numOr(kal.korakMin, 15);
+    const minNoticeH = numOr(kal.minNajavaSati, 2);
+    const cancelH = numOr(kal.otkazDoSati, 24);
+    const minNoticeMs = minNoticeH * 3600000;
+    const cancelMs = cancelH * 3600000;
+    const longThreshold = numOr(kal.dugaUslugaPragMin, 150);
+    const longBanHours = numOr(kal.dugaUslugaZabranaZadnjaSata, 3);
+    const obrt = config.obrt || {};
+    const phoneHtml =
+      '<a href="' + (obrt.telefonFiksniHref || "tel:+38542810586") + '">' + (obrt.telefonFiksni || "042 810 586") + "</a>" +
+      (obrt.telefonMobitel ? ' ili <a href="' + obrt.telefonMobitelHref + '">' + obrt.telefonMobitel + "</a>" : "");
+    const hoursWord = (h) => (h % 10 >= 2 && h % 10 <= 4 && (h % 100 < 12 || h % 100 > 14) ? "sata" : "sati");
+    const noticeText = minNoticeH + " " + hoursWord(minNoticeH);
+    const cancelText = cancelH + " " + hoursWord(cancelH);
+
+    /* --- Vrijeme u Zagrebu --- */
+    const zgFmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+    });
+    const zgParts = (ms) => {
+      const o = {};
+      zgFmt.formatToParts(new Date(ms)).forEach((p) => { if (p.type !== "literal") o[p.type] = Number(p.value); });
+      if (o.hour === 24) o.hour = 0;
+      return o;
+    };
+    const zgOffsetMs = (ms) => {
+      const p = zgParts(ms);
+      const whole = ms - (((ms % 1000) + 1000) % 1000);
+      return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - whole;
+    };
+    /* Zidno vrijeme u Zagrebu (datum + minute od ponoći) → apsolutni trenutak (ms). */
+    const zgToEpoch = (iso, min) => {
+      const p = iso.split("-").map(Number);
+      const wall = Date.UTC(p[0], p[1] - 1, p[2], 0, min);
+      const t1 = wall - zgOffsetMs(wall);
+      return wall - zgOffsetMs(t1);
+    };
+    const zgNow = () => {
+      const ms = Date.now();
+      const p = zgParts(ms);
+      return { ms, iso: p.year + "-" + pad2(p.month) + "-" + pad2(p.day), min: p.hour * 60 + p.minute };
+    };
+    const zgDateTimeHr = (ms) => {
+      const p = zgParts(ms);
+      return pad2(p.day) + ". " + pad2(p.month) + ". " + p.year + ". u " + pad2(p.hour) + ":" + pad2(p.minute);
+    };
+
+    /* --- Kalendarski datumi kao ISO nizovi (bez ovisnosti o lokalnoj zoni preglednika) --- */
+    const isoNums = (iso) => iso.split("-").map(Number);
+    const isoMake = (y, m0, d) => y + "-" + pad2(m0 + 1) + "-" + pad2(d);
+    const isoWeekday = (iso) => { const p = isoNums(iso); return new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay(); };
+    const isoAddDays = (iso, n) => {
+      const p = isoNums(iso);
+      const t = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n));
+      return isoMake(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
+    };
+    const isoHr = (iso) => { const p = isoNums(iso); return pad2(p[2]) + ". " + pad2(p[1]) + ". " + p[0] + "."; };
+    const isValidISO = (iso) => /^\d{4}-\d{2}-\d{2}$/.test(iso) && isoAddDays(iso, 0) === iso;
+    const maxISO = (a, b) => (a > b ? a : b);
+    const firstBookableISO = (now) => maxISO(startISO, now.iso);
 
     const loadUserBlocks = () => {
       try {
         const raw = window.sessionStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
+        return Array.isArray(parsed) ? parsed.filter((b) => b && isValidISO(String(b.dateISO))) : [];
       } catch (e) {
         return [];
       }
@@ -341,19 +398,11 @@
     };
 
     // Bez simuliranih zauzetih termina: zauzeto je samo ono što je stvarno rezervirano (sessionStorage).
-    const getDemoBusyBlocks = () => [];
-
-    const getWorkingWindow = (dateObj) => {
-      const iso = toISO(dateObj);
-      if (dateObj < startMinDate) return null;
-      if (dateObj.getDay() === 0) return null;
-      if (holidays[iso]) return null;
-      return dateObj.getDay() === 6 ? config.radnoVrijeme.sub : config.radnoVrijeme.ponPet;
-    };
-
-    const getAllBusyForDate = (dateObj) => {
-      const iso = toISO(dateObj);
-      return [...getDemoBusyBlocks(dateObj), ...userBlocks.filter((b) => b.dateISO === iso)];
+    const getWorkingWindow = (iso) => {
+      if (!iso || iso < startISO || iso > endISO) return null;
+      const wd = isoWeekday(iso);
+      if (wd === 0 || holidays[iso]) return null;
+      return wd === 6 ? config.radnoVrijeme.sub : config.radnoVrijeme.ponPet;
     };
 
     const overlaps = (startMin, endMin, blocks) =>
@@ -365,12 +414,13 @@
       category: MAIN_SERVICES[0].kategorija,
       serviceId: MAIN_SERVICES[0].id,
       lengthId: "kratka",
-      viewYear: startMinDate.getFullYear(),
-      viewMonth: startMinDate.getMonth(),
-      selectedDate: new Date(startMinDate),
+      viewYear: isoNums(startISO)[0],
+      viewMonth: isoNums(startISO)[1] - 1,
+      selectedISO: null,
       selectedStartMin: null,
-      editingCode: null,
+      editing: null, // { code, booking } dok traje izmjena postojećeg termina
     };
+    let currentBooking = null; // posljednja prikazana potvrda (radi izmjene/otkaza)
 
     const bookCatEl = document.getElementById("book-category");
     const bookSrvEl = document.getElementById("book-service");
@@ -396,38 +446,82 @@
     const bookingConfirmEl = document.getElementById("booking-confirm");
     const editNoticeEl = document.getElementById("edit-notice");
     const submitBtnEl = document.getElementById("btn-submit-booking");
+    const weddingDateEl = document.getElementById("wedding-date");
+
+    const setError = (html) => { if (bookingErrorEl) bookingErrorEl.innerHTML = html || ""; };
 
     const getCurrentService = () => MAIN_SERVICES.find((u) => u.id === bookState.serviceId) || MAIN_SERVICES[0];
     const getCurrentLength = () => LENGTH_SURCHARGES.find((l) => l.id === bookState.lengthId) || LENGTH_SURCHARGES[0];
     const getTotalSlotMin = () => getCurrentService().kalendar_slot_min + getCurrentLength().kalendar_slot_min;
     const getTotalPrice = () => getCurrentService().cijena_eur + getCurrentLength().cijena_eur;
+    const isWeddingSelected = () => Boolean(getCurrentService().requiresSalonApproval);
 
-    const getSlotsForSelected = () => {
-      const win = getWorkingWindow(bookState.selectedDate);
+    /* Svi počeci za dan, s oznakama: busy (preklapanje), tooSoon (prošlo ili < minNajavaSati). */
+    const getSlotsFor = (iso, nowMs) => {
+      const win = getWorkingWindow(iso);
       if (!win) return [];
       const slotMin = getTotalSlotMin();
-      const busy = getAllBusyForDate(bookState.selectedDate);
+      const editingCode = bookState.editing ? bookState.editing.code : null;
+      const busy = userBlocks.filter((b) => b.dateISO === iso && b.code !== editingCode);
       const isLong = slotMin >= longThreshold;
       const latestAllowedStart = isLong ? (win.doMin - longBanHours * 60) : (win.doMin - slotMin);
+      // Unutar radnog vremena (09–17) nema prijelaza ljetnog/zimskog vremena, pa je pomak dana stalan.
+      const dayBase = zgToEpoch(iso, win.odMin);
       const out = [];
       for (let m = win.odMin; m + slotMin <= win.doMin; m += stepMin) {
         if (isLong && m > latestAllowedStart) continue;
-        out.push({
-          startMin: m,
-          endMin: m + slotMin,
-          time: minToTime(m),
-          busy: overlaps(m, m + slotMin, busy),
-        });
+        const isBusy = overlaps(m, m + slotMin, busy);
+        const tooSoon = dayBase + (m - win.odMin) * 60000 - nowMs < minNoticeMs;
+        out.push({ startMin: m, endMin: m + slotMin, time: minToTime(m), busy: isBusy, tooSoon, available: !isBusy && !tooSoon });
       }
       return out;
     };
+    const dayHasFree = (iso, nowMs) => getSlotsFor(iso, nowMs).some((s) => s.available);
+    const findFirstAvailable = (now) => {
+      for (let iso = firstBookableISO(now); iso <= endISO; iso = isoAddDays(iso, 1)) {
+        if (dayHasFree(iso, now.ms)) return iso;
+      }
+      return null;
+    };
+    const canModifyBooking = (booking, nowMs) => zgToEpoch(booking.dateISO, booking.startMin) - nowMs >= cancelMs;
 
+    const showMonthOf = (iso) => {
+      const p = isoNums(iso);
+      bookState.viewYear = p[0];
+      bookState.viewMonth = p[1] - 1;
+    };
+    const clampViewMonth = (now) => {
+      const minP = isoNums(firstBookableISO(now));
+      const maxP = isoNums(endISO);
+      const key = bookState.viewYear * 12 + bookState.viewMonth;
+      const minKey = minP[0] * 12 + (minP[1] - 1);
+      const maxKey = maxP[0] * 12 + (maxP[1] - 1);
+      const k = Math.min(Math.max(key, minKey), Math.max(minKey, maxKey));
+      bookState.viewYear = Math.floor(k / 12);
+      bookState.viewMonth = k % 12;
+    };
+
+    /* Ako odabrani dan/termin više nije slobodan, odaberi prvi dan sa slobodnim terminom. */
     const ensureValidSlot = () => {
-      const slots = getSlotsForSelected();
-      const stillFree = slots.find((s) => s.startMin === bookState.selectedStartMin && !s.busy);
-      if (stillFree) return;
-      const firstFree = slots.find((s) => !s.busy);
-      bookState.selectedStartMin = firstFree ? firstFree.startMin : null;
+      const now = zgNow();
+      let slots = bookState.selectedISO ? getSlotsFor(bookState.selectedISO, now.ms) : [];
+      if (!slots.some((s) => s.available)) {
+        const first = findFirstAvailable(now);
+        bookState.selectedISO = first;
+        if (first) showMonthOf(first);
+        slots = first ? getSlotsFor(first, now.ms) : [];
+      }
+      if (!slots.some((s) => s.available && s.startMin === bookState.selectedStartMin)) {
+        const firstFree = slots.find((s) => s.available);
+        bookState.selectedStartMin = firstFree ? firstFree.startMin : null;
+      }
+      clampViewMonth(now);
+    };
+
+    const updateSubmitLabel = () => {
+      if (!submitBtnEl) return;
+      if (isWeddingSelected()) submitBtnEl.textContent = "Pošalji zahtjev na potvrdu salona (DEMO)";
+      else submitBtnEl.textContent = bookState.editing ? "Potvrdi izmjenu termina (DEMO)" : "Potvrdi termin (DEMO)";
     };
 
     const renderServicePickers = () => {
@@ -451,7 +545,7 @@
       const isWedding = Boolean(srv.requiresSalonApproval);
       if (calendarSectionEl) calendarSectionEl.hidden = isWedding;
       if (approvalSectionEl) approvalSectionEl.hidden = !isWedding;
-      if (submitBtnEl) submitBtnEl.textContent = isWedding ? "Pošalji zahtjev na potvrdu salona (DEMO)" : "Potvrdi termin (DEMO)";
+      updateSubmitLabel();
     };
 
     const renderLengthOptions = () => {
@@ -469,9 +563,7 @@
         label.querySelector("input").addEventListener("change", () => {
           bookState.lengthId = opt.id;
           renderLengthOptions();
-          ensureValidSlot();
-          renderSlots();
-          renderSummary();
+          refreshBooking();
         });
         lengthOptionsEl.appendChild(label);
       });
@@ -479,16 +571,18 @@
 
     const renderCalendar = () => {
       if (!calDaysEl || !calMonthEl) return;
+      const now = zgNow();
       calMonthEl.textContent = MONTHS_HR[bookState.viewMonth] + " " + bookState.viewYear + ".";
-      const isMinMonth = bookState.viewYear === startMinDate.getFullYear() && bookState.viewMonth === startMinDate.getMonth();
-      const isMaxMonth = bookState.viewYear === 2027 && bookState.viewMonth === 11;
-      if (calPrevBtn) calPrevBtn.disabled = isMinMonth;
-      if (calNextBtn) calNextBtn.disabled = isMaxMonth;
+      const minP = isoNums(firstBookableISO(now));
+      const maxP = isoNums(endISO);
+      const key = bookState.viewYear * 12 + bookState.viewMonth;
+      if (calPrevBtn) calPrevBtn.disabled = key <= minP[0] * 12 + (minP[1] - 1);
+      if (calNextBtn) calNextBtn.disabled = key >= maxP[0] * 12 + (maxP[1] - 1);
 
       calDaysEl.innerHTML = "";
-      const firstOfMonth = new Date(bookState.viewYear, bookState.viewMonth, 1);
-      const offset = (firstOfMonth.getDay() + 6) % 7;
-      const daysInMonth = new Date(bookState.viewYear, bookState.viewMonth + 1, 0).getDate();
+      const firstISO = isoMake(bookState.viewYear, bookState.viewMonth, 1);
+      const offset = (isoWeekday(firstISO) + 6) % 7;
+      const daysInMonth = new Date(Date.UTC(bookState.viewYear, bookState.viewMonth + 1, 0)).getUTCDate();
 
       for (let i = 0; i < offset; i++) {
         const sp = document.createElement("span");
@@ -497,34 +591,40 @@
       }
 
       for (let day = 1; day <= daysInMonth; day++) {
-        const d = new Date(bookState.viewYear, bookState.viewMonth, day);
-        const iso = toISO(d);
+        const iso = isoMake(bookState.viewYear, bookState.viewMonth, day);
         const holidayName = holidays[iso];
-        const isBeforeStart = d < startMinDate;
-        const isSunday = d.getDay() === 0;
-        const isSelected = toISO(bookState.selectedDate) === iso;
+        const isSunday = isoWeekday(iso) === 0;
+        const isPast = iso < now.iso;
+        const isBeforeStart = iso < startISO || iso > endISO;
+        const isSelected = bookState.selectedISO === iso;
+        const closed = isBeforeStart || isSunday || Boolean(holidayName);
+        const hasFree = !closed && !isPast && dayHasFree(iso, now.ms);
 
         const btn = document.createElement("button");
         btn.type = "button";
         btn.dataset.date = iso;
-        btn.className = "cal-day" + (isSelected ? " selected" : "") + (holidayName ? " holiday" : "");
+        btn.className = "cal-day" + (isSelected ? " selected" : "") + (holidayName ? " holiday" : "") + (isPast ? " past" : "");
         btn.textContent = String(day);
-        btn.disabled = isBeforeStart || isSunday || Boolean(holidayName);
+        btn.disabled = !hasFree;
         if (holidayName) {
           btn.title = "Državni blagdan RH (" + holidayName + ") — zatvoreno";
-          btn.setAttribute("aria-label", formatDateHr(d) + " blagdan " + holidayName + ", zatvoreno");
+          btn.setAttribute("aria-label", isoHr(iso) + " blagdan " + holidayName + ", zatvoreno");
         } else if (isSunday) {
           btn.title = "Nedjelja — zatvoreno";
-          btn.setAttribute("aria-label", formatDateHr(d) + " nedjelja, zatvoreno");
+          btn.setAttribute("aria-label", isoHr(iso) + " nedjelja, zatvoreno");
+        } else if (isPast) {
+          btn.title = "Prošli datum";
+          btn.setAttribute("aria-label", isoHr(iso) + " prošli datum, nije dostupno");
+        } else if (!hasFree && !isBeforeStart) {
+          btn.title = "Nema slobodnih online termina";
+          btn.setAttribute("aria-label", isoHr(iso) + ", nema slobodnih online termina");
         } else {
-          btn.setAttribute("aria-label", formatDateHr(d));
+          btn.setAttribute("aria-label", isoHr(iso));
         }
         btn.addEventListener("click", () => {
-          bookState.selectedDate = d;
-          ensureValidSlot();
-          renderCalendar();
-          renderSlots();
-          renderSummary();
+          bookState.selectedISO = iso;
+          setError("");
+          refreshBooking();
         });
         calDaysEl.appendChild(btn);
       }
@@ -532,26 +632,34 @@
 
     const renderSlots = () => {
       if (!slotsGridEl || !slotsDateLabelEl) return;
-      slotsDateLabelEl.textContent = formatDateHr(bookState.selectedDate);
+      const now = zgNow();
+      const iso = bookState.selectedISO;
+      slotsDateLabelEl.textContent = iso ? isoHr(iso) : "—";
       const slotMin = getTotalSlotMin();
       const isLong = slotMin >= longThreshold;
-      const win = getWorkingWindow(bookState.selectedDate);
+      const win = getWorkingWindow(iso);
+      const all = iso ? getSlotsFor(iso, now.ms) : [];
+      const slots = all.filter((s) => !s.tooSoon);
 
       if (slotsRuleNoteEl) {
+        const notes = [];
         if (isLong && win) {
-          const cutoff = minToTime(win.doMin - longBanHours * 60);
-          slotsRuleNoteEl.hidden = false;
-          slotsRuleNoteEl.textContent =
-            "Ukupni slot je " + slotMin + " min (≥ 150 min): po pravilu salona ne nudi se u zadnja 3 sata radnog dana (najkasniji početak u " + cutoff + ").";
-        } else {
-          slotsRuleNoteEl.hidden = true;
+          notes.push("Ukupni slot je " + slotMin + " min (≥ " + longThreshold + " min): po pravilu salona ne nudi se u zadnja " + longBanHours + " sata radnog dana (najkasniji početak u " + minToTime(win.doMin - longBanHours * 60) + ").");
         }
+        if (all.some((s) => s.tooSoon)) {
+          notes.push("Online rezervacija moguća je najmanje " + noticeText + " unaprijed (vrijeme Europe/Zagreb) — raniji današnji počeci nisu prikazani.");
+        }
+        slotsRuleNoteEl.hidden = !notes.length;
+        slotsRuleNoteEl.textContent = notes.join(" ");
       }
 
-      const slots = getSlotsForSelected();
       slotsGridEl.innerHTML = "";
+      if (!iso) {
+        slotsGridEl.innerHTML = '<p class="slots-empty" style="grid-column:1/-1;color:var(--muted);font-size:0.88rem;margin:0;">Trenutačno nema slobodnih online termina za odabranu uslugu do ' + isoHr(endISO) + " Za dogovor termina nazovite salon: " + phoneHtml + ".</p>";
+        return;
+      }
       if (!slots.length) {
-        slotsGridEl.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:0.88rem;margin:0;">Nema slobodnih termina za odabranu uslugu na ovaj dan. Odaberite drugi datum.</p>';
+        slotsGridEl.innerHTML = '<p class="slots-empty" style="grid-column:1/-1;color:var(--muted);font-size:0.88rem;margin:0;">Nema slobodnih termina za odabranu uslugu na ovaj dan. Odaberite drugi datum.</p>';
         return;
       }
 
@@ -564,6 +672,7 @@
         btn.innerHTML = slot.time + (slot.busy ? "<small>Zauzeto</small>" : "<small>Slobodno</small>");
         btn.addEventListener("click", () => {
           bookState.selectedStartMin = slot.startMin;
+          setError("");
           renderSlots();
           renderSummary();
         });
@@ -575,27 +684,56 @@
       const srv = getCurrentService();
       const len = getCurrentLength();
       const totalMin = getTotalSlotMin();
-      const isWedding = Boolean(srv.requiresSalonApproval);
 
       if (sumServicesEl) sumServicesEl.textContent = srv.naziv;
       if (sumLengthEl) sumLengthEl.textContent = len.cijena_eur > 0 ? len.naziv + " (+" + formatEur(len.cijena_eur) + ")" : len.naziv;
       if (sumSlotLenEl) sumSlotLenEl.textContent = totalMin + " min (okvirno)";
       if (sumTotalEl) sumTotalEl.textContent = formatEur(getTotalPrice());
 
-      if (isWedding) {
-        const wDate = document.getElementById("wedding-date")?.value || "po dogovoru";
+      if (isWeddingSelected()) {
+        const wVal = weddingDateEl?.value || "";
         const wTime = document.getElementById("wedding-time")?.value?.trim() || "Na potvrdu salona";
-        if (sumDateEl) sumDateEl.textContent = wDate;
+        if (sumDateEl) sumDateEl.textContent = isValidISO(wVal) ? isoHr(wVal) : "po dogovoru";
         if (sumSlotEl) sumSlotEl.textContent = wTime + " (zahtjev)";
       } else {
-        if (sumDateEl) sumDateEl.textContent = formatDateHr(bookState.selectedDate);
+        if (sumDateEl) sumDateEl.textContent = bookState.selectedISO ? isoHr(bookState.selectedISO) : "—";
         if (sumSlotEl) {
-          sumSlotEl.textContent = bookState.selectedStartMin !== null
+          sumSlotEl.textContent = bookState.selectedISO && bookState.selectedStartMin !== null
             ? minToTime(bookState.selectedStartMin) + " – " + minToTime(bookState.selectedStartMin + totalMin)
             : "Nema slobodnog termina";
         }
       }
     };
+
+    /* Vjenčane frizure: prošli datumi i datumi prije početka rezervacija nisu dopušteni. */
+    const weddingMinISO = () => firstBookableISO(zgNow());
+    const updateWeddingMin = () => {
+      if (!weddingDateEl) return;
+      const min = weddingMinISO();
+      weddingDateEl.min = min;
+      weddingDateEl.max = endISO;
+      if (weddingDateEl.value && isValidISO(weddingDateEl.value) && weddingDateEl.value < min && !weddingDateEl.dataset.touched) {
+        weddingDateEl.value = min;
+      }
+    };
+
+    /* Ponovno izračunaj sve prema trenutnom vremenu (stranica može dugo ostati otvorena). */
+    function refreshBooking() {
+      const prevISO = bookState.selectedISO;
+      const prevStart = bookState.selectedStartMin;
+      const formVisible = bookingFormEl && !bookingFormEl.hidden;
+      ensureValidSlot();
+      const prevSlot = prevISO && prevStart !== null ? getSlotsFor(prevISO, zgNow().ms).find((s) => s.startMin === prevStart) : null;
+      if (formVisible && prevSlot && prevSlot.tooSoon && !isWeddingSelected() &&
+          (prevISO !== bookState.selectedISO || prevStart !== bookState.selectedStartMin)) {
+        setError("Termin " + isoHr(prevISO) + " u " + minToTime(prevStart) + " više nije dostupan online (prošao je ili počinje za manje od " + noticeText + "). Odabran je sljedeći slobodan termin — provjerite ga prije potvrde.");
+      }
+      updateWeddingMin();
+      renderCalendar();
+      renderSlots();
+      renderSummary();
+      updateConfirmActions();
+    }
 
     function selectServiceInBooking(sid) {
       const srv = MAIN_SERVICES.find((u) => u.id === sid);
@@ -603,9 +741,7 @@
       bookState.category = srv.kategorija;
       bookState.serviceId = srv.id;
       renderServicePickers();
-      ensureValidSlot();
-      renderSlots();
-      renderSummary();
+      refreshBooking();
       const target = document.getElementById("rezervacija");
       if (target) target.scrollIntoView({ behavior: "smooth" });
     }
@@ -614,37 +750,31 @@
       bookCatEl.addEventListener("change", () => {
         bookState.category = bookCatEl.value;
         renderServicePickers();
-        ensureValidSlot();
-        renderSlots();
-        renderSummary();
+        refreshBooking();
       });
     }
     if (bookSrvEl) {
       bookSrvEl.addEventListener("change", () => {
         bookState.serviceId = bookSrvEl.value;
         renderServicePickers();
-        ensureValidSlot();
-        renderSlots();
-        renderSummary();
+        refreshBooking();
       });
     }
-    if (calPrevBtn) {
-      calPrevBtn.addEventListener("click", () => {
-        bookState.viewMonth -= 1;
-        if (bookState.viewMonth < 0) { bookState.viewMonth = 11; bookState.viewYear -= 1; }
-        renderCalendar();
-      });
-    }
-    if (calNextBtn) {
-      calNextBtn.addEventListener("click", () => {
-        bookState.viewMonth += 1;
-        if (bookState.viewMonth > 11) { bookState.viewMonth = 0; bookState.viewYear += 1; }
-        renderCalendar();
-      });
-    }
+    const moveMonth = (delta) => {
+      bookState.viewMonth += delta;
+      if (bookState.viewMonth < 0) { bookState.viewMonth = 11; bookState.viewYear -= 1; }
+      if (bookState.viewMonth > 11) { bookState.viewMonth = 0; bookState.viewYear += 1; }
+      clampViewMonth(zgNow()); // navigacija nikad ne vodi u prošlost
+      renderCalendar();
+    };
+    if (calPrevBtn) calPrevBtn.addEventListener("click", () => moveMonth(-1));
+    if (calNextBtn) calNextBtn.addEventListener("click", () => moveMonth(1));
     ["wedding-date", "wedding-time"].forEach((id) => {
       const el = document.getElementById(id);
-      if (el) el.addEventListener("input", renderSummary);
+      if (el) el.addEventListener("input", () => {
+        if (el === weddingDateEl) weddingDateEl.dataset.touched = "1";
+        renderSummary();
+      });
     });
 
     const releaseBlockByCode = (code) => {
@@ -652,12 +782,41 @@
       saveUserBlocks();
     };
 
+    const showForm = () => {
+      if (bookingConfirmEl) bookingConfirmEl.hidden = true;
+      if (bookingFormEl) bookingFormEl.hidden = false;
+    };
+    const exitEditMode = () => {
+      bookState.editing = null;
+      if (editNoticeEl) { editNoticeEl.hidden = true; editNoticeEl.innerHTML = ""; }
+      updateSubmitLabel();
+    };
+
+    /* Izmjena/otkaz online samo do otkazDoSati prije termina; nakon toga upućujemo na telefon. */
+    function updateConfirmActions() {
+      if (!currentBooking || !bookingConfirmEl || bookingConfirmEl.hidden) return;
+      const policyEl = document.getElementById("booking-policy");
+      const editBtn = document.getElementById("btn-edit-booking");
+      const cancelBtn = document.getElementById("btn-cancel-booking");
+      if (!policyEl || !editBtn || !cancelBtn) return;
+      const nowMs = Date.now();
+      const allowed = canModifyBooking(currentBooking, nowMs);
+      editBtn.disabled = !allowed;
+      cancelBtn.disabled = !allowed;
+      const deadline = zgToEpoch(currentBooking.dateISO, currentBooking.startMin) - cancelMs;
+      policyEl.className = "booking-policy" + (allowed ? "" : " locked");
+      policyEl.innerHTML = allowed
+        ? "Besplatna online izmjena ili otkaz mogući su najkasnije " + cancelText + " prije termina, tj. do " + zgDateTimeHr(deadline) + " (Europe/Zagreb)."
+        : "<strong>Online izmjena i otkazivanje više nisu mogući</strong> — do termina je manje od " + cancelText + " (rok je istekao " + zgDateTimeHr(deadline) + "). Za izmjenu ili otkaz nazovite salon: " + phoneHtml + ".";
+    }
+
     const showConfirmView = (booking) => {
       if (!bookingFormEl || !bookingConfirmEl) return;
       bookingFormEl.hidden = true;
       bookingConfirmEl.hidden = false;
 
       if (booking.isWedding) {
+        currentBooking = null;
         bookingConfirmEl.innerHTML =
           '<div class="confirm-card">' +
           '  <span class="confirm-code">ZAHTJEV NA POTVRDU SALONA · ' + booking.code + "</span>" +
@@ -672,20 +831,18 @@
           "  </div>" +
           '  <button type="button" class="btn btn-gold btn-sm" id="btn-another-booking">Novi upit / rezervacija</button>' +
           "</div>";
-        const anotherBtn = document.getElementById("btn-another-booking");
-        if (anotherBtn) {
-          anotherBtn.addEventListener("click", () => {
-            bookingConfirmEl.hidden = true;
-            bookingFormEl.hidden = false;
-          });
-        }
+        document.getElementById("btn-another-booking")?.addEventListener("click", () => {
+          showForm();
+          refreshBooking();
+        });
         return;
       }
 
+      currentBooking = booking;
       bookingConfirmEl.innerHTML =
         '<div class="confirm-card">' +
         '  <span class="confirm-code">DEMO POTVRDA · ' + booking.code + "</span>" +
-        "  <h3>Termin je rezerviran (DEMO)</h3>" +
+        "  <h3>" + (booking.wasEdited ? "Termin je izmijenjen (DEMO)" : "Termin je rezerviran (DEMO)") + "</h3>" +
         "  <p>Slot " + booking.timeText + " (" + booking.slotMin + " min) je zaključan bez preklapanja u ovom demo prikazu. Stvarni e-mailovi nisu poslani, a plaćanje je tek u salonu.</p>" +
         '  <div class="confirm-details">' +
         "    <div><span>Usluga</span><strong>" + booking.serviceText + "</strong></div>" +
@@ -694,53 +851,63 @@
         "    <div><span>Klijent</span><strong>" + booking.name + "</strong></div>" +
         "    <div><span>Okvirno (plaćanje u salonu)</span><strong>" + booking.totalText + "</strong></div>" +
         "  </div>" +
+        '  <p class="booking-policy" id="booking-policy"></p>' +
         '  <div class="confirm-actions">' +
         '    <button type="button" class="btn btn-gold btn-sm" id="btn-edit-booking">Izmijeni termin</button>' +
         '    <button type="button" class="btn btn-outline-light btn-sm" id="btn-cancel-booking">Otkaži (demo)</button>' +
         '    <button type="button" class="btn btn-outline-light btn-sm" id="btn-another-booking">Rezerviraj još jedan termin</button>' +
         "  </div>" +
         "</div>";
+      updateConfirmActions();
 
       document.getElementById("btn-edit-booking")?.addEventListener("click", () => {
-        releaseBlockByCode(booking.code);
-        bookState.editingCode = booking.code;
-        bookingConfirmEl.hidden = true;
-        bookingFormEl.hidden = false;
+        if (!canModifyBooking(booking, Date.now())) { updateConfirmActions(); return; }
+        // Stari termin ostaje rezerviran dok se izmjena ne potvrdi; za provjeru preklapanja se zanemaruje.
+        bookState.editing = { code: booking.code, booking };
+        bookState.selectedISO = booking.dateISO;
+        bookState.selectedStartMin = booking.startMin;
+        showMonthOf(booking.dateISO);
+        setError("");
+        showForm();
         if (editNoticeEl) {
           editNoticeEl.hidden = false;
-          editNoticeEl.textContent = "Mijenjate DEMO termin (" + booking.code + "). Prethodni blok (" + booking.dateText + " " + booking.timeText + ") je oslobođen.";
+          editNoticeEl.innerHTML =
+            "Mijenjate DEMO termin (" + booking.code + "): " + booking.dateText + " " + booking.timeText +
+            ". Postojeći termin ostaje rezerviran dok ne potvrdite novi. " +
+            '<button type="button" class="link-btn" id="btn-abort-edit" style="background:none;border:none;padding:0;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer;">Odustani od izmjene</button>';
+          document.getElementById("btn-abort-edit")?.addEventListener("click", () => {
+            exitEditMode();
+            setError("");
+            showConfirmView(booking);
+          });
         }
-        renderSlots();
-        renderSummary();
+        updateSubmitLabel();
+        refreshBooking();
       });
 
       document.getElementById("btn-another-booking")?.addEventListener("click", () => {
-        bookingConfirmEl.hidden = true;
-        bookingFormEl.hidden = false;
-        if (editNoticeEl) editNoticeEl.hidden = true;
-        if (bookingErrorEl) bookingErrorEl.textContent = "";
-        ensureValidSlot();
-        renderSlots();
-        renderSummary();
+        exitEditMode();
+        setError("");
+        showForm();
+        refreshBooking();
       });
 
       document.getElementById("btn-cancel-booking")?.addEventListener("click", () => {
+        if (!canModifyBooking(booking, Date.now())) { updateConfirmActions(); return; }
         releaseBlockByCode(booking.code);
-        bookState.editingCode = null;
-        ensureValidSlot();
-        renderSlots();
-        renderSummary();
+        exitEditMode();
+        currentBooking = null;
+        refreshBooking();
         bookingConfirmEl.innerHTML =
           '<div class="confirm-card">' +
           '  <span class="confirm-code">OTKAZANO (DEMO)</span>' +
           "  <h3>Demo termin je otkazan</h3>" +
-          "  <p>Blok " + booking.timeText + " (" + booking.code + ") je oslobođen i ponovno dostupan u kalendaru.</p>" +
+          "  <p>Blok " + booking.dateText + " " + booking.timeText + " (" + booking.code + ") je oslobođen i ponovno dostupan u kalendaru.</p>" +
           '  <button type="button" class="btn btn-gold btn-sm" id="btn-new-booking">Nova rezervacija</button>' +
           "</div>";
         document.getElementById("btn-new-booking")?.addEventListener("click", () => {
-          bookingConfirmEl.hidden = true;
-          bookingFormEl.hidden = false;
-          if (editNoticeEl) editNoticeEl.hidden = true;
+          showForm();
+          refreshBooking();
         });
       });
     };
@@ -748,20 +915,35 @@
     if (bookingFormEl) {
       bookingFormEl.addEventListener("submit", (e) => {
         e.preventDefault();
+        const now = zgNow(); // svježe vrijeme pri konačnoj potvrdi
         const srv = getCurrentService();
         const len = getCurrentLength();
         const nameVal = (document.getElementById("book-name")?.value || "").trim() || "Demo klijent";
-        const code = bookState.editingCode || "VS-DEMO-" + String(1000 + Math.floor(Math.random() * 8999));
 
         if (srv.requiresSalonApproval) {
-          if (bookingErrorEl) bookingErrorEl.textContent = "";
-          const wDate = document.getElementById("wedding-date")?.value || "po dogovoru";
+          const wVal = weddingDateEl?.value || "";
+          const minISO = firstBookableISO(now);
+          updateWeddingMin();
+          if (wVal && !isValidISO(wVal)) {
+            setError("Unesite ispravan željeni datum ili ostavite polje prazno (dogovor sa salonom).");
+            return;
+          }
+          if (wVal && wVal < minISO) {
+            setError("Željeni datum " + isoHr(wVal) + " je u prošlosti ili prije početka rezervacija. Odaberite datum od " + isoHr(minISO) + " nadalje.");
+            return;
+          }
+          if (wVal && wVal > endISO) {
+            setError("Zahtjevi se primaju za datume do " + isoHr(endISO) + " Za kasnije datume nazovite salon: " + phoneHtml + ".");
+            return;
+          }
+          setError("");
+          exitEditMode();
           const wTime = document.getElementById("wedding-time")?.value?.trim() || "Po dogovoru sa salonom";
           showConfirmView({
             isWedding: true,
-            code,
+            code: "VS-ZAHTJEV-" + String(1000 + Math.floor(Math.random() * 8999)),
             serviceText: srv.naziv,
-            dateText: wDate,
+            dateText: wVal ? isoHr(wVal) : "po dogovoru",
             timeText: wTime,
             name: nameVal,
             totalText: formatEur(getTotalPrice()),
@@ -769,54 +951,71 @@
           return;
         }
 
+        const editing = bookState.editing;
+        if (editing && !canModifyBooking(editing.booking, now.ms)) {
+          setError("Rok za online izmjenu je istekao: do termina " + editing.booking.dateText + " " + editing.booking.timeText + " ostalo je manje od " + cancelText + ". Postojeći termin ostaje rezerviran; za izmjenu nazovite salon: " + phoneHtml + ".");
+          return;
+        }
+
+        const iso = bookState.selectedISO;
         const slotMin = getTotalSlotMin();
-        const win = getWorkingWindow(bookState.selectedDate);
-        if (!win || bookState.selectedStartMin === null) {
-          if (bookingErrorEl) bookingErrorEl.textContent = "Odaberite slobodan datum i početak termina.";
+        const win = getWorkingWindow(iso);
+        if (!iso || !win || bookState.selectedStartMin === null) {
+          setError("Odaberite slobodan datum i početak termina.");
           return;
         }
         const startMin = bookState.selectedStartMin;
         const endMin = startMin + slotMin;
         if (endMin > win.doMin || (slotMin >= longThreshold && startMin > win.doMin - longBanHours * 60)) {
-          if (bookingErrorEl) bookingErrorEl.textContent = "Odabrani termin prelazi dopušteno radno vrijeme salona.";
+          setError("Odabrani termin prelazi dopušteno radno vrijeme salona.");
           return;
         }
-        const busy = getAllBusyForDate(bookState.selectedDate);
+        if (zgToEpoch(iso, startMin) - now.ms < minNoticeMs) {
+          setError("Termin " + isoHr(iso) + " u " + minToTime(startMin) + " više se ne može rezervirati online: rezervacija je moguća najmanje " + noticeText + " unaprijed. Odaberite drugi termin ili nazovite salon: " + phoneHtml + ".");
+          bookState.selectedStartMin = null;
+          ensureValidSlot();
+          renderCalendar();
+          renderSlots();
+          renderSummary();
+          return;
+        }
+        const busy = userBlocks.filter((b) => b.dateISO === iso && (!editing || b.code !== editing.code));
         if (overlaps(startMin, endMin, busy)) {
-          if (bookingErrorEl) {
-            bookingErrorEl.textContent = "Termin " + formatDateHr(bookState.selectedDate) + " u " + minToTime(startMin) + " se preklapa s već zauzetim terminom. Odaberite drugi slobodan termin.";
-          }
+          setError("Termin " + isoHr(iso) + " u " + minToTime(startMin) + " se preklapa s već zauzetim terminom. Odaberite drugi slobodan termin.");
           return;
         }
 
-        if (bookingErrorEl) bookingErrorEl.textContent = "";
-        userBlocks.push({ dateISO: toISO(bookState.selectedDate), startMin, endMin, code });
+        setError("");
+        const code = editing ? editing.code : "VS-DEMO-" + String(1000 + Math.floor(Math.random() * 8999));
+        if (editing) releaseBlockByCode(editing.code);
+        userBlocks.push({ dateISO: iso, startMin, endMin, code });
         saveUserBlocks();
-        bookState.editingCode = null;
-        if (editNoticeEl) editNoticeEl.hidden = true;
-        renderSlots();
-        renderSummary();
+        exitEditMode();
 
         showConfirmView({
           isWedding: false,
+          wasEdited: Boolean(editing),
           code,
+          dateISO: iso,
+          startMin,
           serviceText: srv.naziv,
           lengthText: len.naziv,
-          dateText: formatDateHr(bookState.selectedDate),
+          dateText: isoHr(iso),
           timeText: minToTime(startMin) + " – " + minToTime(endMin),
           slotMin,
           name: nameVal,
           totalText: formatEur(getTotalPrice()),
         });
+        bookState.selectedStartMin = null;
+        refreshBooking();
       });
     }
 
     renderServicePickers();
     renderLengthOptions();
-    renderCalendar();
-    ensureValidSlot();
-    renderSlots();
-    renderSummary();
+    refreshBooking();
+    window.setInterval(refreshBooking, 30000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshBooking(); });
   }
 
   initDataDriven().catch((err) => {
