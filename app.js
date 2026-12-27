@@ -701,7 +701,25 @@
     const submitBtnEl = document.getElementById("btn-submit-booking");
     const weddingDateEl = document.getElementById("wedding-date");
 
-    const setError = (text) => { if (bookingErrorEl) bookingErrorEl.textContent = text || ""; };
+    const setError = (text, withPhones = false) => {
+      if (!bookingErrorEl) return;
+      bookingErrorEl.textContent = text || "";
+      if (!withPhones) return;
+      const addPhone = (href, label) => {
+        const link = document.createElement("a");
+        link.className = "tel";
+        const target = String(href || "");
+        if (/^tel:\+?[0-9]+$/.test(target)) link.setAttribute("href", target);
+        link.textContent = String(label || "");
+        bookingErrorEl.appendChild(link);
+      };
+      addPhone(obrt.telefonFiksniHref || "tel:+38542810586", obrt.telefonFiksni || "042 810 586");
+      if (obrt.telefonMobitel) {
+        bookingErrorEl.appendChild(document.createTextNode(" ili "));
+        addPhone(obrt.telefonMobitelHref, obrt.telefonMobitel);
+      }
+      bookingErrorEl.appendChild(document.createTextNode("."));
+    };
 
     const getCurrentService = () => MAIN_SERVICES.find((u) => u.id === bookState.serviceId) || MAIN_SERVICES[0];
     const getCurrentLength = () => LENGTH_SURCHARGES.find((l) => l.id === bookState.lengthId) || LENGTH_SURCHARGES[0];
@@ -1222,7 +1240,7 @@
             return;
           }
           if (wVal && wVal > endISO) {
-            setError("Zahtjevi se primaju za datume do " + isoHr(endISO) + " Za kasnije datume nazovite salon: " + phoneHtml + ".");
+            setError("Zahtjevi se primaju za datume do " + isoHr(endISO) + " Za kasnije datume nazovite salon: ", true);
             return;
           }
           setError("");
@@ -1245,7 +1263,7 @@
 
         const editing = bookState.editing;
         if (editing && !canModifyBooking(editing.booking, now.ms)) {
-          setError("Rok za online izmjenu je istekao: do termina " + editing.booking.dateText + " " + editing.booking.timeText + " ostalo je manje od " + cancelText + ". Postojeći termin ostaje rezerviran; za izmjenu nazovite salon: " + phoneHtml + ".");
+          setError("Rok za online izmjenu je istekao: do termina " + editing.booking.dateText + " " + editing.booking.timeText + " ostalo je manje od " + cancelText + ". Postojeći termin ostaje rezerviran; za izmjenu nazovite salon: ", true);
           return;
         }
 
@@ -1263,7 +1281,7 @@
           return;
         }
         if (zgToEpoch(iso, startMin) - now.ms < minNoticeMs) {
-          setError("Termin " + isoHr(iso) + " u " + minToTime(startMin) + " više se ne može rezervirati online: rezervacija je moguća najmanje " + noticeText + " unaprijed. Odaberite drugi termin ili nazovite salon: " + phoneHtml + ".");
+          setError("Termin " + isoHr(iso) + " u " + minToTime(startMin) + " više se ne može rezervirati online: rezervacija je moguća najmanje " + noticeText + " unaprijed. Odaberite drugi termin ili nazovite salon: ", true);
           bookState.selectedStartMin = null;
           ensureValidSlot();
           renderCalendar();

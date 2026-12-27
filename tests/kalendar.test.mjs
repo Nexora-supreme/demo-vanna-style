@@ -403,7 +403,43 @@ scenario("10-nema-slobodnih-dana", { now: zg("2027-12-31 16:00"), tz: "Europe/Za
 });
 
 /* ---------- Pokretanje ---------- */
-const SHOTS_ALWAYS = ["01-danas-27-12-2026", "02-5-1-2027-1200", "03-tocno-2-sata", "04-potvrda-nakon-isteka", "09-ljetno-zimsko-vrijeme", "10-nema-slobodnih-dana"];
+/* 11. Poruke o pogrešci s klikabilnim telefonskim brojevima. */
+scenario("11-poruke-pogresaka-telefoni", { now: zg("2027-01-05 12:00"), tz: "Europe/Zagreb" }, async (p) => {
+  const readError = () => p.eval("(() => { const e = document.getElementById('booking-error'); return { text: e.textContent.trim(), links: [...e.querySelectorAll('a')].map(a => ({ text: a.textContent, href: a.getAttribute('href') })), other: [...e.children].filter(c => c.tagName !== 'A').length, visible: !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) }; })()");
+  const verify = async (label, expected) => {
+    const e = await readError();
+    has(e.text, expected, label + ": opis pogreške");
+    check(!/[<>]|&lt;|&gt;|href=/i.test(e.text), label + ": nema sirovog HTML koda", e.text);
+    eq(e.links, [
+      { text: "042 810 586", href: "tel:+38542810586" },
+      { text: "+385 95 658 0070", href: "tel:+385956580070" }
+    ], label + ": klikabilni telefonski brojevi");
+    eq(e.other, 0, label + ": nema drugih HTML elemenata");
+    check(e.visible, label + ": poruka je vidljiva");
+  };
+
+  await p.eval("T.service('Svečane frizure','vjencana-frizura'); T.setWedding('2028-01-05'); T.submit()");
+  await verify("vjenčana frizura nakon 2027.", "Zahtjevi se primaju za datume do 31. 12. 2027.");
+  eq(await p.eval("T.confirmText()"), "", "vjenčana frizura: zahtjev nije poslan");
+  await p.shot("11-greska-vjencanje-{vp}.png");
+
+  await p.eval("T.service('Frizura','frizura-pranje'); T.clickDay('2027-01-07'); T.clickSlot('09:00'); T.submit()");
+  await p.setNow(zg("2027-01-06 08:59"));
+  await p.eval("T.clickEdit(); T.clickSlot('11:00')");
+  await p.setNow(zg("2027-01-06 09:00:01"));
+  await p.eval("T.submit()");
+  await verify("izmjena nakon isteka roka", "Rok za online izmjenu je istekao");
+  eq(await p.eval("T.blocks().map(b => b.startMin)"), [540], "izmjena odbijena: postojeći termin ostaje");
+  await p.shot("11-greska-izmjena-{vp}.png");
+
+  // Sljedeća poruka bez telefona ne smije zadržati prethodne poveznice.
+  await p.eval("document.getElementById('book-contact').value = ''; document.getElementById('btn-submit-booking').click();");
+  has(await p.eval("T.error()"), "Unesite broj telefona", "provjera kontakta i dalje radi");
+  eq(await p.eval("document.querySelectorAll('#booking-error a').length"), 0, "nova poruka ne zadržava stare poveznice");
+  await p.eval("document.getElementById('btn-abort-edit').click()");
+});
+
+const SHOTS_ALWAYS = ["01-danas-27-12-2026", "02-5-1-2027-1200", "03-tocno-2-sata", "04-potvrda-nakon-isteka", "09-ljetno-zimsko-vrijeme", "10-nema-slobodnih-dana", "11-poruke-pogresaka-telefoni"];
 
 async function main() {
   fs.mkdirSync(SHOT_DIR, { recursive: true });
