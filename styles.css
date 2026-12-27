@@ -2522,3 +2522,8 @@ input:not([type=radio]):not([type=checkbox]), select, textarea { border-radius: 
 }
 
 @media (min-width: 981px) { .hero-lead { max-width: 48ch; } }
+
+/* Provjera obrazaca */
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+.confirm-details strong, #club-confirm, #voucher-confirm, .voucher-preview { overflow-wrap: anywhere; }
+#voucher-confirm .edit-notice, #club-confirm .edit-notice { white-space: pre-line; }

@@ -183,7 +183,7 @@ const HELPERS = `(() => {
       const c = $("#book-category"); c.value = cat; c.dispatchEvent(new Event("change"));
       const s = $("#book-service"); s.value = id; s.dispatchEvent(new Event("change"));
     },
-    submit: () => $("#btn-submit-booking").click(),
+    submit: () => { $("#book-name").value = "Ana Testić"; $("#book-contact").value = "091 000 0000"; $("#btn-submit-booking").click(); },
     error: () => $("#booking-error").textContent.trim(),
     formHidden: () => $("#booking-form").hidden,
     confirmText: () => ($("#booking-confirm").hidden ? "" : $("#booking-confirm").textContent.replace(/\\s+/g, " ").trim()),

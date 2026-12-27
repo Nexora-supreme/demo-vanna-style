@@ -234,7 +234,7 @@ async function main() {
         await p.shot("A3-podnozje-" + vp.name + ".png", ".legal-footer");
 
         /* B. Potvrda demo termina */
-        await p.eval("document.getElementById('btn-submit-booking').click()");
+        await p.eval("document.getElementById('book-name').value='Ana Testić'; document.getElementById('book-contact').value='091 000 0000'; document.getElementById('btn-submit-booking').click()");
         const conf = norm(await p.eval("document.getElementById('booking-confirm').textContent"));
         has(conf, "Ovo nije stvarna rezervacija", "potvrda: nije stvarna rezervacija");
         has(conf, "salon ga nije primio", "potvrda: salon termin nije primio");
@@ -245,7 +245,7 @@ async function main() {
         await phonesOneLine(p, "#booking-confirm .confirm-demo", "potvrda termina");
         // termin za manje od 24 h: pravilo izmjene/otkaza upućuje na telefon
         await p.eval("document.getElementById('btn-another-booking').click()");
-        await p.eval("document.querySelector('#cal-days [data-date=\"2027-01-05\"]').click(); document.getElementById('btn-submit-booking').click()");
+        await p.eval("document.querySelector('#cal-days [data-date=\"2027-01-05\"]').click(); document.getElementById('book-name').value='Ana Testić'; document.getElementById('book-contact').value='091 000 0000'; document.getElementById('btn-submit-booking').click()");
         has(norm(await p.eval("document.getElementById('booking-policy').textContent")), "nazovite salon", "potvrda < 24 h upućuje na telefon");
         await phonesOneLine(p, "#booking-policy", "pravilo izmjene/otkaza (< 24 h)");
         await p.shot("B2-potvrda-manje-od-24h-" + vp.name + ".png", "#booking-confirm");
@@ -260,7 +260,7 @@ async function main() {
         has(await p.eval("document.getElementById('btn-submit-booking').textContent"), "demonstracijski zahtjev", "gumb: „Pošalji demonstracijski zahtjev”");
         await p.shot("C1-vjencana-prije-slanja-" + vp.name + ".png", "#booking-form");
         await phonesOneLine(p, "#booking-demo-note", "demo napomena (vjenčana)");
-        await p.eval("document.getElementById('btn-submit-booking').click()");
+        await p.eval("document.getElementById('book-name').value='Ana Testić'; document.getElementById('book-contact').value='091 000 0000'; document.getElementById('btn-submit-booking').click()");
         const wConf = norm(await p.eval("document.getElementById('booking-confirm').textContent"));
         has(wConf, "Demonstracijski zahtjev", "potvrda (vjenčana): demonstracijski zahtjev");
         has(wConf, "Salon ovaj zahtjev nije primio", "potvrda (vjenčana): salon ga nije primio");

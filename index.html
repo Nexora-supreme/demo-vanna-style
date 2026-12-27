@@ -282,11 +282,11 @@
               </p>
               <div class="booking-picker-row" style="margin-bottom:0;">
                 <div class="field" style="margin-bottom:0;">
-                  <label for="wedding-date">Željeni datum</label>
+                  <label for="wedding-date">Željeni datum (opcionalno)</label>
                   <input type="date" id="wedding-date" min="2027-01-04" value="2027-05-15">
                 </div>
                 <div class="field" style="margin-bottom:0;">
-                  <label for="wedding-time">Okvirno željeno vrijeme</label>
+                  <label for="wedding-time">Okvirno željeno vrijeme (opcionalno)</label>
                   <input type="text" id="wedding-time" placeholder="npr. subota prijepodne oko 09:30">
                 </div>
               </div>
@@ -310,13 +310,13 @@
               </div>
 
               <div class="field">
-                <label for="book-name">Ime i prezime (opcionalno u demou)</label>
-                <input type="text" id="book-name" name="name" autocomplete="name" placeholder="npr. Ana Kovač">
+                <label for="book-name">Ime i prezime (obvezno)</label>
+                <input type="text" id="book-name" required name="name" autocomplete="name" placeholder="npr. Ana Kovač">
               </div>
 
               <div class="field">
-                <label for="book-contact">Telefon ili e-mail (opcionalno u demou)</label>
-                <input type="text" id="book-contact" name="contact" placeholder="Za potvrdu termina u live verziji">
+                <label for="book-contact">Telefon ili e-mail (obvezno)</label>
+                <input type="text" id="book-contact" name="contact" required placeholder="npr. 091 234 5678 ili ana@primjer.hr">
               </div>
 
               <div class="field">
@@ -486,12 +486,12 @@
             <form class="panel" id="club-form" novalidate>
               <p class="step-label" style="margin-bottom:0.85rem;"><span class="step-num">★</span> Učlanjenje u Vanna Style Club (DEMO)</p>
               <div class="field">
-                <label for="club-name">Ime i prezime</label>
-                <input type="text" id="club-name" placeholder="npr. Ivana Kovač">
+                <label for="club-name">Ime i prezime (obvezno)</label>
+                <input type="text" id="club-name" autocomplete="name" required placeholder="npr. Ivana Kovač">
               </div>
               <div class="field">
                 <label for="club-contact">Mobitel (SMS) ili e-mail za karticu i podsjetnike</label>
-                <input type="text" id="club-contact" placeholder="npr. +385 9x ... ili e-mail">
+                <input type="text" id="club-contact" required placeholder="npr. 091 234 5678 ili ana@primjer.hr">
               </div>
               <label class="consent-check" for="club-gdpr">
                 <input type="checkbox" id="club-gdpr" name="club_gdpr">
@@ -533,8 +533,8 @@
             </div>
 
             <div class="field">
-              <label for="voucher-to">Ime primatelja</label>
-              <input type="text" id="voucher-to" placeholder="npr. Maja Novak">
+              <label for="voucher-to">Ime primatelja (obvezno)</label>
+              <input type="text" id="voucher-to" required placeholder="npr. Maja Novak">
             </div>
 
             <div class="field">
@@ -547,6 +547,7 @@
               <textarea id="voucher-msg" rows="2" placeholder="Sretan rođendan! Uživaj u vremenu za sebe."></textarea>
             </div>
 
+            <p class="error-msg" id="voucher-error" role="alert"></p>
             <button type="submit" class="btn btn-dark" style="width:100%;">Naruči poklon-bon (DEMO)</button>
             <div id="voucher-confirm" hidden></div>
           </form>

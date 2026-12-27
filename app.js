@@ -78,6 +78,69 @@
     btnPrintQr.addEventListener("click", () => window.print());
   }
 
+  /* Provjera obrazaca: obvezni podaci i ispravan kontakt. */
+  const cleanText = (v) => String(v == null ? "" : v).replace(/[\u200B-\u200D\u2060\uFEFF]/g, "").trim();
+  const fieldValue = (id) => cleanText(document.getElementById(id)?.value);
+  const validEmail = (v) => {
+    if (v.length > 254) return false;
+    const parts = v.split("@");
+    if (parts.length !== 2) return false;
+    const [local, domain] = parts;
+    if (!local || local.length > 64 || !/^[\p{L}\p{N}._%+'-]+$/u.test(local)) return false;
+    if (local.startsWith(".") || local.endsWith(".") || local.includes("..")) return false;
+    const labels = domain.split(".");
+    if (labels.length < 2) return false;
+    if (!labels.every((l) => l.length <= 63 && /^[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?$/u.test(l))) return false;
+    return /^(?:\p{L}{2,}|xn--[a-z0-9-]{2,})$/iu.test(labels[labels.length - 1]);
+  };
+  const validPhone = (v) => {
+    if (!/^\+?[0-9 ()./-]+$/.test(v)) return false;
+    const compact = v.replace(/[ ()./-]/g, "");
+    if (compact.startsWith("+385") || compact.startsWith("00385")) {
+      const national = compact.startsWith("+") ? compact.slice(4) : compact.slice(5);
+      return /^[1-9][0-9]{6,9}$/.test(national);
+    }
+    if (compact.startsWith("+")) return /^\+[1-9][0-9]{7,14}$/.test(compact);
+    if (compact.startsWith("00")) return /^00[1-9][0-9]{7,14}$/.test(compact);
+    return /^0[1-9][0-9]{6,9}$/.test(compact);
+  };
+  const validateFields = (form, errorEl, fields) => {
+    if (!form || !errorEl) return false;
+    form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+    const errors = [];
+    fields.forEach((f) => {
+      const el = document.getElementById(f.id);
+      const value = fieldValue(f.id);
+      let msg = "";
+      if (!value) msg = f.required;
+      else if (f.contact && !validEmail(value) && !validPhone(value)) {
+        msg = "Unesite ispravan broj telefona (npr. 091 234 5678 ili +385 91 234 5678) ili ispravnu e-mail adresu (npr. ana@primjer.hr).";
+      } else if (f.max && value.length > f.max) {
+        msg = f.label + " može imati najviše " + f.max + " znakova.";
+      }
+      if (msg) {
+        errors.push({ el, msg });
+        if (el) {
+          el.setAttribute("aria-invalid", "true");
+          el.setAttribute("aria-describedby", errorEl.id);
+        }
+      }
+    });
+    if (!errors.length) return true;
+    errorEl.replaceChildren();
+    errors.forEach((err, i) => {
+      if (i) errorEl.appendChild(document.createElement("br"));
+      errorEl.appendChild(document.createTextNode(err.msg));
+    });
+    if (errors[0].el) errors[0].el.focus();
+    return false;
+  };
+  document.querySelectorAll("#booking-form, #club-form, #voucher-form").forEach((form) => {
+    form.addEventListener("input", (e) => {
+      if (e.target && e.target.removeAttribute) e.target.removeAttribute("aria-invalid");
+    });
+  });
+
   /* Vanna Style Club Form (separate unchecked GDPR consent) */
   const clubForm = document.getElementById("club-form");
   const clubError = document.getElementById("club-error");
@@ -88,19 +151,30 @@
   if (clubForm && clubError && clubConfirm) {
     clubForm.addEventListener("submit", (e) => {
       e.preventDefault();
+      clubConfirm.hidden = true;
+      clubConfirm.replaceChildren();
+      if (!validateFields(clubForm, clubError, [
+        { id: "club-name", required: "Unesite ime i prezime.", label: "Ime i prezime", max: 100 },
+        { id: "club-contact", required: "Unesite broj mobitela ili e-mail adresu.", contact: true },
+      ])) return;
       if (!clubGdpr || !clubGdpr.checked) {
         clubError.textContent = "Za učlanjenje u Vanna Style Club i primanje podsjetnika potrebna je vaša izričita GDPR privola.";
+        if (clubGdpr) clubGdpr.focus();
         return;
       }
       clubError.textContent = "";
-      const name = (document.getElementById("club-name")?.value || "").trim() || "Članica kluba";
+      const name = fieldValue("club-name");
       const code = "VS-CLUB-" + String(1000 + Math.floor(Math.random() * 8999));
+      const box = document.createElement("div");
+      box.className = "edit-notice";
+      box.style.marginTop = "0.9rem";
+      box.style.marginBottom = "0";
+      const title = document.createElement("strong");
+      title.textContent = "DEMO članstvo aktivirano (" + code + ")";
+      box.append(title, document.createElement("br"),
+        document.createTextNode("Dobrodošli, " + name + "! Vaša digitalna kartica (1 € = 1 bod) je spremna u demo prikazu. Odjava s podsjetnika moguća je u svakom trenutku jednim klikom ili porukom „STOP“."));
+      clubConfirm.replaceChildren(box);
       clubConfirm.hidden = false;
-      clubConfirm.innerHTML =
-        '<div class="edit-notice" style="margin-top:0.9rem;margin-bottom:0;">' +
-        "<strong>DEMO članstvo aktivirano (" + code + ")</strong><br>" +
-        "Dobrodošli, " + name + "! Vaša digitalna kartica (1 € = 1 bod) je spremna u demo prikazu. Odjava s podsjetnika moguća je u svakom trenutku jednim klikom ili porukom „STOP“." +
-        "</div>";
     });
   }
 
@@ -155,17 +229,39 @@
   if (voucherForm && voucherConfirm) {
     voucherForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const opt = VOUCHER_OPTIONS.find((o) => o.id === vSelect?.value) || VOUCHER_OPTIONS[2];
-      const toVal = (vTo?.value || "").trim() || "Draga osoba";
+      const errorEl = document.getElementById("voucher-error");
+      voucherConfirm.hidden = true;
+      voucherConfirm.replaceChildren();
+      if (!validateFields(voucherForm, errorEl, [
+        { id: "voucher-to", required: "Unesite ime primatelja poklon-bona.", label: "Ime primatelja", max: 100 },
+      ])) return;
+      const opt = VOUCHER_OPTIONS.find((o) => o.id === vSelect?.value);
+      if (!opt) {
+        errorEl.textContent = "Odaberite uslugu za poklon-bon.";
+        if (vSelect) vSelect.focus();
+        return;
+      }
+      errorEl.textContent = "";
+      const toVal = fieldValue("voucher-to");
+      const fromVal = fieldValue("voucher-from");
+      const msgVal = fieldValue("voucher-msg");
       const code = "VS-BON-DEMO-" + String(100 + Math.floor(Math.random() * 899));
+      const box = document.createElement("div");
+      box.className = "edit-notice";
+      box.style.marginTop = "1rem";
+      box.style.marginBottom = "0";
+      const title = document.createElement("strong");
+      title.textContent = "DEMO narudžba poklon-bona potvrđena (" + code + ")";
+      box.append(title, document.createElement("br"),
+        document.createTextNode("Za: " + toVal + " · Usluga: " + opt.label + " (" + formatEur(opt.price) + "). "));
+      if (fromVal) box.append(document.createElement("br"), document.createTextNode("Poklanja: " + fromVal));
+      if (msgVal) box.append(document.createElement("br"), document.createTextNode("Posveta: " + msgVal));
+      const special = document.createElement("template");
+      special.innerHTML = specialHtml(voucherService(opt)); // podaci cjenika, svi dijelovi su escapeani
+      box.append(special.content, document.createElement("br"),
+        document.createTextNode("U ovom demo prikazu nema naplate ni slanja e-maila."));
+      voucherConfirm.replaceChildren(box);
       voucherConfirm.hidden = false;
-      voucherConfirm.innerHTML =
-        '<div class="edit-notice" style="margin-top:1rem;margin-bottom:0;">' +
-        "<strong>DEMO narudžba poklon-bona potvrđena (" + code + ")</strong><br>" +
-        "Za: " + toVal + " · Usluga: " + opt.label + " (" + formatEur(opt.price) + "). " +
-        specialHtml(voucherService(opt)) +
-        "U ovom demo prikazu nema naplate ni slanja e-maila." +
-        "</div>";
     });
   }
 
@@ -535,7 +631,16 @@
       try {
         const raw = window.sessionStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed.filter((b) => b && isValidISO(String(b.dateISO))) : [];
+        if (!Array.isArray(parsed)) return [];
+        /* Postojeći ispravni demo zapisi zadržavaju se. Neispravni se zanemaruju.
+           Iz pohrane se preuzimaju samo očekivana polja. */
+        return parsed.filter((b) =>
+          b && typeof b === "object" &&
+          typeof b.dateISO === "string" && isValidISO(b.dateISO) &&
+          Number.isInteger(b.startMin) && Number.isInteger(b.endMin) &&
+          b.startMin >= 0 && b.endMin <= 1440 && b.startMin < b.endMin &&
+          typeof b.code === "string" && b.code.length > 0
+        ).map((b) => ({ dateISO: b.dateISO, startMin: b.startMin, endMin: b.endMin, code: b.code }));
       } catch (e) {
         return [];
       }
@@ -596,7 +701,7 @@
     const submitBtnEl = document.getElementById("btn-submit-booking");
     const weddingDateEl = document.getElementById("wedding-date");
 
-    const setError = (html) => { if (bookingErrorEl) bookingErrorEl.innerHTML = html || ""; };
+    const setError = (text) => { if (bookingErrorEl) bookingErrorEl.textContent = text || ""; };
 
     const getCurrentService = () => MAIN_SERVICES.find((u) => u.id === bookState.serviceId) || MAIN_SERVICES[0];
     const getCurrentLength = () => LENGTH_SURCHARGES.find((l) => l.id === bookState.lengthId) || LENGTH_SURCHARGES[0];
@@ -986,16 +1091,18 @@
         currentBooking = null;
         bookingConfirmEl.innerHTML =
           '<div class="confirm-card">' +
-          '  <span class="confirm-code">DEMONSTRACIJSKI ZAHTJEV · ' + booking.code + "</span>" +
+          '  <span class="confirm-code">DEMONSTRACIJSKI ZAHTJEV · ' + escapeHtml(booking.code == null ? "" : booking.code) + "</span>" +
           "  <h3>Demonstracijski zahtjev za vjenčanu frizuru (DEMO)</h3>" +
           '  <div class="confirm-demo" role="note"><strong>Salon ovaj zahtjev nije primio.</strong> Ovo je samo demonstracija: zahtjev nije poslan salonu, nitko vam se neće javiti i termin nije rezerviran. E-mail se ne šalje. Za vjenčanu frizuru nazovite salon: ' + phoneHtml + ".</div>" +
           "  <p>U stvarnoj verziji vjenčane frizure ne zaključavaju se automatski: salon osobno potvrđuje termin i dogovara probnu frizuru.</p>" +
           '  <div class="confirm-details">' +
-          "    <div><span>Usluga</span><strong>" + booking.serviceText + "</strong></div>" +
-          "    <div><span>Željeni datum</span><strong>" + booking.dateText + "</strong></div>" +
-          "    <div><span>Željeno vrijeme</span><strong>" + booking.timeText + "</strong></div>" +
-          "    <div><span>Klijent</span><strong>" + booking.name + "</strong></div>" +
-          "    <div><span>Okvirno (plaćanje u salonu)</span><strong>" + booking.totalText + "</strong></div>" +
+          "    <div><span>Usluga</span><strong>" + escapeHtml(booking.serviceText == null ? "" : booking.serviceText) + "</strong></div>" +
+          "    <div><span>Željeni datum</span><strong>" + escapeHtml(booking.dateText == null ? "" : booking.dateText) + "</strong></div>" +
+          "    <div><span>Željeno vrijeme</span><strong>" + escapeHtml(booking.timeText == null ? "" : booking.timeText) + "</strong></div>" +
+          "    <div><span>Klijent</span><strong>" + escapeHtml(booking.name == null ? "" : booking.name) + "</strong></div>" +
+          (booking.contact ? "<div><span>Kontakt</span><strong>" + escapeHtml(booking.contact) + "</strong></div>" : "") +
+          (booking.note ? "<div><span>Napomena</span><strong>" + escapeHtml(booking.note) + "</strong></div>" : "") +
+          "    <div><span>Okvirno (plaćanje u salonu)</span><strong>" + escapeHtml(booking.totalText == null ? "" : booking.totalText) + "</strong></div>" +
           (booking.specialHtml ? '<div class="confirm-special">' + booking.specialHtml + "</div>" : "") +
           "  </div>" +
           termsLinksHtml +
@@ -1011,16 +1118,18 @@
       currentBooking = booking;
       bookingConfirmEl.innerHTML =
         '<div class="confirm-card">' +
-        '  <span class="confirm-code">DEMO · ' + booking.code + "</span>" +
+        '  <span class="confirm-code">DEMO · ' + escapeHtml(booking.code == null ? "" : booking.code) + "</span>" +
         "  <h3>" + (booking.wasEdited ? "Demo termin je izmijenjen" : "Demo termin je zabilježen") + "</h3>" +
         '  <div class="confirm-demo" role="note"><strong>Ovo nije stvarna rezervacija.</strong> Termin je zabilježen samo u vašem pregledniku radi demonstracije; salon ga nije primio i ne čuva vam ga. E-mail se ne šalje. Za stvarni termin nazovite salon: ' + phoneHtml + ".</div>" +
         "  <p>Termin od " + minToTime(booking.startMin) + " do " + minToTime(booking.startMin + booking.slotMin) + " (" + booking.slotMin + " min). Ovaj termin zauzet je samo u ovom demo prikazu.</p>" +
         '  <div class="confirm-details">' +
-        "    <div><span>Usluga</span><strong>" + booking.serviceText + "</strong></div>" +
-        "    <div><span>Duljina</span><strong>" + booking.lengthText + "</strong></div>" +
-        "    <div><span>Datum i termin</span><strong>" + booking.dateText + " · " + booking.timeText + "</strong></div>" +
-        "    <div><span>Klijent</span><strong>" + booking.name + "</strong></div>" +
-        "    <div><span>Okvirno (plaćanje u salonu)</span><strong>" + booking.totalText + "</strong></div>" +
+        "    <div><span>Usluga</span><strong>" + escapeHtml(booking.serviceText == null ? "" : booking.serviceText) + "</strong></div>" +
+        "    <div><span>Duljina</span><strong>" + escapeHtml(booking.lengthText == null ? "" : booking.lengthText) + "</strong></div>" +
+        "    <div><span>Datum i termin</span><strong>" + escapeHtml(booking.dateText == null ? "" : booking.dateText) + " · " + escapeHtml(booking.timeText == null ? "" : booking.timeText) + "</strong></div>" +
+        "    <div><span>Klijent</span><strong>" + escapeHtml(booking.name == null ? "" : booking.name) + "</strong></div>" +
+          (booking.contact ? "<div><span>Kontakt</span><strong>" + escapeHtml(booking.contact) + "</strong></div>" : "") +
+          (booking.note ? "<div><span>Napomena</span><strong>" + escapeHtml(booking.note) + "</strong></div>" : "") +
+        "    <div><span>Okvirno (plaćanje u salonu)</span><strong>" + escapeHtml(booking.totalText == null ? "" : booking.totalText) + "</strong></div>" +
           (booking.specialHtml ? '<div class="confirm-special">' + booking.specialHtml + "</div>" : "") +
         "  </div>" +
         '  <p class="booking-policy" id="booking-policy"></p>' +
@@ -1045,7 +1154,7 @@
         if (editNoticeEl) {
           editNoticeEl.hidden = false;
           editNoticeEl.innerHTML =
-            "Mijenjate DEMO termin (" + booking.code + "): " + booking.dateText + " " + booking.timeText +
+            "Mijenjate DEMO termin (" + escapeHtml(booking.code == null ? "" : booking.code) + "): " + escapeHtml(booking.dateText == null ? "" : booking.dateText) + " " + escapeHtml(booking.timeText == null ? "" : booking.timeText) +
             ". Postojeći termin ostaje rezerviran dok ne potvrdite novi. " +
             '<button type="button" class="link-btn" id="btn-abort-edit" style="background:none;border:none;padding:0;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer;">Odustani od izmjene</button>';
           document.getElementById("btn-abort-edit")?.addEventListener("click", () => {
@@ -1076,7 +1185,7 @@
           '  <span class="confirm-code">OTKAZANO (DEMO)</span>' +
           "  <h3>Demo termin je otkazan</h3>" +
           "  <p>Otkazan je samo demonstracijski termin u vašem pregledniku; salon nije primio ni rezervaciju ni otkaz.</p>" +
-          "  <p>Blok " + booking.dateText + " " + booking.timeText + " (" + booking.code + ") je oslobođen i ponovno dostupan u kalendaru.</p>" +
+          "  <p>Blok " + escapeHtml(booking.dateText == null ? "" : booking.dateText) + " " + escapeHtml(booking.timeText == null ? "" : booking.timeText) + " (" + escapeHtml(booking.code == null ? "" : booking.code) + ") je oslobođen i ponovno dostupan u kalendaru.</p>" +
           '  <button type="button" class="btn btn-gold btn-sm" id="btn-new-booking">Nova rezervacija</button>' +
           "</div>";
         document.getElementById("btn-new-booking")?.addEventListener("click", () => {
@@ -1092,7 +1201,13 @@
         const now = zgNow(); // svježe vrijeme pri konačnoj potvrdi
         const srv = getCurrentService();
         const len = getCurrentLength();
-        const nameVal = (document.getElementById("book-name")?.value || "").trim() || "Demo klijent";
+        const nameVal = fieldValue("book-name");
+        const contactVal = fieldValue("book-contact");
+        const noteVal = fieldValue("book-note");
+        if (!validateFields(bookingFormEl, bookingErrorEl, [
+          { id: "book-name", required: "Unesite ime i prezime.", label: "Ime i prezime", max: 100 },
+          { id: "book-contact", required: "Unesite broj telefona ili e-mail adresu.", contact: true },
+        ])) return;
 
         if (srv.requiresSalonApproval) {
           const wVal = weddingDateEl?.value || "";
@@ -1120,6 +1235,8 @@
             dateText: wVal ? isoHr(wVal) : "po dogovoru",
             timeText: wTime,
             name: nameVal,
+            contact: contactVal,
+            note: noteVal,
             totalText: formatEur(getTotalPrice()),
             specialHtml: specialListHtml([srv, len]),
           });
@@ -1179,6 +1296,8 @@
           timeText: minToTime(startMin) + " – " + minToTime(endMin),
           slotMin,
           name: nameVal,
+          contact: contactVal,
+          note: noteVal,
           totalText: formatEur(getTotalPrice()),
           specialHtml: specialListHtml([srv, len]),
         });
