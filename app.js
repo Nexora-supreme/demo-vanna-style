@@ -15,6 +15,38 @@
   ];
 
   const formatEur = (n) => Number(n).toFixed(2).replace(".", ",") + " EUR";
+
+  /* Posebni oblik prodaje: isti podatak kao u javnom CSV cjeniku.
+     Za posebni oblik prodaje u data/usluge.json upisuje se i
+     najniza_cijena_30_dana_eur (najniža cijena u prethodnih 30 dana).
+     Ta cijena nije bazna cijena i nikada se ne izvodi iz nje. */
+  const escapeHtml = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const isSpecialSale = (u) => Boolean(u) && String(u.posebni_oblik_prodaje || "").trim().toUpperCase() === "DA";
+  const specialLabel = (u) => {
+    const kind = typeof u.vrsta_posebnog_oblika_prodaje === "string" ? u.vrsta_posebnog_oblika_prodaje.trim() : "";
+    return kind ? "Posebni oblik prodaje: " + kind : "Posebni oblik prodaje";
+  };
+  const lowestPrice = (u) => {
+    const v = u.najniza_cijena_30_dana_eur;
+    return typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : null;
+  };
+  const lowestText = (u) => {
+    const v = lowestPrice(u);
+    return v === null
+      ? "Najniža cijena u prethodnih 30 dana nije navedena."
+      : "Najniža cijena u prethodnih 30 dana: " + formatEur(v);
+  };
+  const specialHtml = (u, withName = false) => {
+    if (!isSpecialSale(u)) return "";
+    return '<span class="special-sale" data-special-sale="' + escapeHtml(u.id) + '">' +
+      '<strong class="special-sale-label">' + escapeHtml(specialLabel(u)) + "</strong>" +
+      (withName ? '<span class="special-sale-name">' + escapeHtml(u.naziv) + " — " + formatEur(u.cijena_eur) + "</span>" : "") +
+      '<span class="special-sale-low">' + escapeHtml(lowestText(u)) + "</span></span>";
+  };
+  const specialListHtml = (items) => {
+    const special = items.filter(isSpecialSale);
+    return special.map((u) => specialHtml(u, special.length > 1 || items.length > 1)).join("");
+  };
   const pad2 = (n) => String(n).padStart(2, "0");
   const minToTime = (m) => pad2(Math.floor(m / 60)) + ":" + pad2(m % 60);
 
@@ -85,6 +117,7 @@
   const voucherForm = document.getElementById("voucher-form");
   const voucherConfirm = document.getElementById("voucher-confirm");
 
+  const voucherService = (opt) => opt.service || null;
   const updateVoucherPreview = () => {
     const opt = VOUCHER_OPTIONS.find((o) => o.id === vSelect?.value) || VOUCHER_OPTIONS[2];
     const toVal = (vTo?.value || "").trim();
@@ -92,7 +125,21 @@
     const msgVal = (vMsg?.value || "").trim();
     if (vPreviewTo) vPreviewTo.textContent = toVal || "Ime drage osobe";
     if (vPreviewSrv) vPreviewSrv.textContent = opt.label;
-    if (vPreviewPrice) vPreviewPrice.textContent = formatEur(opt.price);
+    if (vPreviewPrice) {
+      vPreviewPrice.textContent = formatEur(opt.price);
+      const preview = vPreviewPrice.closest(".voucher-preview");
+      let note = document.getElementById("vp-special");
+      if (!note && preview) {
+        note = document.createElement("div");
+        note.id = "vp-special";
+        note.className = "voucher-special";
+        preview.appendChild(note);
+      }
+      if (note) {
+        note.innerHTML = specialHtml(voucherService(opt));
+        note.hidden = !note.innerHTML;
+      }
+    }
     if (vPreviewMsg) vPreviewMsg.textContent = msgVal ? "„" + msgVal + "“" : "„Malo vremena samo za tebe u salonu Vanna Style.“";
     if (vPreviewFrom) vPreviewFrom.textContent = fromVal ? "Poklanja: " + fromVal : "Vanna Style · Ludbreg";
   };
@@ -116,6 +163,7 @@
         '<div class="edit-notice" style="margin-top:1rem;margin-bottom:0;">' +
         "<strong>DEMO narudžba poklon-bona potvrđena (" + code + ")</strong><br>" +
         "Za: " + toVal + " · Usluga: " + opt.label + " (" + formatEur(opt.price) + "). " +
+        specialHtml(voucherService(opt)) +
         "U ovom demo prikazu nema naplate ni slanja e-maila." +
         "</div>";
     });
@@ -170,13 +218,60 @@
 
   /* === Dynamic Data-Driven Price List (63 services) & Anti-Overlap 15-min Calendar === */
   async function initDataDriven() {
-    const [cfgRes, uslRes] = await Promise.all([
+    const [cfgRes, uslRes, csvRes] = await Promise.all([
       fetch("data/config.json"),
       fetch("data/usluge.json"),
+      fetch("cjenik.csv", { cache: "no-cache" }).catch(() => null),
     ]);
     const config = await cfgRes.json();
     const uslugeData = await uslRes.json();
     const ALL_SERVICES = uslugeData.usluge;
+
+    /* Cijene i oznake posebnog oblika prodaje čitaju se iz javnog CSV-a,
+       kako bi se stranica i CSV uvijek podudarali. */
+    try {
+      if (!csvRes || !csvRes.ok) throw new Error("CSV nije dostupan");
+      const lines = (await csvRes.text()).replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim() !== "");
+      const rows = new Map();
+      lines.slice(1).forEach((line) => {
+        const c = line.split(";");
+        if (c.length !== 5) throw new Error("Neispravan redak CSV-a");
+        rows.set(c[0], c);
+      });
+      const parsed = ALL_SERVICES.map((u) => {
+        const c = rows.get(u.naziv.replace(/;/g, ","));
+        if (!c) throw new Error("Usluga nedostaje u CSV-u: " + u.naziv);
+        const price = Number(c[1].replace(",", "."));
+        const base = Number(c[3].replace(",", "."));
+        if (!Number.isFinite(price) || !Number.isFinite(base) || !["DA", "NE"].includes(c[2])) throw new Error("Neispravni podaci u CSV-u: " + u.naziv);
+        return { u, price, base, flag: c[2] };
+      });
+      parsed.forEach(({ u, price, base, flag }) => {
+        if (u.cijena_eur !== price || u.bazna_cijena_eur !== base || u.posebni_oblik_prodaje !== flag) {
+          console.warn("Upozorenje: podaci usluge razlikuju se od CSV-a, prikazuje se CSV:", u.naziv);
+        }
+        u.cijena_eur = price;
+        u.bazna_cijena_eur = base;
+        u.posebni_oblik_prodaje = flag;
+      });
+    } catch (err) {
+      console.warn("Upozorenje: cjenik nije usklađen s CSV-om.", err);
+    }
+    ALL_SERVICES.filter(isSpecialSale).forEach((u) => {
+      if (lowestPrice(u) === null) {
+        console.warn("Upozorenje: nedostaje najniža cijena u prethodnih 30 dana za posebni oblik prodaje:", u.naziv);
+      }
+    });
+
+    VOUCHER_OPTIONS.forEach((opt) => {
+      const u = ALL_SERVICES.find((x) => x.naziv === opt.label);
+      if (!u) return;
+      opt.service = u;
+      opt.price = u.cijena_eur;
+      const option = vSelect && Array.from(vSelect.options).find((o) => o.value === opt.id);
+      if (option) option.textContent = u.naziv + " — " + formatEur(u.cijena_eur) + (isSpecialSale(u) ? " — " + specialLabel(u) : "");
+    });
+    updateVoucherPreview();
     const MAIN_SERVICES = ALL_SERVICES.filter((u) => !u.isLengthSurcharge);
     const LENGTH_SURCHARGES = [
       { id: "kratka", naziv: "Kratka / standardna kosa", cijena_eur: 0, kalendar_slot_min: 0 },
@@ -226,7 +321,8 @@
         btn.innerHTML =
           '<span class="range-card-group">' + r.grupa + "</span>" +
           '<span class="range-card-price">' + (r.cijenaOd || r.raspon) + "</span>" +
-          '<span class="range-card-desc">' + r.opis + "</span>";
+          '<span class="range-card-desc">' + r.opis + "</span>" +
+          ALL_SERVICES.filter((u) => u.kategorija === r.kategorijaFilter && isSpecialSale(u)).map((u) => specialHtml(u, true)).join("");
         btn.addEventListener("click", () => {
           priceState.category = r.kategorijaFilter;
           priceState.expanded = true;
@@ -258,6 +354,10 @@
       });
     };
 
+    const mobilePrices = window.matchMedia("(max-width: 760px)");
+    const initialPriceLimit = () => mobilePrices.matches ? 5 : 10;
+    if (mobilePrices.addEventListener) mobilePrices.addEventListener("change", () => renderPriceList());
+
     const renderPriceList = () => {
       if (!priceListEl) return;
       const q = priceState.query.trim().toLowerCase();
@@ -267,7 +367,8 @@
         return matchCat && matchQ;
       });
 
-      const limit = (priceState.expanded || q || priceState.category !== "Sve") ? filtered.length : 10;
+      const initial = initialPriceLimit();
+      const limit = (priceState.expanded || q || priceState.category !== "Sve") ? filtered.length : initial;
       const visible = filtered.slice(0, limit);
 
       if (priceCountEl) {
@@ -275,10 +376,11 @@
       }
 
       if (toggleBarEl && toggleBtnEl) {
-        if (filtered.length > 10 && !q && priceState.category === "Sve") {
+        if (filtered.length > initial && !q && priceState.category === "Sve") {
           toggleBarEl.hidden = false;
+          toggleBtnEl.setAttribute("aria-expanded", String(priceState.expanded));
           toggleBtnEl.textContent = priceState.expanded
-            ? "Sažmi cjenik (prikaži prvih 10)"
+            ? "Sažmi cjenik (prikaži prvih " + initial + ")"
             : "Prikaži svih " + filtered.length + " usluga";
         } else {
           toggleBarEl.hidden = true;
@@ -301,17 +403,16 @@
           ? '<span class="price-pill">Dodaje se uz glavnu uslugu</span>'
           : '<button type="button" class="btn btn-outline-dark btn-sm" data-pick-service="' + u.id + '">' + (u.requiresSalonApproval ? "Zahtjev" : "Odaberi") + "</button>";
         row.innerHTML =
-          '<div role="cell">' +
-          '  <span class="price-cat-tag">' + u.kategorija + "</span>" +
+          '<div class="price-details" role="cell">' +
           '  <h3 class="price-title">' + u.naziv + "</h3>" +
-          '  <p class="price-meta">' + metaParts.join(" · ") + "</p>" +
+          '  <p class="price-meta"><span class="price-cat-tag">' + u.kategorija + "</span> " + metaParts.join(" · ") + "</p>" +
           "</div>" +
-          '<div role="cell"><span class="price-pill">Posebni oblik prodaje: ' + u.posebni_oblik_prodaje + "</span></div>" +
           '<div class="price-amount" role="cell">' +
           '  <span class="price-eur">' + formatEur(u.cijena_eur) + "</span>" +
           '  <span class="price-base">Bazna (10. 9. 2026.): ' + formatEur(u.bazna_cijena_eur) + "</span>" +
           "</div>" +
-          '<div role="cell">' + actionHtml + "</div>";
+          '<div class="price-action" role="cell">' + actionHtml + "</div>" +
+          (isSpecialSale(u) ? '<div class="price-special" role="cell">' + specialHtml(u) + "</div>" : "");
         priceListEl.appendChild(row);
       });
 
@@ -581,12 +682,13 @@
       if (bookSrvEl) {
         bookSrvEl.innerHTML = inCat.map((u) =>
           '<option value="' + u.id + '"' + (u.id === bookState.serviceId ? " selected" : "") + ">" +
-          u.naziv + " — " + formatEur(u.cijena_eur) + " (slot " + u.kalendar_slot_min + " min)</option>"
+          u.naziv + " — " + formatEur(u.cijena_eur) + " (" + u.kalendar_slot_min + " min)" + (isSpecialSale(u) ? " — " + specialLabel(u) : "") + "</option>"
         ).join("");
       }
       const srv = getCurrentService();
       if (bookInfoEl) {
-        bookInfoEl.textContent = "Okvirno trajanje: " + srv.okvirno_trajanje_min + " min · Kalendarski slot s pripremom: " + srv.kalendar_slot_min + " min" + (srv.napomena ? " · " + srv.napomena : "");
+        bookInfoEl.textContent = "Okvirno trajanje: " + srv.okvirno_trajanje_min + " min · Termin s pripremom: " + srv.kalendar_slot_min + " min" + (srv.napomena ? " · " + srv.napomena : "");
+        if (isSpecialSale(srv)) bookInfoEl.insertAdjacentHTML("beforeend", specialHtml(srv));
       }
       const isWedding = Boolean(srv.requiresSalonApproval);
       if (calendarSectionEl) calendarSectionEl.hidden = isWedding;
@@ -605,7 +707,7 @@
         label.innerHTML =
           '<input type="radio" name="hair-length" value="' + opt.id + '"' + (selected ? " checked" : "") + ">" +
           "<strong>" + opt.naziv + "</strong>" +
-          "<span>" + priceTag + "</span>";
+          "<span>" + priceTag + "</span>" + specialHtml(opt);
         label.querySelector("input").addEventListener("change", () => {
           bookState.lengthId = opt.id;
           renderLengthOptions();
@@ -690,7 +792,7 @@
       if (slotsRuleNoteEl) {
         const notes = [];
         if (isLong && win) {
-          notes.push("Ukupni slot je " + slotMin + " min (≥ " + longThreshold + " min): po pravilu salona ne nudi se u zadnja " + longBanHours + " sata radnog dana (najkasniji početak u " + minToTime(win.doMin - longBanHours * 60) + ").");
+          notes.push("Ovaj termin traje " + slotMin + " min. Dulji termini (" + longThreshold + " min ili više) ne počinju u zadnja " + longBanHours + " sata radnog vremena; najkasniji početak je u " + minToTime(win.doMin - longBanHours * 60) + ".");
         }
         if (all.some((s) => s.tooSoon)) {
           notes.push("Online rezervacija moguća je najmanje " + noticeText + " unaprijed (vrijeme Europe/Zagreb) — raniji današnji počeci nisu prikazani.");
@@ -715,7 +817,9 @@
         btn.dataset.startMin = String(slot.startMin);
         btn.className = "slot-btn" + (bookState.selectedStartMin === slot.startMin ? " selected" : "");
         btn.disabled = slot.busy;
-        btn.innerHTML = slot.time + (slot.busy ? "<small>Zauzeto</small>" : "<small>Slobodno</small>");
+        btn.innerHTML = slot.time + (slot.busy ? "<small>Zauzeto</small>" : "");
+        btn.setAttribute("aria-label", slot.time + (slot.busy ? ", zauzeto" : ", slobodan termin"));
+        btn.setAttribute("aria-pressed", String(!slot.busy && bookState.selectedStartMin === slot.startMin));
         btn.addEventListener("click", () => {
           bookState.selectedStartMin = slot.startMin;
           setError("");
@@ -735,6 +839,11 @@
       if (sumLengthEl) sumLengthEl.textContent = len.cijena_eur > 0 ? len.naziv + " (+" + formatEur(len.cijena_eur) + ")" : len.naziv;
       if (sumSlotLenEl) sumSlotLenEl.textContent = totalMin + " min (okvirno)";
       if (sumTotalEl) sumTotalEl.textContent = formatEur(getTotalPrice());
+      const sumSpecialEl = document.getElementById("sum-special");
+      if (sumSpecialEl) {
+        sumSpecialEl.innerHTML = specialListHtml([srv, len]);
+        sumSpecialEl.hidden = !sumSpecialEl.innerHTML;
+      }
 
       if (isWeddingSelected()) {
         const wVal = weddingDateEl?.value || "";
@@ -875,6 +984,7 @@
           "    <div><span>Željeno vrijeme</span><strong>" + booking.timeText + "</strong></div>" +
           "    <div><span>Klijent</span><strong>" + booking.name + "</strong></div>" +
           "    <div><span>Okvirno (plaćanje u salonu)</span><strong>" + booking.totalText + "</strong></div>" +
+          (booking.specialHtml ? '<div class="confirm-special">' + booking.specialHtml + "</div>" : "") +
           "  </div>" +
           termsLinksHtml +
           '  <button type="button" class="btn btn-gold btn-sm" id="btn-another-booking">Novi upit / rezervacija</button>' +
@@ -892,13 +1002,14 @@
         '  <span class="confirm-code">DEMO · ' + booking.code + "</span>" +
         "  <h3>" + (booking.wasEdited ? "Demo termin je izmijenjen" : "Demo termin je zabilježen") + "</h3>" +
         '  <div class="confirm-demo" role="note"><strong>Ovo nije stvarna rezervacija.</strong> Termin je zabilježen samo u vašem pregledniku radi demonstracije; salon ga nije primio i ne čuva vam ga. E-mail se ne šalje. Za stvarni termin nazovite salon: ' + phoneHtml + ".</div>" +
-        "  <p>Slot " + booking.timeText + " (" + booking.slotMin + " min) zauzet je bez preklapanja samo u ovom demo prikazu.</p>" +
+        "  <p>Termin od " + minToTime(booking.startMin) + " do " + minToTime(booking.startMin + booking.slotMin) + " (" + booking.slotMin + " min). Ovaj termin zauzet je samo u ovom demo prikazu.</p>" +
         '  <div class="confirm-details">' +
         "    <div><span>Usluga</span><strong>" + booking.serviceText + "</strong></div>" +
         "    <div><span>Duljina</span><strong>" + booking.lengthText + "</strong></div>" +
         "    <div><span>Datum i termin</span><strong>" + booking.dateText + " · " + booking.timeText + "</strong></div>" +
         "    <div><span>Klijent</span><strong>" + booking.name + "</strong></div>" +
         "    <div><span>Okvirno (plaćanje u salonu)</span><strong>" + booking.totalText + "</strong></div>" +
+          (booking.specialHtml ? '<div class="confirm-special">' + booking.specialHtml + "</div>" : "") +
         "  </div>" +
         '  <p class="booking-policy" id="booking-policy"></p>' +
         termsLinksHtml +
@@ -998,6 +1109,7 @@
             timeText: wTime,
             name: nameVal,
             totalText: formatEur(getTotalPrice()),
+            specialHtml: specialListHtml([srv, len]),
           });
           return;
         }
@@ -1056,6 +1168,7 @@
           slotMin,
           name: nameVal,
           totalText: formatEur(getTotalPrice()),
+          specialHtml: specialListHtml([srv, len]),
         });
         bookState.selectedStartMin = null;
         refreshBooking();
