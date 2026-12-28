@@ -27,7 +27,8 @@
       "odMin": 540,
       "doMin": 840
     },
-    "ned": null
+    "ned": null,
+    "poDogovoruNapomena": "Za svadbene, svečane frizure i veće narudžbe mogući su termini po dogovoru i izvan redovnog radnog vremena."
   },
   "kalendar": {
     "pocetakRezervacija": "2027-01-04",
@@ -78,46 +79,19 @@
     "instagram": "",
     "facebook": ""
   },
-  "loyalty": {
-    "naziv": "Vanna Style Club",
-    "bodoviPoEuru": 1,
-    "pragNagradeBodovi": 100,
-    "nagradaTekst": "5 € popusta ili gratis Maska / K18 peptide / Masaža vlasišta",
-    "razine": [
-      {
-        "naziv": "Srebrna razina",
-        "pragEurGod": 300,
-        "pogodnost": "Prioritetni podsjetnici i rođendanski poklon tretman"
-      },
-      {
-        "naziv": "Zlatna razina",
-        "pragEurGod": 600,
-        "pogodnost": "Besplatna njega uz bojanje + prioritetni termini i rođendanski poklon"
-      }
-    ],
-    "rodjendan": "Besplatna masaža vlasišta ili maska u mjesecu rođendana",
-    "preporuka": "5 € popusta za vas i 5 € za prijateljicu na sljedeći posjet",
-    "podsjetnici": [
-      {
-        "usluga": "Muško šišanje / fade",
-        "ritam": "svakih 3–4 tjedna"
-      },
-      {
-        "usluga": "Žensko šišanje",
-        "ritam": "svakih 6–8 tjedana"
-      },
-      {
-        "usluga": "Bojanje / izrast",
-        "ritam": "svakih 4–6 tjedana"
-      },
-      {
-        "usluga": "Pramenovi",
-        "ritam": "svakih 8–10 tjedana"
-      },
-      {
-        "usluga": "Minival",
-        "ritam": "svaka 3 mjeseca"
-      }
+  "poklonBonovi": {
+    "prefiksKoda": "VS-BON-",
+    "minIznosEur": 10,
+    "maxIznosEur": 500,
+    "statusi": [
+      "Čeka uplatu",
+      "Aktivan",
+      "Iskorišten"
     ]
+  },
+  "googlePohrana": {
+    "appsScriptUrl": "",
+    "nacinRada": "demo",
+    "napomena": "Upišite URL objavljene Google Apps Script web aplikacije s Google računa vlasnice tek nakon potpisanog DPA ugovora."
   }
 }

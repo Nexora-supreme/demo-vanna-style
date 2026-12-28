@@ -1,0 +1,141 @@
+Pokrenuto: 2026-12-28T13:53:11.107Z · Chrome headless · 390x844, 1440x900
+
+✓ A-obrazac-i-prozor @ 390x844 (41 provjera)
+    ok   rečenica o prihvaćanju uvjeta je iznad gumba za potvrdu
+    ok   demo napomena je prije gumba za potvrdu
+    ok   rečenica o prihvaćanju ima 16 px
+    ok   kontrast rečenice ≥ 7:1 (WCAG AAA)
+    ok   poveznica na uvjete 16 px, kontrast ≥ 4,5:1
+    ok   kontrast demo napomene ≥ 4,5:1
+    ok   stara sitna rečenica ispod gumba je uklonjena
+    ok   prije slanja: demo ne stvara stvarnu rezervaciju
+    ok   prije slanja: salon termin ne prima
+    ok   privatnost odvojena od prihvaćanja uvjeta
+    ok   obrazac ne sugerira cijenu iznad istaknute
+    ok   obrazac: cijena ne prelazi istaknutu
+    ok   poveznica na uvjete bez JS-a otvara novu karticu
+    ok   klik na uvjete otvara prozor
+    ok   prozor prikazuje isti tekst kao stalna stranica (jedna verzija)
+    ok   prozor: oznaka prijedloga
+    ok   prozor: puna stalna adresa uvjeta
+    ok   prozor uvjeta: 6 brojeva telefona, svaki u jednom retku
+    ok   nakon zatvaranja prozora uneseni podaci i odabrani termin ostaju
+    ok   „Stalna stranica uvjeta” otvara se u novoj kartici
+    ok   nakon otvaranja stalne stranice obrazac i dalje sadrži unesene podatke
+    ok   demo napomena (termin): 2 brojeva telefona, svaki u jednom retku
+    ok   podnožje: 2 brojeva telefona, svaki u jednom retku
+    ok   podnožje: poveznica na stalnu stranicu i preuzimanje kopije
+    ok   potvrda: nije stvarna rezervacija
+    ok   potvrda: salon termin nije primio
+    ok   potvrda: e-mail se ne šalje
+    ok   potvrda ne tvrdi da je e-mail poslan
+    ok   potvrda: poveznica na stalnu stranicu i preuzimanje uvjeta
+    ok   potvrda termina: 2 brojeva telefona, svaki u jednom retku
+    ok   potvrda < 24 h upućuje na telefon
+    ok   pravilo izmjene/otkaza (< 24 h): 2 brojeva telefona, svaki u jednom retku
+    ok   prije slanja (vjenčana): demonstracijski zahtjev
+    ok   prije slanja (vjenčana): salon ga ne prima
+    ok   gumb: „Pošalji demonstracijski zahtjev”
+    ok   demo napomena (vjenčana): 2 brojeva telefona, svaki u jednom retku
+    ok   potvrda (vjenčana): demonstracijski zahtjev
+    ok   potvrda (vjenčana): salon ga nije primio
+    ok   potvrda (vjenčana) ne kaže da je zahtjev zaprimljen
+    ok   potvrda (vjenčana): 2 brojeva telefona, svaki u jednom retku
+    ok   nema JS grešaka ni upozorenja u konzoli
+✓ D-stalna-stranica @ 390x844 (24 provjera)
+    ok   oznaka prijedloga na stalnoj stranici
+    ok   puna stalna adresa navedena na oba mjesta
+    ok   adresa je poveznica na točan URL
+    ok   nema više skraćene adrese /uvjeti/
+    ok   puna adresa ne širi stranicu (bez vodoravnog pomicanja)
+    ok   stalna stranica uvjeta: 6 brojeva telefona, svaki u jednom retku
+    ok   oznaka prijedloga u podnožju stranice
+    ok   cijena ne prelazi istaknutu cijenu
+    ok   druga/dodatna usluga samo uz izričit pristanak prije usluge
+    ok   bez izmišljenih naknada
+    ok   riječ „naknada” javlja se samo u rečenici da je nema
+    ok   privatnost odvojena od prihvaćanja uvjeta
+    ok   pravna osnova: izvršavanje ugovora
+    ok   radno vrijeme nepromijenjeno
+    ok   rok za izmjenu/otkaz 24 h
+    ok   najava 2 h
+    ok   demo napomena na stalnoj stranici
+    ok   stranica uvjeta ne navodi (ne mijenja) cijene
+    ok   stranica je samostalna (bez vanjskih CSS/JS) — preuzeta kopija je potpuna
+    ok   „Preuzmi kopiju” preuzima identičnu kopiju stranice
+    ok   gumb za ispis postoji
+    ok   pri ispisu skriveni su gumbi i traka
+    ok   pri ispisu oznaka prijedloga ostaje vidljiva
+    ok   nema JS grešaka u konzoli
+✓ A-obrazac-i-prozor @ 1440x900 (41 provjera)
+    ok   rečenica o prihvaćanju uvjeta je iznad gumba za potvrdu
+    ok   demo napomena je prije gumba za potvrdu
+    ok   rečenica o prihvaćanju ima 16 px
+    ok   kontrast rečenice ≥ 7:1 (WCAG AAA)
+    ok   poveznica na uvjete 16 px, kontrast ≥ 4,5:1
+    ok   kontrast demo napomene ≥ 4,5:1
+    ok   stara sitna rečenica ispod gumba je uklonjena
+    ok   prije slanja: demo ne stvara stvarnu rezervaciju
+    ok   prije slanja: salon termin ne prima
+    ok   privatnost odvojena od prihvaćanja uvjeta
+    ok   obrazac ne sugerira cijenu iznad istaknute
+    ok   obrazac: cijena ne prelazi istaknutu
+    ok   poveznica na uvjete bez JS-a otvara novu karticu
+    ok   klik na uvjete otvara prozor
+    ok   prozor prikazuje isti tekst kao stalna stranica (jedna verzija)
+    ok   prozor: oznaka prijedloga
+    ok   prozor: puna stalna adresa uvjeta
+    ok   prozor uvjeta: 6 brojeva telefona, svaki u jednom retku
+    ok   nakon zatvaranja prozora uneseni podaci i odabrani termin ostaju
+    ok   „Stalna stranica uvjeta” otvara se u novoj kartici
+    ok   nakon otvaranja stalne stranice obrazac i dalje sadrži unesene podatke
+    ok   demo napomena (termin): 2 brojeva telefona, svaki u jednom retku
+    ok   podnožje: 2 brojeva telefona, svaki u jednom retku
+    ok   podnožje: poveznica na stalnu stranicu i preuzimanje kopije
+    ok   potvrda: nije stvarna rezervacija
+    ok   potvrda: salon termin nije primio
+    ok   potvrda: e-mail se ne šalje
+    ok   potvrda ne tvrdi da je e-mail poslan
+    ok   potvrda: poveznica na stalnu stranicu i preuzimanje uvjeta
+    ok   potvrda termina: 2 brojeva telefona, svaki u jednom retku
+    ok   potvrda < 24 h upućuje na telefon
+    ok   pravilo izmjene/otkaza (< 24 h): 2 brojeva telefona, svaki u jednom retku
+    ok   prije slanja (vjenčana): demonstracijski zahtjev
+    ok   prije slanja (vjenčana): salon ga ne prima
+    ok   gumb: „Pošalji demonstracijski zahtjev”
+    ok   demo napomena (vjenčana): 2 brojeva telefona, svaki u jednom retku
+    ok   potvrda (vjenčana): demonstracijski zahtjev
+    ok   potvrda (vjenčana): salon ga nije primio
+    ok   potvrda (vjenčana) ne kaže da je zahtjev zaprimljen
+    ok   potvrda (vjenčana): 2 brojeva telefona, svaki u jednom retku
+    ok   nema JS grešaka ni upozorenja u konzoli
+✓ D-stalna-stranica @ 1440x900 (25 provjera)
+    ok   oznaka prijedloga na stalnoj stranici
+    ok   puna stalna adresa navedena na oba mjesta
+    ok   adresa je poveznica na točan URL
+    ok   nema više skraćene adrese /uvjeti/
+    ok   puna adresa ne širi stranicu (bez vodoravnog pomicanja)
+    ok   stalna stranica uvjeta: 6 brojeva telefona, svaki u jednom retku
+    ok   oznaka prijedloga u podnožju stranice
+    ok   cijena ne prelazi istaknutu cijenu
+    ok   druga/dodatna usluga samo uz izričit pristanak prije usluge
+    ok   bez izmišljenih naknada
+    ok   riječ „naknada” javlja se samo u rečenici da je nema
+    ok   privatnost odvojena od prihvaćanja uvjeta
+    ok   pravna osnova: izvršavanje ugovora
+    ok   radno vrijeme nepromijenjeno
+    ok   rok za izmjenu/otkaz 24 h
+    ok   najava 2 h
+    ok   demo napomena na stalnoj stranici
+    ok   stranica uvjeta ne navodi (ne mijenja) cijene
+    ok   stranica je samostalna (bez vanjskih CSS/JS) — preuzeta kopija je potpuna
+    ok   „Preuzmi kopiju” preuzima identičnu kopiju stranice
+    ok   gumb za ispis postoji
+    ok   pri ispisu skriveni su gumbi i traka
+    ok   pri ispisu oznaka prijedloga ostaje vidljiva
+    ok   ispis u PDF (A4) uspijeva
+    ok   nema JS grešaka u konzoli
+✓ E-mreža (1 provjera)
+    ok   nijedan zahtjev za slanje e-maila (samo statične datoteke)
+
+Ukupno provjera: 132, neuspjelih: 0

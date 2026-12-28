@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vanna Style — Frizerski salon Ludbreg (DEMO)</title>
-  <meta name="description" content="Frizerski salon Obrt Vanna Style, Koprivnička 28, Ludbreg. Cjenik svih 63 frizerskih usluga, pametno online naručivanje termina bez preklapanja, Vanna Style Club i poklon-bonovi.">
+  <meta name="description" content="Frizerski salon Obrt Vanna Style, Koprivnička 28, Ludbreg. Cjenik svih 63 frizerskih usluga, pametno online naručivanje termina bez preklapanja, termini po dogovoru i poklon-bonovi.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171412'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23D6B67B' stroke-width='2'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='27' font-weight='600' fill='%23D6B67B' text-anchor='middle'%3EVS%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -15,7 +15,7 @@
   <!-- Diskretna DEMO oznaka -->
   <div class="demo-bar" role="status">
     <strong>DEMO PRIKAZ</strong>
-    <span class="demo-long">Prijedlog nove web stranice za Obrt Vanna Style · Narudžbe, Vanna Style Club i poklon-bonovi su demonstracijski i ne šalju stvarne e-mailove.</span>
+    <span class="demo-long">Prijedlog nove web stranice za Obrt Vanna Style · Narudžbe, upiti po dogovoru i poklon-bonovi su demonstracijski i ne šalju stvarne e-mailove.</span>
     <span class="demo-short">Probna stranica, rezervacije se ne šalju</span>
   </div>
 
@@ -31,7 +31,6 @@
         <a href="#cjenik">Cjenik (63)</a>
         <a href="#rezervacija">Rezervacija</a>
         <a href="#posjet">Vaš posjet</a>
-        <a href="#club">Vanna Club</a>
         <a href="#poklon-bon">Poklon-bonovi</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
@@ -133,7 +132,7 @@
             </div>
             <div>
               <dt>Radno vrijeme</dt>
-              <dd>Pon–Pet 09–17<br>Sub 09–14</dd>
+              <dd>Pon–Pet 09–17<br>Sub 09–14<br><span class="hero-hours-note">Svadbene i svečane po dogovoru</span></dd>
             </div>
             <div>
               <dt>Telefon</dt>
@@ -266,6 +265,9 @@
                 <span>Sub: 09:00–14:00</span>
                 <span>Ned i državni blagdani RH: zatvoreno</span>
               </div>
+              <p class="hours-inquiry-note">
+                Za svadbene, svečane frizure i veće narudžbe mogući su termini po dogovoru i izvan redovnog radnog vremena — <a href="#termin-po-dogovoru" class="inline-link">pošaljite upit za termin po dogovoru ↓</a>.
+              </p>
 
               <div class="slots-wrap">
                 <p class="step-label" style="margin-bottom:0.55rem;">Slobodni termini za <span id="slots-date-label"></span></p>
@@ -349,6 +351,60 @@
             <div id="booking-confirm" hidden></div>
           </div>
         </div>
+
+        <!-- TERMIN PO DOGOVORU (SVADBENE, SVEČANE FRIZURE I VEĆE NARUDŽBE) -->
+        <div class="panel custom-hours-card" id="termin-po-dogovoru">
+          <div class="custom-hours-head">
+            <div>
+              <span class="section-eyebrow">Termini po dogovoru · Izvan redovnog radnog vremena</span>
+              <h3>Svadbene, svečane frizure i veće narudžbe</h3>
+              <p>Za vjenčanja, svečane prigode i grupne dolaske (više osoba) moguće je dogovoriti termin i izvan redovnog radnog vremena. Pošaljite upit i salon će vam potvrditi mogućnosti.</p>
+            </div>
+          </div>
+          <form id="custom-hours-form" class="custom-hours-form" novalidate>
+            <div class="custom-hours-grid">
+              <div class="field">
+                <label for="custom-type">Vrsta narudžbe</label>
+                <select id="custom-type">
+                  <option value="Svadbena frizura">Svadbena frizura</option>
+                  <option value="Svečana frizura">Svečana frizura</option>
+                  <option value="Veća narudžba (više osoba)">Veća narudžba (više osoba)</option>
+                  <option value="Ostalo po dogovoru">Ostalo po dogovoru</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="custom-date">Željeni datum (obvezno)</label>
+                <input type="date" id="custom-date" min="2027-01-04" required>
+              </div>
+              <div class="field">
+                <label for="custom-time">Okvirno željeno vrijeme (obvezno)</label>
+                <input type="text" id="custom-time" required placeholder="npr. subota u 07:00 ili nedjelja ujutro">
+              </div>
+              <div class="field">
+                <label for="custom-people">Broj osoba (opcionalno)</label>
+                <input type="number" id="custom-people" min="1" max="20" placeholder="npr. 3">
+              </div>
+              <div class="field">
+                <label for="custom-name">Ime i prezime (obvezno)</label>
+                <input type="text" id="custom-name" autocomplete="name" required placeholder="npr. Petra Horvat">
+              </div>
+              <div class="field">
+                <label for="custom-contact">Telefon ili e-mail (obvezno)</label>
+                <input type="text" id="custom-contact" required placeholder="npr. 091 234 5678 ili petra@primjer.hr">
+              </div>
+            </div>
+            <div class="field">
+              <label for="custom-note">Kratki opis / napomena (opcionalno)</label>
+              <textarea id="custom-note" rows="2" placeholder="npr. mladenka + 2 kume, probna frizura tjedan ranije"></textarea>
+            </div>
+            <p class="error-msg" id="custom-error" role="alert"></p>
+            <div class="custom-hours-actions">
+              <button type="submit" class="btn btn-dark">Pošalji upit za termin po dogovoru (DEMO)</button>
+              <span class="custom-hours-demo-hint">Demo način: ne šalje stvarni e-mail. Za brzi dogovor nazovite <a class="tel" href="tel:+38542810586">042 810 586</a>.</span>
+            </div>
+            <div id="custom-confirm" hidden></div>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -408,120 +464,31 @@
       </div>
     </section>
 
-    <!-- VANNA STYLE CLUB (FAZA 1 LOYALTY, 0 €/mj) -->
-    <section class="section section-soft" id="club">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">Vanna Style Club · Program vjernosti</span>
-          <h2>Svaki posjet nagrađujemo — bez papira i aplikacija</h2>
-          <p>
-            Digitalna loyalty kartica preko QR koda na pultu ili ogledalu. Skupljajte bodove po stvarnoj potrošnji, ostvarujte rođendanske poklone i primajte pravodobne podsjetnike za sljedeći termin.
-          </p>
-        </div>
-
-        <div class="club-grid">
-          <div>
-            <div class="club-perks">
-              <div class="club-perk">
-                <span class="club-perk-label">Bodovi po potrošnji</span>
-                <strong>1 € = 1 bod</strong>
-                <p>100 bodova donosi <strong>5 € popusta</strong> ili gratis <strong>Masku / K18 peptide / Masažu vlasišta</strong>.</p>
-              </div>
-              <div class="club-perk">
-                <span class="club-perk-label">Srebrna &amp; Zlatna razina</span>
-                <strong>300 € / 600 € godišnje</strong>
-                <p>Srebrna od 300 €/god, Zlatna od 600 €/god (uključuje besplatnu njegu uz bojanje).</p>
-              </div>
-              <div class="club-perk">
-                <span class="club-perk-label">Rođendanski poklon</span>
-                <strong>Besplatan tretman</strong>
-                <p>Besplatna masaža vlasišta ili hranjiva maska u mjesecu vašeg rođendana.</p>
-              </div>
-              <div class="club-perk">
-                <span class="club-perk-label">Preporuka prijateljice</span>
-                <strong>5 € za obje</strong>
-                <p>Kada preporučite prijateljicu, obje dobivate 5 € popusta na sljedeći posjet.</p>
-              </div>
-            </div>
-
-            <div class="reminders-box">
-              <h3>Pametni podsjetnici po vrsti usluge</h3>
-              <ul class="reminders-list">
-                <li><span>Muško šišanje / fade</span><strong>3–4 tjedna</strong></li>
-                <li><span>Žensko šišanje</span><strong>6–8 tjedana</strong></li>
-                <li><span>Bojanje / izrast</span><strong>4–6 tjedana</strong></li>
-                <li><span>Pramenovi</span><strong>8–10 tjedana</strong></li>
-                <li><span>Minival</span><strong>3 mjeseca</strong></li>
-              </ul>
-            </div>
-
-            <p style="font-size:0.84rem;color:var(--muted);margin:0;">
-              Detalji bodovanja, valjanosti i izmjena dostupni su u <button type="button" data-open-modal="modal-club-rules" style="background:none;border:none;padding:0;color:var(--gold-text);font-weight:700;cursor:pointer;text-decoration:underline;">Pravilima Vanna Style Cluba (demo)</button>.
-            </p>
-          </div>
-
-          <div>
-            <!-- Digitalna QR kartica za pult/ogledalo -->
-            <div class="qr-pass-card" aria-label="Pregled digitalne QR kartice Vanna Style Club">
-              <div class="qr-pass-top">
-                <div>
-                  <span class="voucher-label">Vanna Style Club · Digitalna kartica</span>
-                  <div style="font-size:0.78rem;color:var(--light-muted);margin-top:0.15rem;">QR kartica za pult / ogledalo (Wallet preview)</div>
-                </div>
-                <div class="voucher-monogram" aria-hidden="true">VS</div>
-              </div>
-              <div class="qr-pass-body">
-                <div class="qr-box" id="club-qr-box" aria-label="QR kod za učlanjenje u Vanna Style Club"></div>
-                <div>
-                  <div style="font-family:var(--font-serif);font-size:1.55rem;line-height:1.1;margin-bottom:0.35rem;">1 € = 1 bod</div>
-                  <div style="font-size:0.84rem;color:var(--light-muted);margin-bottom:0.8rem;">
-                    Skenirajte u salonu za učlanjenje u 15 sekundi. 100 bodova = 5 € popusta ili gratis njega.
-                  </div>
-                  <button type="button" class="btn btn-gold btn-sm" data-open-modal="modal-qr-print">Kartica za pult / ispis</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Demo obrazac za učlanjenje (zaseban, neoznačen GDPR checkbox) -->
-            <form class="panel" id="club-form" novalidate>
-              <p class="step-label" style="margin-bottom:0.85rem;"><span class="step-num">★</span> Učlanjenje u Vanna Style Club (DEMO)</p>
-              <div class="field">
-                <label for="club-name">Ime i prezime (obvezno)</label>
-                <input type="text" id="club-name" autocomplete="name" required placeholder="npr. Ivana Kovač">
-              </div>
-              <div class="field">
-                <label for="club-contact">Mobitel (SMS) ili e-mail za karticu i podsjetnike</label>
-                <input type="text" id="club-contact" required placeholder="npr. 091 234 5678 ili ana@primjer.hr">
-              </div>
-              <label class="consent-check" for="club-gdpr">
-                <input type="checkbox" id="club-gdpr" name="club_gdpr">
-                <span>
-                  Dajem izričitu privolu Obrtu Vanna Style za učlanjenje u Vanna Style Club i slanje podsjetnika za sljedeći termin te pogodnosti putem SMS-a ili e-pošte (ZEK čl. 50., GDPR čl. 6. st. 1. t. a). Privola je potpuno odvojena od rezervacije termina; <strong>besplatna odjava moguća je u svakom trenutku jednim klikom ili porukom „STOP“</strong>.
-                </span>
-              </label>
-              <p class="error-msg" id="club-error" role="alert"></p>
-              <button type="submit" class="btn btn-dark" style="width:100%;">Aktiviraj Vanna Style Club (DEMO)</button>
-              <div id="club-confirm" hidden></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- POKLON-BONOVI (DEMO) -->
     <section class="section" id="poklon-bon">
       <div class="container">
         <div class="section-head">
-          <span class="section-eyebrow">Poklon-bonovi · DEMO</span>
+          <span class="section-eyebrow">Poklon-bonovi · Jedinstveni kod i praćenje salda</span>
           <h2>Poklonite trenutak pažnje dragoj osobi</h2>
           <p>
-            Odaberite uslugu iz važećeg cjenika i odmah pogledajte kako izgleda vaš personalizirani poklon-bon salona Vanna Style.
+            Odaberite uslugu iz važećeg cjenika ili vlastiti iznos. Svaki bon dobiva jedinstveni kod, početni status <strong>Čeka uplatu</strong> te automatsko praćenje potrošenog i preostalog salda nakon aktivacije.
           </p>
         </div>
 
         <div class="voucher-grid">
           <form class="panel" id="voucher-form" novalidate>
-            <div class="field">
+            <div class="voucher-mode-tabs" role="radiogroup" aria-label="Vrsta poklon-bona">
+              <label class="voucher-mode-opt">
+                <input type="radio" name="voucher_mode" id="voucher-mode-service" value="service" checked>
+                <span>Usluga iz cjenika</span>
+              </label>
+              <label class="voucher-mode-opt">
+                <input type="radio" name="voucher_mode" id="voucher-mode-amount" value="amount">
+                <span>Vlastiti iznos (EUR)</span>
+              </label>
+            </div>
+
+            <div class="field" id="voucher-service-wrap">
               <label for="voucher-service">Odaberite uslugu</label>
               <select id="voucher-service">
                 <option value="v-sisanje">Šišanje (pranje) — 15,00 EUR</option>
@@ -532,14 +499,24 @@
               </select>
             </div>
 
+            <div class="field" id="voucher-amount-wrap" hidden>
+              <label for="voucher-amount">Iznos poklon-bona u EUR (10 – 500 EUR)</label>
+              <input type="number" id="voucher-amount" min="10" max="500" step="1" value="50" placeholder="npr. 50">
+            </div>
+
             <div class="field">
               <label for="voucher-to">Ime primatelja (obvezno)</label>
               <input type="text" id="voucher-to" required placeholder="npr. Maja Novak">
             </div>
 
             <div class="field">
-              <label for="voucher-from">Od koga je poklon (opcionalno)</label>
-              <input type="text" id="voucher-from" placeholder="npr. Od obitelji">
+              <label for="voucher-from">Ime kupca / od koga je poklon (obvezno)</label>
+              <input type="text" id="voucher-from" required placeholder="npr. Ivana Kovač ili Od obitelji">
+            </div>
+
+            <div class="field">
+              <label for="voucher-contact">Telefon ili e-mail kupca za kod i aktivaciju (obvezno)</label>
+              <input type="text" id="voucher-contact" required placeholder="npr. 091 234 5678 ili ivana@primjer.hr">
             </div>
 
             <div class="field">
@@ -547,34 +524,58 @@
               <textarea id="voucher-msg" rows="2" placeholder="Sretan rođendan! Uživaj u vremenu za sebe."></textarea>
             </div>
 
+            <ul class="rules-list voucher-flow-list">
+              <li>Po slanju bon dobiva jedinstveni kod (npr. <code>VS-BON-XXXXXX</code>) i status <strong>Čeka uplatu</strong>.</li>
+              <li>Po zaprimljenoj uplati (u salonu ili na račun) vlasnica jednim klikom u Google tablici mijenja status u <strong>Aktivan</strong>.</li>
+              <li>Svako korištenje u salonu automatski umanjuje saldo i prikazuje preostali iznos.</li>
+            </ul>
+
             <p class="error-msg" id="voucher-error" role="alert"></p>
             <button type="submit" class="btn btn-dark" style="width:100%;">Naruči poklon-bon (DEMO)</button>
             <div id="voucher-confirm" hidden></div>
           </form>
 
-          <div class="voucher-preview" aria-live="polite">
-            <div class="voucher-top">
-              <div>
-                <span class="voucher-label">Poklon-bon · Vanna Style</span>
-                <div style="font-size:0.78rem;color:var(--light-muted);margin-top:0.2rem;">Koprivnička 28, Ludbreg</div>
+          <div class="voucher-right-col">
+            <div class="voucher-preview" aria-live="polite">
+              <div class="voucher-top">
+                <div>
+                  <span class="voucher-label">Poklon-bon · Vanna Style</span>
+                  <div style="font-size:0.78rem;color:var(--light-muted);margin-top:0.2rem;">Koprivnička 28, Ludbreg</div>
+                </div>
+                <div class="voucher-monogram" aria-hidden="true">VS</div>
               </div>
-              <div class="voucher-monogram" aria-hidden="true">VS</div>
+
+              <div class="voucher-body">
+                <span class="voucher-for">Za</span>
+                <div class="voucher-recipient" id="vp-recipient">Ime drage osobe</div>
+                <div class="voucher-service" id="vp-service">Bojanje, (šišanje), frizura, njega</div>
+                <p class="voucher-message" id="vp-msg">„Malo vremena samo za tebe u salonu Vanna Style.“</p>
+              </div>
+
+              <div class="voucher-meta-bar">
+                <span class="voucher-code-pill" id="vp-code">Kod: VS-BON-XXXXXX</span>
+                <span class="voucher-status-pill status-pending" id="vp-status">Čeka uplatu</span>
+              </div>
+
+              <div class="voucher-foot">
+                <div>
+                  <div id="vp-from">Vanna Style · Ludbreg</div>
+                  <div>Rezervacija termina: 042 810 586</div>
+                </div>
+                <div class="voucher-price-tag" id="vp-price">60,00 EUR</div>
+              </div>
             </div>
 
-            <div class="voucher-body">
-              <span class="voucher-for">Za</span>
-              <div class="voucher-recipient" id="vp-recipient">Ime drage osobe</div>
-              <div class="voucher-service" id="vp-service">Bojanje, (šišanje), frizura, njega</div>
-              <p class="voucher-message" id="vp-msg">„Malo vremena samo za tebe u salonu Vanna Style.“</p>
-            </div>
-
-            <div class="voucher-foot">
-              <div>
-                <div id="vp-from">Vanna Style · Ludbreg</div>
-                <div>Rezervacija termina: 042 810 586</div>
+            <form class="panel voucher-check-panel" id="voucher-check-form" novalidate>
+              <p class="step-label" style="margin-bottom:0.65rem;"><span class="step-num">€</span> Provjera statusa i preostalog salda</p>
+              <p class="voucher-check-hint">Unesite jedinstveni kod bona (probni kodovi: <code>VS-BON-AKTIV1</code>, <code>VS-BON-CEKA01</code>, <code>VS-BON-ISKOR1</code> ili kod koji ste upravo naručili).</p>
+              <div class="voucher-check-row">
+                <input type="text" id="voucher-check-code" placeholder="npr. VS-BON-AKTIV1" aria-label="Kod poklon-bona">
+                <button type="submit" class="btn btn-dark btn-sm">Provjeri</button>
               </div>
-              <div class="voucher-price-tag" id="vp-price">60,00 EUR</div>
-            </div>
+              <p class="error-msg" id="voucher-check-error" role="alert"></p>
+              <div id="voucher-check-result" hidden></div>
+            </form>
           </div>
         </div>
       </div>
@@ -635,6 +636,7 @@
           <p>Ponedjeljak – Petak: 09:00 – 17:00</p>
           <p>Subota: 09:00 – 14:00</p>
           <p>Nedjelja i državni blagdani RH: zatvoreno</p>
+          <p class="hours-special-note">Svadbene, svečane frizure i veće narudžbe: termini po dogovoru (moguće i izvan redovnog radnog vremena).</p>
         </div>
       </div>
 
@@ -648,7 +650,6 @@
           <div class="legal-links">
             <a href="uvjeti/index.html" class="link-btn" target="_blank" rel="noopener" id="footer-terms-link">Opći uvjeti rezervacije (prijedlog) ↗</a>
             <a href="uvjeti/index.html" class="link-btn" download="vanna-style-opci-uvjeti-rezervacije-prijedlog-2026-12-27.html">Uvjeti — preuzmi kopiju</a>
-            <button type="button" class="link-btn" data-open-modal="modal-club-rules">Pravila Vanna Style Cluba</button>
             <button type="button" class="link-btn" data-open-modal="modal-privacy">Politika privatnosti i kolačići</button>
             <a href="64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261221_1100.csv" class="link-btn" download>Cjenik (.csv)</a>
             <a href="cjenik.csv" class="link-btn" download>/cjenik.csv</a>
@@ -690,47 +691,6 @@
     </div>
   </div>
 
-  <!-- MODAL: PRAVILA VANNA STYLE CLUBA (DEMO) -->
-  <div class="modal-backdrop" id="modal-club-rules" role="dialog" aria-modal="true" aria-labelledby="modal-club-rules-title">
-    <div class="modal-dialog">
-      <button type="button" class="modal-close" data-close-modal aria-label="Zatvori">×</button>
-      <h3 id="modal-club-rules-title">Pravila Vanna Style Cluba (DEMO)</h3>
-      <p><em>Napomena: Prijedlog pravila programa vjernosti za DEMO prikaz — vlasnica obrta potvrđuje završni tekst prije live objave.</em></p>
-
-      <h4>1. Članstvo i bodovanje</h4>
-      <p>Članstvo u Vanna Style Clubu je besplatno. Za svaki potrošeni 1,00 EUR u salonu član ostvaruje 1 bod.</p>
-
-      <h4>2. Iskorištenje bodova i razine</h4>
-      <ul>
-        <li>Prikupljenih <strong>100 bodova</strong> moguće je zamijeniti za <strong>5,00 EUR popusta</strong> na uslugu ili besplatnu njegu (Maska, K18 peptide ili Masaža vlasišta).</li>
-        <li><strong>Srebrna razina</strong> ostvaruje se s 300,00 EUR godišnje potrošnje, a <strong>Zlatna razina</strong> sa 600,00 EUR godišnje potrošnje (uključuje besplatnu njegu uz bojanje).</li>
-        <li><strong>Rođendanski poklon:</strong> besplatna masaža vlasišta ili maska u mjesecu rođendana.</li>
-        <li><strong>Preporuka prijateljice:</strong> po ostvarenom prvom posjetu preporučene osobe, obje klijentice dobivaju 5,00 EUR popusta na sljedeći posjet.</li>
-      </ul>
-
-      <h4>3. Valjanost bodova</h4>
-      <p>Prikupljeni bodovi vrijede <strong>12 mjeseci</strong> od dana stjecanja, nakon čega neiskorišteni bodovi istječu. Bodovi se ne mogu zamijeniti za gotovinu.</p>
-
-      <h4>4. Podsjetnici, privola i odjava (ZEK čl. 50.)</h4>
-      <p>Slanje podsjetnika za sljedeći termin i obavijesti o pogodnostima temelji se isključivo na zasebnoj, dobrovoljnoj privoli člana (odvojenoj od rezervacije termina). Član se može <strong>besplatno odjaviti u svakom trenutku jednim klikom u e-poruci ili slanjem poruke „STOP“</strong>, odnosno javljanjem na hrescivana@gmail.com.</p>
-
-      <h4>5. Izmjene i ukidanje programa</h4>
-      <p>Obrt Vanna Style zadržava pravo izmjene ili ukidanja programa vjernosti uz prethodnu obavijest članovima najmanje 30 dana unaprijed, pri čemu članovi imaju pravo iskoristiti dotad prikupljene važeće bodove do dana prestanka programa.</p>
-    </div>
-  </div>
-
-  <!-- MODAL: QR KARTICA ZA PULT / ISPIS -->
-  <div class="modal-backdrop" id="modal-qr-print" role="dialog" aria-modal="true" aria-labelledby="modal-qr-print-title">
-    <div class="modal-dialog" style="max-width:460px;text-align:center;">
-      <button type="button" class="modal-close" data-close-modal aria-label="Zatvori">×</button>
-      <h3 id="modal-qr-print-title" style="padding-right:0;">QR kartica za pult i ogledalo</h3>
-      <p>Skenirajte mobitelom za brzi pristup Vanna Style Clubu i online naručivanju termina.</p>
-      <div id="club-qr-modal-box" style="width:210px;height:210px;margin:1rem auto;padding:0.75rem;background:#FFFFFF;border:1px solid var(--border);border-radius:14px;"></div>
-      <p style="font-size:0.86rem;color:var(--ink);font-weight:600;margin-bottom:1rem;">Obrt Vanna Style · Koprivnička 28, Ludbreg<br>1 € = 1 bod · 100 bodova = 5 € ili gratis njega</p>
-      <button type="button" class="btn btn-dark btn-sm" id="btn-print-qr">Ispiši karticu za pult</button>
-    </div>
-  </div>
-
   <!-- MODAL: POLITIKA PRIVATNOSTI I KOLAČIĆI -->
   <div class="modal-backdrop" id="modal-privacy" role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title">
     <div class="modal-dialog">
@@ -742,11 +702,10 @@
       <p>Obrt Vanna Style, vl. Ivana Hrešć, Koprivnička 28, 42230 Ludbreg, OIB: 64885821404. Kontakt za zaštitu osobnih podataka: hrescivana@gmail.com.</p>
 
       <h4>2. Svrha i opseg obrade podataka</h4>
-      <p>U ovom DEMO prikazu podaci uneseni u obrasce za rezervaciju, Vanna Style Club i poklon-bonove ostaju isključivo u vašem pregledniku i ne šalju se na vanjske poslužitelje. U produkcijskoj verziji podaci se obrađuju radi ugovaranja termina te — isključivo uz zasebnu privolu — radi vođenja bodova u Vanna Style Clubu i slanja podsjetnika.</p>
+      <p>U ovom DEMO prikazu podaci uneseni u obrasce za rezervaciju, upite po dogovoru i poklon-bonove ostaju isključivo u vašem pregledniku i ne šalju se na vanjske poslužitelje. U produkcijskoj verziji podaci se obrađuju isključivo radi ugovaranja termina, rješavanja upita po dogovoru te izdavanja i praćenja salda poklon-bonova.</p>
 
       <h4>3. Pravna osnova obrade (čl. 6. st. 1. GDPR-a)</h4>
       <ul>
-        <li><strong>Privola</strong> (čl. 6. st. 1. t. a i ZEK čl. 50.): učlanjenje u Vanna Style Club i slanje podsjetnika za termine / pogodnosti putem SMS-a ili e-pošte; privola se može povući u svakom trenutku bez naknade (jednim klikom ili porukom „STOP“).</li>
         <li><strong>Izvršenje ugovora</strong> (čl. 6. st. 1. t. b): obrada podataka potrebna za rezervaciju, izmjenu i potvrdu termina te poklon-bonove.</li>
         <li><strong>Zakonska obveza</strong> (čl. 6. st. 1. t. c): obrada podataka pri zaprimanju i rješavanju pisanih prigovora potrošača (ZZP čl. 10.).</li>
         <li><strong>Legitimni interes</strong> (čl. 6. st. 1. t. f): zaštita prava obrta u slučaju spora te osiguranje sigurnog i ispravnog rada stranice.</li>
@@ -755,7 +714,7 @@
       <h4>4. Rokovi čuvanja podataka</h4>
       <ul>
         <li><strong>Podaci za rezervaciju termina:</strong> čuvaju se do izvršenja termina ili njegova otkazivanja, a najdulje koliko je potrebno za dogovor s klijentom.</li>
-        <li><strong>Podaci Vanna Style Cluba i podsjetnika:</strong> čuvaju se do povlačenja privole / odjave člana ili prestanka programa.</li>
+        <li><strong>Podaci o poklon-bonovima:</strong> čuvaju se do iskorištenja ili isteka poklon-bona te u rokovima propisanima računovodstvenim propisima.</li>
         <li><strong>Pisani prigovori potrošača:</strong> čuvaju se najmanje 1 godinu od dana zaprimanja pisanog prigovora, u skladu sa Zakonom o zaštiti potrošača.</li>
         <li>Podaci koji se moraju čuvati zbog drugih zakonskih obveza (npr. računovodstvenih) čuvaju se u rokovima propisanima tim propisima.</li>
       </ul>

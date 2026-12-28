@@ -15,6 +15,15 @@
   ];
 
   const formatEur = (n) => Number(n).toFixed(2).replace(".", ",") + " EUR";
+  const formatServicePrice = (u) => {
+    if (!u) return "—";
+    const tip = String(u.tip_cijene || "fiksna").toLowerCase();
+    if (tip === "od") return "od " + formatEur(u.cijena_eur);
+    if (tip === "raspon" && typeof u.cijena_do_eur === "number") {
+      return Number(u.cijena_eur).toFixed(2).replace(".", ",") + " – " + formatEur(u.cijena_do_eur);
+    }
+    return formatEur(u.cijena_eur);
+  };
 
   /* Posebni oblik prodaje: isti podatak kao u javnom CSV cjeniku.
      Za posebni oblik prodaje u data/usluge.json upisuje se i
@@ -64,18 +73,6 @@
         menuToggle.setAttribute("aria-expanded", "false");
       });
     });
-  }
-
-  /* Pravi ISO/IEC 18004 QR (verzija 4, ECC M, quiet zone 4 modula), generiran offline (segno); kodira: https://nexora-supreme.github.io/demo-vanna-style/#club */
-  const qrSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="QR kod Vanna Style Club: https://nexora-supreme.github.io/demo-vanna-style/#club"><rect width="100%" height="100%" fill="#FFFFFF"/><g fill="#000000"><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="23" y="4" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="25" y="4" width="1" height="1"/><rect x="27" y="4" width="1" height="1"/><rect x="30" y="4" width="1" height="1"/><rect x="31" y="4" width="1" height="1"/><rect x="32" y="4" width="1" height="1"/><rect x="33" y="4" width="1" height="1"/><rect x="34" y="4" width="1" height="1"/><rect x="35" y="4" width="1" height="1"/><rect x="36" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="17" y="5" width="1" height="1"/><rect x="21" y="5" width="1" height="1"/><rect x="22" y="5" width="1" height="1"/><rect x="25" y="5" width="1" height="1"/><rect x="27" y="5" width="1" height="1"/><rect x="30" y="5" width="1" height="1"/><rect x="36" y="5" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="23" y="6" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="27" y="6" width="1" height="1"/><rect x="30" y="6" width="1" height="1"/><rect x="32" y="6" width="1" height="1"/><rect x="33" y="6" width="1" height="1"/><rect x="34" y="6" width="1" height="1"/><rect x="36" y="6" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="16" y="7" width="1" height="1"/><rect x="18" y="7" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="20" y="7" width="1" height="1"/><rect x="21" y="7" width="1" height="1"/><rect x="23" y="7" width="1" height="1"/><rect x="26" y="7" width="1" height="1"/><rect x="30" y="7" width="1" height="1"/><rect x="32" y="7" width="1" height="1"/><rect x="33" y="7" width="1" height="1"/><rect x="34" y="7" width="1" height="1"/><rect x="36" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="17" y="8" width="1" height="1"/><rect x="18" y="8" width="1" height="1"/><rect x="21" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="23" y="8" width="1" height="1"/><rect x="26" y="8" width="1" height="1"/><rect x="28" y="8" width="1" height="1"/><rect x="30" y="8" width="1" height="1"/><rect x="32" y="8" width="1" height="1"/><rect x="33" y="8" width="1" height="1"/><rect x="34" y="8" width="1" height="1"/><rect x="36" y="8" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="22" y="9" width="1" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="24" y="9" width="1" height="1"/><rect x="26" y="9" width="1" height="1"/><rect x="28" y="9" width="1" height="1"/><rect x="30" y="9" width="1" height="1"/><rect x="36" y="9" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="22" y="10" width="1" height="1"/><rect x="24" y="10" width="1" height="1"/><rect x="26" y="10" width="1" height="1"/><rect x="28" y="10" width="1" height="1"/><rect x="30" y="10" width="1" height="1"/><rect x="31" y="10" width="1" height="1"/><rect x="32" y="10" width="1" height="1"/><rect x="33" y="10" width="1" height="1"/><rect x="34" y="10" width="1" height="1"/><rect x="35" y="10" width="1" height="1"/><rect x="36" y="10" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="21" y="11" width="1" height="1"/><rect x="22" y="11" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="24" y="11" width="1" height="1"/><rect x="26" y="11" width="1" height="1"/><rect x="27" y="11" width="1" height="1"/><rect x="28" y="11" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="21" y="12" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="25" y="12" width="1" height="1"/><rect x="26" y="12" width="1" height="1"/><rect x="27" y="12" width="1" height="1"/><rect x="28" y="12" width="1" height="1"/><rect x="30" y="12" width="1" height="1"/><rect x="33" y="12" width="1" height="1"/><rect x="35" y="12" width="1" height="1"/><rect x="36" y="12" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="8" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="22" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="24" y="13" width="1" height="1"/><rect x="25" y="13" width="1" height="1"/><rect x="27" y="13" width="1" height="1"/><rect x="30" y="13" width="1" height="1"/><rect x="31" y="13" width="1" height="1"/><rect x="33" y="13" width="1" height="1"/><rect x="34" y="13" width="1" height="1"/><rect x="36" y="13" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="15" y="14" width="1" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="20" y="14" width="1" height="1"/><rect x="21" y="14" width="1" height="1"/><rect x="22" y="14" width="1" height="1"/><rect x="26" y="14" width="1" height="1"/><rect x="27" y="14" width="1" height="1"/><rect x="28" y="14" width="1" height="1"/><rect x="29" y="14" width="1" height="1"/><rect x="30" y="14" width="1" height="1"/><rect x="31" y="14" width="1" height="1"/><rect x="32" y="14" width="1" height="1"/><rect x="33" y="14" width="1" height="1"/><rect x="35" y="14" width="1" height="1"/><rect x="36" y="14" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="18" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="23" y="15" width="1" height="1"/><rect x="24" y="15" width="1" height="1"/><rect x="26" y="15" width="1" height="1"/><rect x="27" y="15" width="1" height="1"/><rect x="28" y="15" width="1" height="1"/><rect x="29" y="15" width="1" height="1"/><rect x="30" y="15" width="1" height="1"/><rect x="31" y="15" width="1" height="1"/><rect x="33" y="15" width="1" height="1"/><rect x="36" y="15" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="7" y="16" width="1" height="1"/><rect x="8" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="12" y="16" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="1"/><rect x="26" y="16" width="1" height="1"/><rect x="27" y="16" width="1" height="1"/><rect x="28" y="16" width="1" height="1"/><rect x="29" y="16" width="1" height="1"/><rect x="32" y="16" width="1" height="1"/><rect x="33" y="16" width="1" height="1"/><rect x="35" y="16" width="1" height="1"/><rect x="36" y="16" width="1" height="1"/><rect x="5" y="17" width="1" height="1"/><rect x="6" y="17" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="15" y="17" width="1" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/><rect x="26" y="17" width="1" height="1"/><rect x="31" y="17" width="1" height="1"/><rect x="35" y="17" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="7" y="18" width="1" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="10" y="18" width="1" height="1"/><rect x="11" y="18" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="16" y="18" width="1" height="1"/><rect x="17" y="18" width="1" height="1"/><rect x="19" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="21" y="18" width="1" height="1"/><rect x="22" y="18" width="1" height="1"/><rect x="23" y="18" width="1" height="1"/><rect x="24" y="18" width="1" height="1"/><rect x="28" y="18" width="1" height="1"/><rect x="30" y="18" width="1" height="1"/><rect x="31" y="18" width="1" height="1"/><rect x="32" y="18" width="1" height="1"/><rect x="5" y="19" width="1" height="1"/><rect x="7" y="19" width="1" height="1"/><rect x="8" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="12" y="19" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="20" y="19" width="1" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="25" y="19" width="1" height="1"/><rect x="26" y="19" width="1" height="1"/><rect x="28" y="19" width="1" height="1"/><rect x="29" y="19" width="1" height="1"/><rect x="30" y="19" width="1" height="1"/><rect x="32" y="19" width="1" height="1"/><rect x="33" y="19" width="1" height="1"/><rect x="34" y="19" width="1" height="1"/><rect x="5" y="20" width="1" height="1"/><rect x="8" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="11" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="14" y="20" width="1" height="1"/><rect x="15" y="20" width="1" height="1"/><rect x="16" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="20" y="20" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="25" y="20" width="1" height="1"/><rect x="26" y="20" width="1" height="1"/><rect x="27" y="20" width="1" height="1"/><rect x="29" y="20" width="1" height="1"/><rect x="30" y="20" width="1" height="1"/><rect x="32" y="20" width="1" height="1"/><rect x="33" y="20" width="1" height="1"/><rect x="34" y="20" width="1" height="1"/><rect x="4" y="21" width="1" height="1"/><rect x="5" y="21" width="1" height="1"/><rect x="6" y="21" width="1" height="1"/><rect x="7" y="21" width="1" height="1"/><rect x="8" y="21" width="1" height="1"/><rect x="9" y="21" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="19" y="21" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="27" y="21" width="1" height="1"/><rect x="28" y="21" width="1" height="1"/><rect x="29" y="21" width="1" height="1"/><rect x="30" y="21" width="1" height="1"/><rect x="32" y="21" width="1" height="1"/><rect x="33" y="21" width="1" height="1"/><rect x="35" y="21" width="1" height="1"/><rect x="36" y="21" width="1" height="1"/><rect x="4" y="22" width="1" height="1"/><rect x="5" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="7" y="22" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="14" y="22" width="1" height="1"/><rect x="15" y="22" width="1" height="1"/><rect x="18" y="22" width="1" height="1"/><rect x="19" y="22" width="1" height="1"/><rect x="21" y="22" width="1" height="1"/><rect x="22" y="22" width="1" height="1"/><rect x="25" y="22" width="1" height="1"/><rect x="28" y="22" width="1" height="1"/><rect x="31" y="22" width="1" height="1"/><rect x="32" y="22" width="1" height="1"/><rect x="34" y="22" width="1" height="1"/><rect x="8" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="16" y="23" width="1" height="1"/><rect x="17" y="23" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="23" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="26" y="23" width="1" height="1"/><rect x="27" y="23" width="1" height="1"/><rect x="29" y="23" width="1" height="1"/><rect x="30" y="23" width="1" height="1"/><rect x="32" y="23" width="1" height="1"/><rect x="35" y="23" width="1" height="1"/><rect x="5" y="24" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="8" y="24" width="1" height="1"/><rect x="9" y="24" width="1" height="1"/><rect x="10" y="24" width="1" height="1"/><rect x="11" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="15" y="24" width="1" height="1"/><rect x="16" y="24" width="1" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="19" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="25" y="24" width="1" height="1"/><rect x="27" y="24" width="1" height="1"/><rect x="33" y="24" width="1" height="1"/><rect x="34" y="24" width="1" height="1"/><rect x="36" y="24" width="1" height="1"/><rect x="4" y="25" width="1" height="1"/><rect x="6" y="25" width="1" height="1"/><rect x="7" y="25" width="1" height="1"/><rect x="9" y="25" width="1" height="1"/><rect x="12" y="25" width="1" height="1"/><rect x="15" y="25" width="1" height="1"/><rect x="16" y="25" width="1" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="19" y="25" width="1" height="1"/><rect x="22" y="25" width="1" height="1"/><rect x="23" y="25" width="1" height="1"/><rect x="25" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/><rect x="30" y="25" width="1" height="1"/><rect x="31" y="25" width="1" height="1"/><rect x="33" y="25" width="1" height="1"/><rect x="34" y="25" width="1" height="1"/><rect x="36" y="25" width="1" height="1"/><rect x="6" y="26" width="1" height="1"/><rect x="7" y="26" width="1" height="1"/><rect x="9" y="26" width="1" height="1"/><rect x="10" y="26" width="1" height="1"/><rect x="11" y="26" width="1" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="13" y="26" width="1" height="1"/><rect x="15" y="26" width="1" height="1"/><rect x="16" y="26" width="1" height="1"/><rect x="20" y="26" width="1" height="1"/><rect x="22" y="26" width="1" height="1"/><rect x="25" y="26" width="1" height="1"/><rect x="27" y="26" width="1" height="1"/><rect x="29" y="26" width="1" height="1"/><rect x="31" y="26" width="1" height="1"/><rect x="32" y="26" width="1" height="1"/><rect x="35" y="26" width="1" height="1"/><rect x="36" y="26" width="1" height="1"/><rect x="5" y="27" width="1" height="1"/><rect x="6" y="27" width="1" height="1"/><rect x="8" y="27" width="1" height="1"/><rect x="9" y="27" width="1" height="1"/><rect x="13" y="27" width="1" height="1"/><rect x="14" y="27" width="1" height="1"/><rect x="16" y="27" width="1" height="1"/><rect x="18" y="27" width="1" height="1"/><rect x="20" y="27" width="1" height="1"/><rect x="22" y="27" width="1" height="1"/><rect x="24" y="27" width="1" height="1"/><rect x="27" y="27" width="1" height="1"/><rect x="28" y="27" width="1" height="1"/><rect x="29" y="27" width="1" height="1"/><rect x="30" y="27" width="1" height="1"/><rect x="31" y="27" width="1" height="1"/><rect x="33" y="27" width="1" height="1"/><rect x="36" y="27" width="1" height="1"/><rect x="4" y="28" width="1" height="1"/><rect x="6" y="28" width="1" height="1"/><rect x="7" y="28" width="1" height="1"/><rect x="9" y="28" width="1" height="1"/><rect x="10" y="28" width="1" height="1"/><rect x="11" y="28" width="1" height="1"/><rect x="12" y="28" width="1" height="1"/><rect x="13" y="28" width="1" height="1"/><rect x="14" y="28" width="1" height="1"/><rect x="15" y="28" width="1" height="1"/><rect x="17" y="28" width="1" height="1"/><rect x="19" y="28" width="1" height="1"/><rect x="21" y="28" width="1" height="1"/><rect x="23" y="28" width="1" height="1"/><rect x="24" y="28" width="1" height="1"/><rect x="26" y="28" width="1" height="1"/><rect x="27" y="28" width="1" height="1"/><rect x="28" y="28" width="1" height="1"/><rect x="29" y="28" width="1" height="1"/><rect x="30" y="28" width="1" height="1"/><rect x="31" y="28" width="1" height="1"/><rect x="32" y="28" width="1" height="1"/><rect x="35" y="28" width="1" height="1"/><rect x="12" y="29" width="1" height="1"/><rect x="13" y="29" width="1" height="1"/><rect x="14" y="29" width="1" height="1"/><rect x="15" y="29" width="1" height="1"/><rect x="16" y="29" width="1" height="1"/><rect x="17" y="29" width="1" height="1"/><rect x="18" y="29" width="1" height="1"/><rect x="19" y="29" width="1" height="1"/><rect x="20" y="29" width="1" height="1"/><rect x="21" y="29" width="1" height="1"/><rect x="23" y="29" width="1" height="1"/><rect x="25" y="29" width="1" height="1"/><rect x="26" y="29" width="1" height="1"/><rect x="28" y="29" width="1" height="1"/><rect x="32" y="29" width="1" height="1"/><rect x="33" y="29" width="1" height="1"/><rect x="4" y="30" width="1" height="1"/><rect x="5" y="30" width="1" height="1"/><rect x="6" y="30" width="1" height="1"/><rect x="7" y="30" width="1" height="1"/><rect x="8" y="30" width="1" height="1"/><rect x="9" y="30" width="1" height="1"/><rect x="10" y="30" width="1" height="1"/><rect x="12" y="30" width="1" height="1"/><rect x="16" y="30" width="1" height="1"/><rect x="17" y="30" width="1" height="1"/><rect x="18" y="30" width="1" height="1"/><rect x="20" y="30" width="1" height="1"/><rect x="23" y="30" width="1" height="1"/><rect x="27" y="30" width="1" height="1"/><rect x="28" y="30" width="1" height="1"/><rect x="30" y="30" width="1" height="1"/><rect x="32" y="30" width="1" height="1"/><rect x="4" y="31" width="1" height="1"/><rect x="10" y="31" width="1" height="1"/><rect x="12" y="31" width="1" height="1"/><rect x="14" y="31" width="1" height="1"/><rect x="17" y="31" width="1" height="1"/><rect x="19" y="31" width="1" height="1"/><rect x="20" y="31" width="1" height="1"/><rect x="22" y="31" width="1" height="1"/><rect x="25" y="31" width="1" height="1"/><rect x="27" y="31" width="1" height="1"/><rect x="28" y="31" width="1" height="1"/><rect x="32" y="31" width="1" height="1"/><rect x="33" y="31" width="1" height="1"/><rect x="34" y="31" width="1" height="1"/><rect x="35" y="31" width="1" height="1"/><rect x="4" y="32" width="1" height="1"/><rect x="6" y="32" width="1" height="1"/><rect x="7" y="32" width="1" height="1"/><rect x="8" y="32" width="1" height="1"/><rect x="10" y="32" width="1" height="1"/><rect x="13" y="32" width="1" height="1"/><rect x="17" y="32" width="1" height="1"/><rect x="18" y="32" width="1" height="1"/><rect x="21" y="32" width="1" height="1"/><rect x="24" y="32" width="1" height="1"/><rect x="25" y="32" width="1" height="1"/><rect x="26" y="32" width="1" height="1"/><rect x="27" y="32" width="1" height="1"/><rect x="28" y="32" width="1" height="1"/><rect x="29" y="32" width="1" height="1"/><rect x="30" y="32" width="1" height="1"/><rect x="31" y="32" width="1" height="1"/><rect x="32" y="32" width="1" height="1"/><rect x="34" y="32" width="1" height="1"/><rect x="4" y="33" width="1" height="1"/><rect x="6" y="33" width="1" height="1"/><rect x="7" y="33" width="1" height="1"/><rect x="8" y="33" width="1" height="1"/><rect x="10" y="33" width="1" height="1"/><rect x="12" y="33" width="1" height="1"/><rect x="13" y="33" width="1" height="1"/><rect x="14" y="33" width="1" height="1"/><rect x="16" y="33" width="1" height="1"/><rect x="17" y="33" width="1" height="1"/><rect x="18" y="33" width="1" height="1"/><rect x="21" y="33" width="1" height="1"/><rect x="26" y="33" width="1" height="1"/><rect x="27" y="33" width="1" height="1"/><rect x="31" y="33" width="1" height="1"/><rect x="33" y="33" width="1" height="1"/><rect x="34" y="33" width="1" height="1"/><rect x="36" y="33" width="1" height="1"/><rect x="4" y="34" width="1" height="1"/><rect x="6" y="34" width="1" height="1"/><rect x="7" y="34" width="1" height="1"/><rect x="8" y="34" width="1" height="1"/><rect x="10" y="34" width="1" height="1"/><rect x="12" y="34" width="1" height="1"/><rect x="13" y="34" width="1" height="1"/><rect x="15" y="34" width="1" height="1"/><rect x="17" y="34" width="1" height="1"/><rect x="18" y="34" width="1" height="1"/><rect x="22" y="34" width="1" height="1"/><rect x="24" y="34" width="1" height="1"/><rect x="25" y="34" width="1" height="1"/><rect x="26" y="34" width="1" height="1"/><rect x="27" y="34" width="1" height="1"/><rect x="28" y="34" width="1" height="1"/><rect x="30" y="34" width="1" height="1"/><rect x="31" y="34" width="1" height="1"/><rect x="33" y="34" width="1" height="1"/><rect x="34" y="34" width="1" height="1"/><rect x="4" y="35" width="1" height="1"/><rect x="10" y="35" width="1" height="1"/><rect x="13" y="35" width="1" height="1"/><rect x="14" y="35" width="1" height="1"/><rect x="15" y="35" width="1" height="1"/><rect x="16" y="35" width="1" height="1"/><rect x="18" y="35" width="1" height="1"/><rect x="19" y="35" width="1" height="1"/><rect x="20" y="35" width="1" height="1"/><rect x="21" y="35" width="1" height="1"/><rect x="22" y="35" width="1" height="1"/><rect x="26" y="35" width="1" height="1"/><rect x="27" y="35" width="1" height="1"/><rect x="28" y="35" width="1" height="1"/><rect x="29" y="35" width="1" height="1"/><rect x="31" y="35" width="1" height="1"/><rect x="32" y="35" width="1" height="1"/><rect x="36" y="35" width="1" height="1"/><rect x="4" y="36" width="1" height="1"/><rect x="5" y="36" width="1" height="1"/><rect x="6" y="36" width="1" height="1"/><rect x="7" y="36" width="1" height="1"/><rect x="8" y="36" width="1" height="1"/><rect x="9" y="36" width="1" height="1"/><rect x="10" y="36" width="1" height="1"/><rect x="12" y="36" width="1" height="1"/><rect x="13" y="36" width="1" height="1"/><rect x="18" y="36" width="1" height="1"/><rect x="19" y="36" width="1" height="1"/><rect x="21" y="36" width="1" height="1"/><rect x="22" y="36" width="1" height="1"/><rect x="23" y="36" width="1" height="1"/><rect x="24" y="36" width="1" height="1"/><rect x="25" y="36" width="1" height="1"/><rect x="27" y="36" width="1" height="1"/><rect x="29" y="36" width="1" height="1"/><rect x="30" y="36" width="1" height="1"/><rect x="32" y="36" width="1" height="1"/><rect x="34" y="36" width="1" height="1"/></g></svg>';
-  const qrBox = document.getElementById("club-qr-box");
-  const qrModalBox = document.getElementById("club-qr-modal-box");
-  if (qrBox) qrBox.innerHTML = qrSvg;
-  if (qrModalBox) qrModalBox.innerHTML = qrSvg;
-
-  const btnPrintQr = document.getElementById("btn-print-qr");
-  if (btnPrintQr) {
-    btnPrintQr.addEventListener("click", () => window.print());
   }
 
   /* Provjera obrazaca: obvezni podaci i ispravan kontakt. */
@@ -135,72 +132,108 @@
     if (errors[0].el) errors[0].el.focus();
     return false;
   };
-  document.querySelectorAll("#booking-form, #club-form, #voucher-form").forEach((form) => {
+  document.querySelectorAll("#booking-form, #custom-hours-form, #voucher-form, #voucher-check-form").forEach((form) => {
     form.addEventListener("input", (e) => {
       if (e.target && e.target.removeAttribute) e.target.removeAttribute("aria-invalid");
     });
   });
 
-  /* Vanna Style Club Form (separate unchecked GDPR consent) */
-  const clubForm = document.getElementById("club-form");
-  const clubError = document.getElementById("club-error");
-  const clubConfirm = document.getElementById("club-confirm");
-  const clubGdpr = document.getElementById("club-gdpr");
-  if (clubGdpr) clubGdpr.checked = false;
+  /* Poklon-bonovi: jedinstveni kod, status (Čeka uplatu -> Aktivan) i praćenje salda */
+  const DEMO_VOUCHERS_KEY = "vanna_demo_vouchers_v2";
+  const SEED_DEMO_VOUCHERS = {
+    "VS-BON-AKTIV1": {
+      code: "VS-BON-AKTIV1",
+      label: "Bojanje, (šišanje), frizura, njega",
+      total: 60,
+      spent: 20,
+      status: "Aktivan",
+      note: "Probni aktivirani bon s djelomičnom potrošnjom."
+    },
+    "VS-BON-CEKA01": {
+      code: "VS-BON-CEKA01",
+      label: "Poklon-bon u vrijednosti 50,00 EUR",
+      total: 50,
+      spent: 0,
+      status: "Čeka uplatu",
+      note: "Čeka potvrdu uplate vlasnice u Google tablici."
+    },
+    "VS-BON-ISKOR1": {
+      code: "VS-BON-ISKOR1",
+      label: "Frizura, pranje, (šišanje)",
+      total: 30,
+      spent: 30,
+      status: "Iskorišten",
+      note: "Cijeli iznos bona je iskorišten."
+    }
+  };
+  const loadDemoVouchers = () => {
+    try {
+      const raw = sessionStorage.getItem(DEMO_VOUCHERS_KEY);
+      const saved = raw ? JSON.parse(raw) : {};
+      return Object.assign({}, SEED_DEMO_VOUCHERS, saved);
+    } catch (_) {
+      return Object.assign({}, SEED_DEMO_VOUCHERS);
+    }
+  };
+  const saveDemoVoucher = (v) => {
+    try {
+      const all = loadDemoVouchers();
+      all[v.code] = v;
+      sessionStorage.setItem(DEMO_VOUCHERS_KEY, JSON.stringify(all));
+    } catch (_) {}
+  };
+  const generateVoucherCode = () => {
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let suffix = "";
+    for (let i = 0; i < 6; i++) {
+      suffix += alphabet[Math.floor(Math.random() * alphabet.length)];
+    }
+    return "VS-BON-" + suffix;
+  };
 
-  if (clubForm && clubError && clubConfirm) {
-    clubForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      clubConfirm.hidden = true;
-      clubConfirm.replaceChildren();
-      if (!validateFields(clubForm, clubError, [
-        { id: "club-name", required: "Unesite ime i prezime.", label: "Ime i prezime", max: 100 },
-        { id: "club-contact", required: "Unesite broj mobitela ili e-mail adresu.", contact: true },
-      ])) return;
-      if (!clubGdpr || !clubGdpr.checked) {
-        clubError.textContent = "Za učlanjenje u Vanna Style Club i primanje podsjetnika potrebna je vaša izričita GDPR privola.";
-        if (clubGdpr) clubGdpr.focus();
-        return;
-      }
-      clubError.textContent = "";
-      const name = fieldValue("club-name");
-      const code = "VS-CLUB-" + String(1000 + Math.floor(Math.random() * 8999));
-      const box = document.createElement("div");
-      box.className = "edit-notice";
-      box.style.marginTop = "0.9rem";
-      box.style.marginBottom = "0";
-      const title = document.createElement("strong");
-      title.textContent = "DEMO članstvo aktivirano (" + code + ")";
-      box.append(title, document.createElement("br"),
-        document.createTextNode("Dobrodošli, " + name + "! Vaša digitalna kartica (1 € = 1 bod) je spremna u demo prikazu. Odjava s podsjetnika moguća je u svakom trenutku jednim klikom ili porukom „STOP“."));
-      clubConfirm.replaceChildren(box);
-      clubConfirm.hidden = false;
-    });
-  }
-
-  /* Gift Voucher Live Preview */
+  const vModeService = document.getElementById("voucher-mode-service");
+  const vModeAmount = document.getElementById("voucher-mode-amount");
+  const vServiceWrap = document.getElementById("voucher-service-wrap");
+  const vAmountWrap = document.getElementById("voucher-amount-wrap");
   const vSelect = document.getElementById("voucher-service");
+  const vAmount = document.getElementById("voucher-amount");
   const vTo = document.getElementById("voucher-to");
   const vFrom = document.getElementById("voucher-from");
+  const vContact = document.getElementById("voucher-contact");
   const vMsg = document.getElementById("voucher-msg");
   const vPreviewTo = document.getElementById("vp-recipient");
   const vPreviewSrv = document.getElementById("vp-service");
   const vPreviewPrice = document.getElementById("vp-price");
   const vPreviewMsg = document.getElementById("vp-msg");
   const vPreviewFrom = document.getElementById("vp-from");
+  const vPreviewCode = document.getElementById("vp-code");
+  const vPreviewStatus = document.getElementById("vp-status");
   const voucherForm = document.getElementById("voucher-form");
   const voucherConfirm = document.getElementById("voucher-confirm");
 
-  const voucherService = (opt) => opt.service || null;
+  const isAmountMode = () => Boolean(vModeAmount && vModeAmount.checked);
+  const voucherService = (opt) => opt && opt.service ? opt.service : null;
+
+  const syncVoucherModeUI = () => {
+    const amt = isAmountMode();
+    if (vServiceWrap) vServiceWrap.hidden = amt;
+    if (vAmountWrap) vAmountWrap.hidden = !amt;
+    updateVoucherPreview();
+  };
+
   const updateVoucherPreview = () => {
+    const amtMode = isAmountMode();
     const opt = VOUCHER_OPTIONS.find((o) => o.id === vSelect?.value) || VOUCHER_OPTIONS[2];
+    const customNum = Number(vAmount?.value || 50);
+    const price = amtMode ? (Number.isFinite(customNum) && customNum > 0 ? customNum : 50) : opt.price;
+    const label = amtMode ? ("Poklon-bon u vrijednosti " + formatEur(price)) : opt.label;
     const toVal = (vTo?.value || "").trim();
     const fromVal = (vFrom?.value || "").trim();
     const msgVal = (vMsg?.value || "").trim();
     if (vPreviewTo) vPreviewTo.textContent = toVal || "Ime drage osobe";
-    if (vPreviewSrv) vPreviewSrv.textContent = opt.label;
+    if (vPreviewSrv) vPreviewSrv.textContent = label;
     if (vPreviewPrice) {
-      vPreviewPrice.textContent = formatEur(opt.price);
+      vPreviewPrice.textContent = formatEur(price);
       const preview = vPreviewPrice.closest(".voucher-preview");
       let note = document.getElementById("vp-special");
       if (!note && preview) {
@@ -210,7 +243,7 @@
         preview.appendChild(note);
       }
       if (note) {
-        note.innerHTML = specialHtml(voucherService(opt));
+        note.innerHTML = amtMode ? "" : specialHtml(voucherService(opt));
         note.hidden = !note.innerHTML;
       }
     }
@@ -218,50 +251,253 @@
     if (vPreviewFrom) vPreviewFrom.textContent = fromVal ? "Poklanja: " + fromVal : "Vanna Style · Ludbreg";
   };
 
-  [vSelect, vTo, vFrom, vMsg].forEach((el) => {
+  [vModeService, vModeAmount].forEach((el) => {
+    if (el) el.addEventListener("change", syncVoucherModeUI);
+  });
+  [vSelect, vAmount, vTo, vFrom, vMsg].forEach((el) => {
     if (el) {
       el.addEventListener("input", updateVoucherPreview);
       el.addEventListener("change", updateVoucherPreview);
     }
   });
-  updateVoucherPreview();
+  syncVoucherModeUI();
+
+  const renderVoucherBalance = (container, rec) => {
+    container.replaceChildren();
+    const box = document.createElement("div");
+    box.className = "voucher-balance-box";
+
+    const head = document.createElement("div");
+    head.className = "voucher-balance-head";
+    const codeStrong = document.createElement("strong");
+    codeStrong.textContent = rec.code;
+    const badge = document.createElement("span");
+    const st = String(rec.status || "Čeka uplatu");
+    badge.className = "voucher-status-pill " + (
+      st === "Aktivan" ? "status-active" : st === "Iskorišten" ? "status-used" : "status-pending"
+    );
+    badge.textContent = st;
+    head.append(codeStrong, badge);
+
+    const meta = document.createElement("div");
+    meta.textContent = "Usluga / vrijednost: " + rec.label;
+
+    const remaining = Math.max(0, Number(rec.total) - Number(rec.spent || 0));
+    const grid = document.createElement("div");
+    grid.className = "voucher-balance-grid";
+
+    const mkCell = (lbl, val) => {
+      const d = document.createElement("div");
+      const s = document.createElement("span");
+      s.textContent = lbl;
+      const b = document.createElement("strong");
+      b.textContent = val;
+      d.append(s, b);
+      return d;
+    };
+    grid.append(
+      mkCell("Ukupno", formatEur(rec.total)),
+      mkCell("Potrošeno", formatEur(rec.spent || 0)),
+      mkCell("Preostalo", formatEur(remaining))
+    );
+
+    box.append(head, meta, grid);
+    if (rec.note) {
+      const p = document.createElement("p");
+      p.style.margin = "0.55rem 0 0";
+      p.style.fontSize = "0.8rem";
+      p.style.color = "var(--muted)";
+      p.textContent = rec.note;
+      box.append(p);
+    }
+    container.append(box);
+    container.hidden = false;
+  };
 
   if (voucherForm && voucherConfirm) {
-    voucherForm.addEventListener("submit", (e) => {
+    voucherForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const errorEl = document.getElementById("voucher-error");
       voucherConfirm.hidden = true;
       voucherConfirm.replaceChildren();
+
       if (!validateFields(voucherForm, errorEl, [
         { id: "voucher-to", required: "Unesite ime primatelja poklon-bona.", label: "Ime primatelja", max: 100 },
+        { id: "voucher-from", required: "Unesite ime kupca ili od koga je poklon.", label: "Ime kupca", max: 100 },
+        { id: "voucher-contact", required: "Unesite telefon ili e-mail kupca za slanje koda i potvrdu aktivacije.", contact: true },
       ])) return;
-      const opt = VOUCHER_OPTIONS.find((o) => o.id === vSelect?.value);
-      if (!opt) {
-        errorEl.textContent = "Odaberite uslugu za poklon-bon.";
-        if (vSelect) vSelect.focus();
-        return;
+
+      const amtMode = isAmountMode();
+      let label = "";
+      let price = 0;
+      let opt = null;
+
+      if (amtMode) {
+        const rawAmt = Number(vAmount?.value);
+        if (!Number.isFinite(rawAmt) || rawAmt < 10 || rawAmt > 500) {
+          errorEl.textContent = "Unesite iznos poklon-bona između 10 i 500 EUR.";
+          if (vAmount) {
+            vAmount.setAttribute("aria-invalid", "true");
+            vAmount.focus();
+          }
+          return;
+        }
+        price = Math.round(rawAmt * 100) / 100;
+        label = "Poklon-bon u vrijednosti " + formatEur(price);
+      } else {
+        opt = VOUCHER_OPTIONS.find((o) => o.id === vSelect?.value);
+        if (!opt) {
+          errorEl.textContent = "Odaberite uslugu za poklon-bon.";
+          if (vSelect) vSelect.focus();
+          return;
+        }
+        price = opt.price;
+        label = opt.label;
       }
+
       errorEl.textContent = "";
       const toVal = fieldValue("voucher-to");
       const fromVal = fieldValue("voucher-from");
+      const contactVal = fieldValue("voucher-contact");
       const msgVal = fieldValue("voucher-msg");
-      const code = "VS-BON-DEMO-" + String(100 + Math.floor(Math.random() * 899));
+      const code = generateVoucherCode();
+
+      const rec = {
+        code,
+        label,
+        total: price,
+        spent: 0,
+        status: "Čeka uplatu",
+        note: "DEMO način: u produkciji vlasnica jednim klikom u Google tablici prebacuje status u Aktivan."
+      };
+      saveDemoVoucher(rec);
+      if (vPreviewCode) vPreviewCode.textContent = "Kod: " + code;
+      if (vPreviewStatus) {
+        vPreviewStatus.textContent = "Čeka uplatu";
+        vPreviewStatus.className = "voucher-status-pill status-pending";
+      }
+
       const box = document.createElement("div");
       box.className = "edit-notice";
       box.style.marginTop = "1rem";
       box.style.marginBottom = "0";
       const title = document.createElement("strong");
-      title.textContent = "DEMO narudžba poklon-bona potvrđena (" + code + ")";
-      box.append(title, document.createElement("br"),
-        document.createTextNode("Za: " + toVal + " · Usluga: " + opt.label + " (" + formatEur(opt.price) + "). "));
-      if (fromVal) box.append(document.createElement("br"), document.createTextNode("Poklanja: " + fromVal));
+      title.textContent = "DEMO narudžba poklon-bona evidentirana — kod: " + code;
+      box.append(
+        title,
+        document.createElement("br"),
+        document.createTextNode("Status: Čeka uplatu · Ukupno: " + formatEur(price) + " · Potrošeno: 0,00 EUR · Preostalo: " + formatEur(price)),
+        document.createElement("br"),
+        document.createTextNode("Za: " + toVal + " · Kupac: " + fromVal + " (" + contactVal + ") · " + label)
+      );
       if (msgVal) box.append(document.createElement("br"), document.createTextNode("Posveta: " + msgVal));
-      const special = document.createElement("template");
-      special.innerHTML = specialHtml(voucherService(opt)); // podaci cjenika, svi dijelovi su escapeani
-      box.append(special.content, document.createElement("br"),
-        document.createTextNode("U ovom demo prikazu nema naplate ni slanja e-maila."));
+      if (!amtMode && opt) {
+        const special = document.createElement("template");
+        special.innerHTML = specialHtml(voucherService(opt));
+        box.append(special.content);
+      }
+      box.append(
+        document.createElement("br"),
+        document.createTextNode("Kod možete odmah testirati u okviru „Provjera statusa i preostalog salda“. U demo prikazu nema naplate ni slanja e-maila.")
+      );
       voucherConfirm.replaceChildren(box);
       voucherConfirm.hidden = false;
+    });
+  }
+
+  /* Provjera statusa i salda poklon-bona */
+  const vCheckForm = document.getElementById("voucher-check-form");
+  const vCheckInput = document.getElementById("voucher-check-code");
+  const vCheckError = document.getElementById("voucher-check-error");
+  const vCheckResult = document.getElementById("voucher-check-result");
+
+  if (vCheckForm && vCheckInput && vCheckError && vCheckResult) {
+    vCheckForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      vCheckError.textContent = "";
+      vCheckResult.hidden = true;
+      vCheckResult.replaceChildren();
+      const code = cleanText(vCheckInput.value).toUpperCase();
+      if (!code) {
+        vCheckError.textContent = "Unesite jedinstveni kod poklon-bona (npr. VS-BON-AKTIV1).";
+        vCheckInput.setAttribute("aria-invalid", "true");
+        vCheckInput.focus();
+        return;
+      }
+      const all = loadDemoVouchers();
+      const rec = all[code];
+      if (!rec) {
+        vCheckError.textContent = "Poklon-bon s kodom „" + code + "“ nije pronađen u demo evidenciji.";
+        vCheckInput.setAttribute("aria-invalid", "true");
+        vCheckInput.focus();
+        return;
+      }
+      renderVoucherBalance(vCheckResult, rec);
+    });
+  }
+
+  /* Upit za termin po dogovoru (svadbene, svečane frizure i veće narudžbe) */
+  const customForm = document.getElementById("custom-hours-form");
+  const customError = document.getElementById("custom-error");
+  const customConfirm = document.getElementById("custom-confirm");
+  const customDate = document.getElementById("custom-date");
+  if (customDate && !customDate.value) {
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const minIso = todayIso > "2027-01-04" ? todayIso : "2027-01-04";
+    customDate.min = minIso;
+  }
+
+  if (customForm && customError && customConfirm) {
+    customForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      customConfirm.hidden = true;
+      customConfirm.replaceChildren();
+      if (!validateFields(customForm, customError, [
+        { id: "custom-date", required: "Odaberite željeni datum.", label: "Datum", max: 20 },
+        { id: "custom-time", required: "Unesite okvirno željeno vrijeme.", label: "Vrijeme", max: 80 },
+        { id: "custom-name", required: "Unesite ime i prezime.", label: "Ime i prezime", max: 100 },
+        { id: "custom-contact", required: "Unesite telefon ili e-mail za odgovor salona.", contact: true },
+      ])) return;
+
+      const dateVal = fieldValue("custom-date");
+      const minDate = customDate?.min || "2027-01-04";
+      if (dateVal < minDate) {
+        customError.textContent = "Odabrani datum je u prošlosti. Odaberite budući datum.";
+        if (customDate) {
+          customDate.setAttribute("aria-invalid", "true");
+          customDate.focus();
+        }
+        return;
+      }
+
+      customError.textContent = "";
+      const typeVal = fieldValue("custom-type") || "Termin po dogovoru";
+      const timeVal = fieldValue("custom-time");
+      const peopleVal = fieldValue("custom-people");
+      const nameVal = fieldValue("custom-name");
+      const contactVal = fieldValue("custom-contact");
+      const noteVal = fieldValue("custom-note");
+
+      const box = document.createElement("div");
+      box.className = "edit-notice";
+      box.style.marginTop = "1rem";
+      box.style.marginBottom = "0";
+      const title = document.createElement("strong");
+      title.textContent = "DEMO upit za termin po dogovoru je pripremljen (salon ga u demo prikazu ne prima)";
+      box.append(
+        title,
+        document.createElement("br"),
+        document.createTextNode("Vrsta: " + typeVal + " · Datum: " + dateVal + " · Vrijeme: " + timeVal + (peopleVal ? " · Osoba: " + peopleVal : "")),
+        document.createElement("br"),
+        document.createTextNode("Klijent: " + nameVal + " (" + contactVal + ")")
+      );
+      if (noteVal) box.append(document.createElement("br"), document.createTextNode("Napomena: " + noteVal));
+      box.append(
+        document.createElement("br"),
+        document.createTextNode("Za stvarni dogovor termina nazovite salon: 042 810 586 ili +385 95 658 0070.")
+      );
+      customConfirm.replaceChildren(box);
+      customConfirm.hidden = false;
     });
   }
 

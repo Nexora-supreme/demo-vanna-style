@@ -1,0 +1,252 @@
+Pokrenuto: 2026-12-28T13:53:00.943Z · Chrome headless · 390x844, 1440x900
+
+✓ 01-danas-27-12-2026 @ 390x844 (9 provjera)
+    ok   početno odabran prvi dan sa slobodnim terminom (4. 1. 2027.)
+    ok   prikazan siječanj 2027.
+    ok   prethodni mjesec onemogućen
+    ok   klik na ‹ ne vodi u prosinac 2026.
+    ok   prvi termin 09:00
+    ok   2. 1. 2027. (prije početka) onemogućen
+    ok   6. 1. 2027. blagdan onemogućen
+    ok   nema napomene o 2 sata (sve je u budućnosti)
+    ok   nema JS grešaka u konzoli
+✓ 01b-stvarni-sat @ 390x844 (2 provjera) — stvarni datum u Zagrebu: 2026-12-28
+    ok   uz stvarni sat početno odabran 4. 1. 2027.
+    ok   nema JS grešaka u konzoli
+✓ 02-5-1-2027-1200 @ 390x844 (12 provjera)
+    ok   početno odabran 5. 1. 2027. (ne 4. 1., ne 6. 1.)
+    ok   4. 1. 2027. (prošli dan) onemogućen
+    ok   4. 1. označen kao prošli datum
+    ok   5. 1. dostupan
+    ok   prvi slobodni početak 14:00 (12:00 + 2 h)
+    ok   nema termina prije 14:00 (09:00–13:45 skriveni)
+    ok   prikazana napomena o najavi od 2 sata
+    ok   navigacija u prosinac 2026. onemogućena
+    ok   klik na 4. 1. ne mijenja odabir
+    ok   rezervacija spremljena za 5. 1., ne za 4. 1.
+    ok   rezervirano u 14:00
+    ok   nema JS grešaka u konzoli
+✓ 03-tocno-2-sata @ 390x844 (8 provjera)
+    ok   u 12:00:00 odabran 14:00 (točno 2 h)
+    ok   potvrda uspješna točno 2 h prije
+    ok   potvrđen termin 14:00–14:45
+    ok   termin < 24 h: izmjena/otkaz online odmah onemogućeni
+    ok   uputa na telefon salona
+    ok   u 12:00:01 početak 14:00 skriven; 14:15 prikazan kao zauzet (preklapa 14:00–14:45)
+    ok   prvi slobodni početak 14:45
+    ok   nema JS grešaka u konzoli
+✓ 04-potvrda-nakon-isteka @ 390x844 (7 provjera)
+    ok   u 11:59 odabran 14:00
+    ok   potvrda odbijena uz jasnu poruku
+    ok   ništa nije spremljeno
+    ok   obrazac ostaje otvoren
+    ok   automatski ponuđen sljedeći valjan termin 14:15
+    ok   ponovna potvrda uspijeva za 14:15
+    ok   nema JS grešaka u konzoli
+✓ 04b-kraj-dana-osvjezavanje @ 390x844 (5 provjera)
+    ok   u 14:00 odabran zadnji početak 16:00
+    ok   5. 1. više nema termina → onemogućen
+    ok   odabran 7. 1. (6. 1. je blagdan)
+    ok   korisnik je obaviješten o promjeni
+    ok   nema JS grešaka u konzoli
+✓ 05-izmjena-otkaz-prije-24h @ 390x844 (12 provjera)
+    ok   rezervirano 7. 1. u 09:00
+    ok   prikazan rok za besplatnu izmjenu/otkaz
+    ok   izmjena i otkaz dostupni
+    ok   obavijest o izmjeni
+    ok   stari termin ostaje rezerviran tijekom izmjene
+    ok   vlastiti stari termin se ne prikazuje kao zauzet
+    ok   izmjena potvrđena
+    ok   u kalendaru je samo novi termin 10:00
+    ok   točno 24 h prije otkaz je još dopušten
+    ok   otkaz potvrđen
+    ok   blok oslobođen
+    ok   nema JS grešaka u konzoli
+✓ 06-izmjena-otkaz-poslije-24h @ 390x844 (8 provjera)
+    ok   isprva izmjena dopuštena
+    ok   otkaz odbijen: termin ostaje rezerviran
+    ok   gumbi izmjene i otkaza onemogućeni
+    ok   jasna poruka o isteku roka
+    ok   uputa na fiksni telefon
+    ok   uputa na mobitel
+    ok   izmjena se ne otvara
+    ok   nema JS grešaka u konzoli
+✓ 06b-izmjena-istekla-tijekom-uredivanja @ 390x844 (5 provjera)
+    ok   u 08:59 izmjena se otvara
+    ok   potvrda izmjene odbijena
+    ok   uputa na telefon
+    ok   izvorni termin 09:00 ostaje
+    ok   nema JS grešaka u konzoli
+✓ 07-preklapanje @ 390x844 (5 provjera)
+    ok   rezervirano 10:00–11:00
+    ok   09:15–10:45 zauzeti (60 min), 09:00 i 11:00 slobodni
+    ok   duža usluga ne smije ostati na 09:00 (preklapanje)
+    ok   09:00 zauzet za 135-min uslugu
+    ok   nema JS grešaka u konzoli
+✓ 08-vjencana-prosli-datumi @ 390x844 (6 provjera)
+    ok   min datuma = današnji dan u Zagrebu
+    ok   prošli datum odbijen
+    ok   zahtjev nije poslan
+    ok   datum koji je u međuvremenu prošao odbijen pri potvrdi
+    ok   valjan budući datum prihvaćen
+    ok   nema JS grešaka u konzoli
+✓ 09-ljetno-zimsko-vrijeme @ 390x844 (8 provjera)
+    ok   30. 3. 2027. (CEST) odabran
+    ok   CEST: 09:30 + 2 h = 11:30 (ne 12:30/10:30)
+    ok   Uskrsni ponedjeljak zatvoren
+    ok   2. 11. 2027. (CET) odabran nakon osvježavanja
+    ok   CET: 10:00 + 2 h = 12:00
+    ok   mjesec se pomaknuo, prošli mjeseci nedostupni
+    ok   ‹ onemogućen u studenom
+    ok   nema JS grešaka u konzoli
+✓ 10-nema-slobodnih-dana @ 390x844 (8 provjera)
+    ok   nijedan dan nije odabran
+    ok   svi dani onemogućeni
+    ok   jasna poruka
+    ok   poruka upućuje na telefon
+    ok   sažetak bez termina
+    ok   potvrda nije moguća
+    ok   ništa spremljeno
+    ok   nema JS grešaka u konzoli
+✓ 11-poruke-pogresaka-telefoni @ 390x844 (15 provjera)
+    ok   vjenčana frizura nakon 2027.: opis pogreške
+    ok   vjenčana frizura nakon 2027.: nema sirovog HTML koda
+    ok   vjenčana frizura nakon 2027.: klikabilni telefonski brojevi
+    ok   vjenčana frizura nakon 2027.: nema drugih HTML elemenata
+    ok   vjenčana frizura nakon 2027.: poruka je vidljiva
+    ok   vjenčana frizura: zahtjev nije poslan
+    ok   izmjena nakon isteka roka: opis pogreške
+    ok   izmjena nakon isteka roka: nema sirovog HTML koda
+    ok   izmjena nakon isteka roka: klikabilni telefonski brojevi
+    ok   izmjena nakon isteka roka: nema drugih HTML elemenata
+    ok   izmjena nakon isteka roka: poruka je vidljiva
+    ok   izmjena odbijena: postojeći termin ostaje
+    ok   provjera kontakta i dalje radi
+    ok   nova poruka ne zadržava stare poveznice
+    ok   nema JS grešaka u konzoli
+✓ 01-danas-27-12-2026 @ 1440x900 (9 provjera)
+    ok   početno odabran prvi dan sa slobodnim terminom (4. 1. 2027.)
+    ok   prikazan siječanj 2027.
+    ok   prethodni mjesec onemogućen
+    ok   klik na ‹ ne vodi u prosinac 2026.
+    ok   prvi termin 09:00
+    ok   2. 1. 2027. (prije početka) onemogućen
+    ok   6. 1. 2027. blagdan onemogućen
+    ok   nema napomene o 2 sata (sve je u budućnosti)
+    ok   nema JS grešaka u konzoli
+✓ 01b-stvarni-sat @ 1440x900 (2 provjera) — stvarni datum u Zagrebu: 2026-12-28
+    ok   uz stvarni sat početno odabran 4. 1. 2027.
+    ok   nema JS grešaka u konzoli
+✓ 02-5-1-2027-1200 @ 1440x900 (12 provjera)
+    ok   početno odabran 5. 1. 2027. (ne 4. 1., ne 6. 1.)
+    ok   4. 1. 2027. (prošli dan) onemogućen
+    ok   4. 1. označen kao prošli datum
+    ok   5. 1. dostupan
+    ok   prvi slobodni početak 14:00 (12:00 + 2 h)
+    ok   nema termina prije 14:00 (09:00–13:45 skriveni)
+    ok   prikazana napomena o najavi od 2 sata
+    ok   navigacija u prosinac 2026. onemogućena
+    ok   klik na 4. 1. ne mijenja odabir
+    ok   rezervacija spremljena za 5. 1., ne za 4. 1.
+    ok   rezervirano u 14:00
+    ok   nema JS grešaka u konzoli
+✓ 03-tocno-2-sata @ 1440x900 (8 provjera)
+    ok   u 12:00:00 odabran 14:00 (točno 2 h)
+    ok   potvrda uspješna točno 2 h prije
+    ok   potvrđen termin 14:00–14:45
+    ok   termin < 24 h: izmjena/otkaz online odmah onemogućeni
+    ok   uputa na telefon salona
+    ok   u 12:00:01 početak 14:00 skriven; 14:15 prikazan kao zauzet (preklapa 14:00–14:45)
+    ok   prvi slobodni početak 14:45
+    ok   nema JS grešaka u konzoli
+✓ 04-potvrda-nakon-isteka @ 1440x900 (7 provjera)
+    ok   u 11:59 odabran 14:00
+    ok   potvrda odbijena uz jasnu poruku
+    ok   ništa nije spremljeno
+    ok   obrazac ostaje otvoren
+    ok   automatski ponuđen sljedeći valjan termin 14:15
+    ok   ponovna potvrda uspijeva za 14:15
+    ok   nema JS grešaka u konzoli
+✓ 04b-kraj-dana-osvjezavanje @ 1440x900 (5 provjera)
+    ok   u 14:00 odabran zadnji početak 16:00
+    ok   5. 1. više nema termina → onemogućen
+    ok   odabran 7. 1. (6. 1. je blagdan)
+    ok   korisnik je obaviješten o promjeni
+    ok   nema JS grešaka u konzoli
+✓ 05-izmjena-otkaz-prije-24h @ 1440x900 (12 provjera)
+    ok   rezervirano 7. 1. u 09:00
+    ok   prikazan rok za besplatnu izmjenu/otkaz
+    ok   izmjena i otkaz dostupni
+    ok   obavijest o izmjeni
+    ok   stari termin ostaje rezerviran tijekom izmjene
+    ok   vlastiti stari termin se ne prikazuje kao zauzet
+    ok   izmjena potvrđena
+    ok   u kalendaru je samo novi termin 10:00
+    ok   točno 24 h prije otkaz je još dopušten
+    ok   otkaz potvrđen
+    ok   blok oslobođen
+    ok   nema JS grešaka u konzoli
+✓ 06-izmjena-otkaz-poslije-24h @ 1440x900 (8 provjera)
+    ok   isprva izmjena dopuštena
+    ok   otkaz odbijen: termin ostaje rezerviran
+    ok   gumbi izmjene i otkaza onemogućeni
+    ok   jasna poruka o isteku roka
+    ok   uputa na fiksni telefon
+    ok   uputa na mobitel
+    ok   izmjena se ne otvara
+    ok   nema JS grešaka u konzoli
+✓ 06b-izmjena-istekla-tijekom-uredivanja @ 1440x900 (5 provjera)
+    ok   u 08:59 izmjena se otvara
+    ok   potvrda izmjene odbijena
+    ok   uputa na telefon
+    ok   izvorni termin 09:00 ostaje
+    ok   nema JS grešaka u konzoli
+✓ 07-preklapanje @ 1440x900 (5 provjera)
+    ok   rezervirano 10:00–11:00
+    ok   09:15–10:45 zauzeti (60 min), 09:00 i 11:00 slobodni
+    ok   duža usluga ne smije ostati na 09:00 (preklapanje)
+    ok   09:00 zauzet za 135-min uslugu
+    ok   nema JS grešaka u konzoli
+✓ 08-vjencana-prosli-datumi @ 1440x900 (6 provjera)
+    ok   min datuma = današnji dan u Zagrebu
+    ok   prošli datum odbijen
+    ok   zahtjev nije poslan
+    ok   datum koji je u međuvremenu prošao odbijen pri potvrdi
+    ok   valjan budući datum prihvaćen
+    ok   nema JS grešaka u konzoli
+✓ 09-ljetno-zimsko-vrijeme @ 1440x900 (8 provjera)
+    ok   30. 3. 2027. (CEST) odabran
+    ok   CEST: 09:30 + 2 h = 11:30 (ne 12:30/10:30)
+    ok   Uskrsni ponedjeljak zatvoren
+    ok   2. 11. 2027. (CET) odabran nakon osvježavanja
+    ok   CET: 10:00 + 2 h = 12:00
+    ok   mjesec se pomaknuo, prošli mjeseci nedostupni
+    ok   ‹ onemogućen u studenom
+    ok   nema JS grešaka u konzoli
+✓ 10-nema-slobodnih-dana @ 1440x900 (8 provjera)
+    ok   nijedan dan nije odabran
+    ok   svi dani onemogućeni
+    ok   jasna poruka
+    ok   poruka upućuje na telefon
+    ok   sažetak bez termina
+    ok   potvrda nije moguća
+    ok   ništa spremljeno
+    ok   nema JS grešaka u konzoli
+✓ 11-poruke-pogresaka-telefoni @ 1440x900 (15 provjera)
+    ok   vjenčana frizura nakon 2027.: opis pogreške
+    ok   vjenčana frizura nakon 2027.: nema sirovog HTML koda
+    ok   vjenčana frizura nakon 2027.: klikabilni telefonski brojevi
+    ok   vjenčana frizura nakon 2027.: nema drugih HTML elemenata
+    ok   vjenčana frizura nakon 2027.: poruka je vidljiva
+    ok   vjenčana frizura: zahtjev nije poslan
+    ok   izmjena nakon isteka roka: opis pogreške
+    ok   izmjena nakon isteka roka: nema sirovog HTML koda
+    ok   izmjena nakon isteka roka: klikabilni telefonski brojevi
+    ok   izmjena nakon isteka roka: nema drugih HTML elemenata
+    ok   izmjena nakon isteka roka: poruka je vidljiva
+    ok   izmjena odbijena: postojeći termin ostaje
+    ok   provjera kontakta i dalje radi
+    ok   nova poruka ne zadržava stare poveznice
+    ok   nema JS grešaka u konzoli
+
+Ukupno provjera: 220, neuspjelih: 0
