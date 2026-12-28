@@ -2564,3 +2564,39 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
     grid-template-columns: 1fr;
   }
 }
+
+/* Zakonske napomene (cjenik i poklon-bonovi, Lex 28. 12. 2026.) */
+.legal-details {
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+.legal-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+  list-style: disclosure-closed;
+}
+.legal-details[open] summary {
+  list-style: disclosure-open;
+  margin-bottom: 0.65rem;
+}
+.legal-details-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.45rem;
+  line-height: 1.55;
+}
+.legal-details-footnote {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.voucher-legal-details {
+  margin-top: 1.5rem;
+}

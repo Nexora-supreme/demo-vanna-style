@@ -172,7 +172,7 @@
           <p>Plaćate u salonu nakon usluge. Uz svaku uslugu navedena je i bazna cijena na dan 10. 9. 2026.</p>
         </div>
 
-        <p class="price-regular-note" id="price-regular-note">Sve prikazane cijene su redovne, osim uz usluge označene kao akcija, rasprodaja, sezonsko sniženje ili drugi posebni oblik prodaje.</p>
+        <p class="price-regular-note" id="price-regular-note"><strong>Napomena uz cjenik usluga:</strong> Sve istaknute cijene su redovne maloprodajne cijene u eurima (EUR), osim ako je uz pojedinu uslugu izričito označeno da se radi o posebnom obliku prodaje. Cijene usluga bojanja, pramenova, njege i zahtjevnijih tretmana odnose se na <strong>osnovni opseg usluge</strong> (standardna dužina, gustoća i utrošak materijala naveden uz pojedinu stavku). Za dodatni utrošak materijala ili dodatno vrijeme rada kod iznimno duge, guste ili zahtjevne kose primjenjuju se stavke dodataka iz cjenika. Točan iznos ukupne usluge dogovara se s klijentom <strong>unaprijed, prije početka pružanja usluge</strong>, na temelju kratkog pregleda kose.</p>
 
         <!-- Početne cijene "od" po grupama (iz data/usluge.json) -->
         <div class="ranges-grid" id="ranges-grid" aria-label="Početne cijene po glavnim grupama usluga"></div>
@@ -204,6 +204,15 @@
             <p class="price-legal-note">
               <strong>Zakonska objava cjenika (RH, NN 132/2026):</strong> Strojno čitljiv cjenik svih 63 usluga (uključujući 3 doplate za duljinu kose) dostupan je u UTF-8 CSV formatu (separator <code>;</code>) pod propisanim nazivom <code>64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261221_1100.csv</code>, a isti sadržaj dostupan je i na <code>/cjenik.csv</code>. Svaka izmjena cijena objavljuje se najkasnije do 11:00 sati na dan primjene, a prethodni cjenik ostaje javno dostupan 15 dana u arhivi. Navedena trajanja usluga su okvirna.
             </p>
+            <details class="legal-details" id="cjenik-pravila-detalji">
+              <summary>Način određivanja cijene kod zahtjevnijih frizerskih usluga (detaljna napomena)</summary>
+              <ol class="legal-details-list">
+                <li>Svaka usluga u cjeniku sadrži naziv, vrstu i osnovni opseg usluge te njezinu redovnu maloprodajnu cijenu i baznu cijenu (primijenjenu na dan 10. 9. 2026. odnosno na dan uvođenja usluge u ponudu).</li>
+                <li>Kod usluga kod kojih konačni utrošak materijala ili trajanje rada ovise o stvarnom stanju, dužini, gustoći ili prethodnoj kemijskoj obradi kose, istaknuta cijena predstavlja cijenu <strong>osnovnog paketa / standardnog opsega</strong>, a svaki dodatni utrošak materijala (npr. dodatna doza boje ili preljeva) i/ili dodatno vrijeme rada obračunava se prema zasebno istaknutim jediničnim cijenama u ovom cjeniku.</li>
+                <li>Prije početka svakog tretmana frizerka obavlja kratki pregled kose i <strong>unaprijed usmeno (ili pisano na zahtjev) potvrđuje klijentu točnu konačnu cijenu</strong> prema važećem cjeniku. Bez prethodnog pristanka klijenta ne izvode se dodatni zahvati koji povećavaju dogovorenu cijenu.</li>
+                <li>Cjenik je dostupan u strojno čitljivom <code>.csv</code> formatu putem poveznice ispod tablice, zajedno s 15-dnevnom arhivom prethodnog cjenika u slučaju izmjene.</li>
+              </ol>
+            </details>
             <div class="price-legal-links">
               <a href="64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261221_1100.csv" class="btn btn-dark btn-sm" download>Strojno čitljiv cjenik (.csv)</a>
               <a href="cjenik.csv" class="btn btn-outline-dark btn-sm" download>Prečac /cjenik.csv</a>
@@ -578,6 +587,21 @@
             </form>
           </div>
         </div>
+
+        <details class="legal-details voucher-legal-details" id="poklon-bon-pravila">
+          <summary>Pravila korištenja poklon-bonova — Vanna Style (nacrt za potvrdu vlasnice i stručnjaka)</summary>
+          <ol class="legal-details-list">
+            <li><strong>Izdavatelj:</strong> Obrt Vanna Style, vl. Ivana Hrešć, Koprivnička 28, 42230 Ludbreg, OIB: 64885821404, MBO: 97380342.</li>
+            <li><strong>Vrijednost i vrste:</strong> Poklon-bon može se kupiti na određeni novčani iznos (10–500 EUR) ili za konkretnu uslugu iz važećeg cjenika.</li>
+            <li><strong>Rok valjanosti:</strong> Poklon-bon vrijedi <strong>[potvrđuje vlasnica — prijedlog: 12 mjeseci]</strong> od datuma izdavanja navedenog na bonu. Nakon isteka roka valjanosti bon se ne može iskoristiti, osim ako se s izdavateljem pisano ne dogovori drukčije.</li>
+            <li><strong>Način korištenja i rezervacija:</strong> Za korištenje poklon-bona potrebna je prethodna rezervacija termina (telefonom, osobno ili putem web obrasca) uz napomenu da se plaćanje vrši poklon-bonom. Originalni poklon-bon ili jedinstveni kod predaje se u salonu prilikom dolaska.</li>
+            <li><strong>Razlika u cijeni i zamjena za gotovinu:</strong> Poklon-bon nije zamjenjiv za gotovinu. Ako je vrijednost odabrane usluge veća od iznosa na bonu, korisnik doplaćuje razliku prema važećem cjeniku. Ako je vrijednost odabrane usluge manja od iznosa na bonu, preostali iznos može se iskoristiti prilikom sljedećeg posjeta unutar roka valjanosti bona (stanje se prati po jedinstvenom kodu).</li>
+            <li><strong>Prijenosivost:</strong> Poklon-bon glasi na donositelja (ili na ime, ako je tako zatraženo pri kupnji) i može se pokloniti drugoj osobi do trenutka iskorištenja.</li>
+            <li><strong>Gubitak ili oštećenje:</strong> U slučaju gubitka, krađe ili potpunog uništenja fizičkog poklon-bona izdavatelj ne izdaje zamjenski bon, osim ako se na temelju računa i jedinstvenog koda nedvojbeno može potvrditi da bon nije iskorišten.</li>
+            <li><strong>Prigovori:</strong> Pisani prigovori mogu se podnijeti osobno u salonu, poštom na adresu salona ili e-mailom na <a href="mailto:hrescivana@gmail.com">hrescivana@gmail.com</a> (odgovor najkasnije u roku od 15 dana).</li>
+          </ol>
+          <p class="legal-details-footnote">Napomena: Pravni tekst pravila poklon-bonova i porezno-fiskalizacijski tretman (jednonamjenski/višenamjenski kupon) podliježu završnoj provjeri odvjetnika i knjigovođe obrta prije masovne prodaje.</p>
+        </details>
       </div>
     </section>
 
