@@ -140,21 +140,26 @@ try {
       document.getElementById("custom-type").value = "Svadbena frizura";
       document.getElementById("custom-date").value = "2020-01-01";
       document.getElementById("custom-time").value = "07:00";
-      document.getElementById("custom-name").value = "Ivana";
+      document.getElementById("custom-name").value = "Ivana Horvat";
       document.getElementById("custom-contact").value = "+385 91 234 5678";
       document.getElementById("custom-hours-form").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
       const pastMsg = document.getElementById("custom-error").textContent;
 
       document.getElementById("custom-date").value = "2027-06-12";
-      document.getElementById("custom-name").value = "<b>Ivana</b>";
+      document.getElementById("custom-name").value = "Ivana Horvat";
       document.getElementById("custom-hours-form").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
       const okMsg = document.getElementById("custom-confirm").textContent;
+      document.getElementById("custom-confirm").hidden = true;
+      document.getElementById("custom-confirm").replaceChildren();
+      document.getElementById("custom-name").value = "<b>Ivana</b> Horvat";
+      document.getElementById("custom-hours-form").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
       const xssBold = !!document.querySelector("#custom-confirm b");
-      return { pastMsg, okMsg, xssBold };
+      const xssRejected = document.getElementById("custom-confirm").hidden;
+      return { pastMsg, okMsg, xssBold, xssRejected };
     `);
     check("termin po dogovoru odbija prošli datum", /prošlosti/i.test(customRes.pastMsg));
     check("termin po dogovoru prihvaća budući datum", /zaprimljen|zabilježen|probni|upit/i.test(customRes.okMsg) && customRes.okMsg.includes("Svadbena frizura"));
-    check("termin po dogovoru ne dopušta XSS", !customRes.xssBold);
+    check("termin po dogovoru ne dopušta XSS (HTML u imenu odbijen i nije izvršen)", !customRes.xssBold && customRes.xssRejected);
     // 4. Izmjene 28. 12. 2026.: svečane frizure, uklonjene doplate, istaknuta napomena
     const changes = await cdp.eval(sid, String.raw`
       const $ = (id) => document.getElementById(id);
@@ -315,6 +320,86 @@ try {
       fs.mkdirSync(process.env.VANNA_SHOT_DIR, { recursive: true });
       fs.writeFileSync(path.join(process.env.VANNA_SHOT_DIR, "cjenik-" + vp.name + ".png"), Buffer.from(shot.data, "base64"));
     }
+
+    // 5. Ime i prezime obvezni pri rezervaciji i upitu za termin po dogovoru
+    const fullName = await cdp.eval(sid, String.raw`
+      const $ = (id) => document.getElementById(id);
+      const MSG = "Molimo upišite i ime i prezime (npr. Ana Kovač).";
+      const resetBooking = () => { const b = $("btn-another-booking"); if (b && !$("booking-confirm").hidden) b.click(); $("booking-confirm").hidden = true; $("booking-form").hidden = false; };
+      const pickSlot = () => {
+        const day = [...document.querySelectorAll("#cal-days .cal-day:not(.empty)")].find((b) => !b.disabled);
+        if (day) day.click();
+        const slot = [...document.querySelectorAll("#slots-grid .slot-btn")].find((b) => !b.disabled);
+        if (slot) slot.click();
+        return Boolean(day && slot);
+      };
+      const c = $("book-category");
+      const normalCat = [...c.options].map((o) => o.value).find((v) => v !== "Svečane frizure");
+      c.value = normalCat; c.dispatchEvent(new Event("change", { bubbles: true }));
+      const out = { titles: [$("book-name").title, $("custom-name").title] };
+
+      resetBooking();
+      out.slotPicked = pickSlot();
+      $("book-name").value = "Ana"; $("book-contact").value = "091 000 0000";
+      $("btn-submit-booking").click();
+      out.bookSingle = { err: $("booking-error").textContent.trim(), confirmHidden: $("booking-confirm").hidden, focused: document.activeElement === $("book-name"), invalid: $("book-name").getAttribute("aria-invalid") };
+
+      const bookRejects = {};
+      for (const bad of ["", "123 456", "A B", "Ana K."]) {
+        $("book-name").value = bad; $("btn-submit-booking").click();
+        bookRejects[bad] = $("booking-error").textContent.trim() === MSG && $("booking-confirm").hidden;
+      }
+      out.bookRejects = bookRejects;
+
+      const bookAccepts = {};
+      for (const good of ["Ana Kovač", "Petra Horvat-Babić"]) {
+        resetBooking(); pickSlot();
+        $("book-name").value = good; $("book-contact").value = "091 000 0000";
+        $("btn-submit-booking").click();
+        bookAccepts[good] = { confirmed: !$("booking-confirm").hidden && $("booking-confirm").textContent.includes(good), err: $("booking-error").textContent.trim() };
+      }
+      out.bookAccepts = bookAccepts;
+      resetBooking();
+
+      const customSubmit = (name) => {
+        $("custom-confirm").hidden = true; $("custom-confirm").replaceChildren();
+        $("custom-type").value = "Svečana frizura";
+        $("custom-date").value = "2027-06-12";
+        $("custom-time").value = "07:00";
+        $("custom-name").value = name;
+        $("custom-contact").value = "petra@example.com";
+        $("custom-hours-form").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+      };
+      customSubmit("Petra");
+      out.customSingle = { err: $("custom-error").textContent.trim(), confirmHidden: $("custom-confirm").hidden, focused: document.activeElement === $("custom-name"), invalid: $("custom-name").getAttribute("aria-invalid") };
+      const customRejects = {};
+      for (const bad of ["", "123 456", "A B"]) {
+        customSubmit(bad);
+        customRejects[bad] = $("custom-error").textContent.trim() === MSG && $("custom-confirm").hidden;
+      }
+      out.customRejects = customRejects;
+      const customAccepts = {};
+      for (const good of ["Ana Kovač", "Petra Horvat-Babić", "  Petra   Horvat-Babić "]) {
+        customSubmit(good);
+        customAccepts[good] = !$("custom-confirm").hidden && $("custom-confirm").textContent.includes("Klijent:");
+      }
+      out.customAccepts = customAccepts;
+      out.overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      return out;
+    `);
+    const MSG = "Molimo upišite i ime i prezime (npr. Ana Kovač).";
+    check("polja #book-name i #custom-name imaju title s uputom za ime i prezime", fullName.titles.every((t) => t === "Upišite i ime i prezime, npr. Ana Kovač"));
+    check("rezervacija s imenom „Ana” je blokirana i prikazuje poruku za ime i prezime", fullName.slotPicked && fullName.bookSingle.err === MSG && fullName.bookSingle.confirmHidden);
+    check("rezervacija s imenom „Ana” označava polje i vraća fokus na #book-name", fullName.bookSingle.focused && fullName.bookSingle.invalid === "true");
+    check("rezervacija odbija prazno ime, samo brojeve, inicijale i prezime s jednim slovom", Object.values(fullName.bookRejects).every(Boolean));
+    check("rezervacija prihvaća „Ana Kovač”", fullName.bookAccepts["Ana Kovač"].confirmed);
+    check("rezervacija prihvaća „Petra Horvat-Babić”", fullName.bookAccepts["Petra Horvat-Babić"].confirmed);
+    check("termin po dogovoru s imenom „Petra” je blokiran i prikazuje poruku za ime i prezime", fullName.customSingle.err === MSG && fullName.customSingle.confirmHidden);
+    check("termin po dogovoru s imenom „Petra” označava polje i vraća fokus na #custom-name", fullName.customSingle.focused && fullName.customSingle.invalid === "true");
+    check("termin po dogovoru odbija prazno ime, samo brojeve i inicijale", Object.values(fullName.customRejects).every(Boolean));
+    check("termin po dogovoru prihvaća „Ana Kovač” i „Petra Horvat-Babić” (i s viškom razmaka)", Object.values(fullName.customAccepts).every(Boolean));
+    check("nema horizontalnog preljeva nakon provjere imena i prezimena", fullName.overflow <= 1);
+    if (!fullName.bookAccepts["Ana Kovač"].confirmed || !fullName.bookAccepts["Petra Horvat-Babić"].confirmed) console.error(fullName);
 
     check("nema JS grešaka u konzoli", errors.length === 0);
 

@@ -52,6 +52,26 @@ function initSheets() {
   SpreadsheetApp.getUi().alert("Tablice za Obrt Vanna Style su spremne.");
 }
 
+/**
+ * Ime i prezime: najmanje dva dijela odvojena razmakom, a barem dva dijela
+ * imaju po najmanje 2 slova (spojnica i apostrof dopušteni unutar imena).
+ * ES5 zapis bez Unicode zastavica, kompatibilan s Apps Scriptom.
+ */
+function isValidFullName_(val) {
+  var normalized = String(val == null ? "" : val).replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+  if (!normalized) return false;
+  var parts = normalized.split(" ");
+  if (parts.length < 2) return false;
+  var letters = "A-Za-z\u010C\u0106\u0110\u0160\u017D\u010D\u0107\u0111\u0161\u017E\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF";
+  var partRe = new RegExp("^[" + letters + "]+(?:[-'\u2019\u2018][" + letters + "]+)*$");
+  var sepRe = new RegExp("[^" + letters + "]", "g");
+  var good = 0;
+  for (var i = 0; i < parts.length; i++) {
+    if (partRe.test(parts[i]) && parts[i].replace(sepRe, "").length >= 2) good++;
+  }
+  return good >= 2;
+}
+
 function ensureSheet_(ss, name, headers) {
   let sh = ss.getSheetByName(name);
   if (!sh) sh = ss.insertSheet(name);
@@ -248,6 +268,9 @@ function doPost(e) {
     }
 
     if (action === "create_custom_hours") {
+      if (!isValidFullName_(body.name)) {
+        return jsonOut_({ ok: false, error: "Molimo upišite i ime i prezime (npr. Ana Kovač)." });
+      }
       const sh = ss.getSheetByName(CONFIG.SHEETS.CUSTOM_HOURS);
       const id = "UPIT-" + Date.now();
       sh.appendRow([
@@ -284,6 +307,9 @@ function doPost(e) {
       }
       if (!service || !client || !contact) {
         return jsonOut_({ ok: false, error: "Nedostaju obvezni podaci za rezervaciju." });
+      }
+      if (!isValidFullName_(client)) {
+        return jsonOut_({ ok: false, error: "Molimo upišite i ime i prezime (npr. Ana Kovač)." });
       }
 
       const startDt = new Date(dateStr + "T" + startStr + ":00");

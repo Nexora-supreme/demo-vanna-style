@@ -101,6 +101,18 @@
     if (compact.startsWith("00")) return /^00[1-9][0-9]{7,14}$/.test(compact);
     return /^0[1-9][0-9]{6,9}$/.test(compact);
   };
+  /* Ime i prezime: najmanje dva dijela, a barem dva dijela imaju po najmanje 2 slova.
+     Dopušteni su spojnica i apostrof unutar imena (npr. Horvat-Kovač, O'Brien). */
+  const FULL_NAME_ERROR = "Molimo upišite i ime i prezime (npr. Ana Kovač).";
+  const isValidFullName = (val) => {
+    const normalized = String(val == null ? "" : val).replace(/\s+/g, " ").trim();
+    if (!normalized) return false;
+    const parts = normalized.split(" ");
+    if (parts.length < 2) return false;
+    const namePart = /^\p{L}+(?:[-'’‘]\p{L}+)*$/u;
+    const letterCount = (part) => (part.match(/\p{L}/gu) || []).length;
+    return parts.filter((part) => namePart.test(part) && letterCount(part) >= 2).length >= 2;
+  };
   const validateFields = (form, errorEl, fields) => {
     if (!form || !errorEl) return false;
     form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
@@ -109,7 +121,8 @@
       const el = document.getElementById(f.id);
       const value = fieldValue(f.id);
       let msg = "";
-      if (!value) msg = f.required;
+      if (!value) msg = f.fullName ? FULL_NAME_ERROR : f.required;
+      else if (f.fullName && !isValidFullName(value)) msg = FULL_NAME_ERROR;
       else if (f.contact && !validEmail(value) && !validPhone(value)) {
         msg = "Unesite ispravan broj telefona (npr. 091 234 5678 ili +385 91 234 5678) ili ispravnu e-mail adresu (npr. ana@primjer.hr).";
       } else if (f.max && value.length > f.max) {
@@ -455,7 +468,7 @@
       if (!validateFields(customForm, customError, [
         { id: "custom-date", required: "Odaberite željeni datum.", label: "Datum", max: 20 },
         { id: "custom-time", required: "Unesite okvirno željeno vrijeme.", label: "Vrijeme", max: 80 },
-        { id: "custom-name", required: "Unesite ime i prezime.", label: "Ime i prezime", max: 100 },
+        { id: "custom-name", required: "Unesite ime i prezime.", fullName: true, label: "Ime i prezime", max: 100 },
         { id: "custom-contact", required: "Unesite telefon ili e-mail za odgovor salona.", contact: true },
       ])) return;
 
@@ -1426,7 +1439,7 @@
         const contactVal = fieldValue("book-contact");
         const noteVal = fieldValue("book-note");
         if (!validateFields(bookingFormEl, bookingErrorEl, [
-          { id: "book-name", required: "Unesite ime i prezime.", label: "Ime i prezime", max: 100 },
+          { id: "book-name", required: "Unesite ime i prezime.", fullName: true, label: "Ime i prezime", max: 100 },
           { id: "book-contact", required: "Unesite broj telefona ili e-mail adresu.", contact: true },
         ])) return;
 
