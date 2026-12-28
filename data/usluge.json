@@ -1,10 +1,10 @@
 {
   "meta": {
-    "izvor": "Izlistaj cjenik — Obrt Vanna Style (63 usluge)",
+    "izvor": "Izlistaj cjenik — Obrt Vanna Style (izvorni cjenik: 63 usluge; bez doplata za duljinu i gustoću kose: 60 usluga)",
     "referentni_datum_bazne_cijene": "10. 9. 2026.",
-    "datum_vazenja": "2026-12-21",
+    "datum_vazenja": "2026-12-28",
     "napomena_trajanja": "Navedena trajanja su okvirna i služe za planiranje termina bez preklapanja.",
-    "napomena_cijene": "+ doplata za duljinu/gustoću kose: srednja +15 €, duga (50 cm+) +20 €, duga i gusta +30 €. Točna cijena prema cjeniku potvrđuje se prije početka usluge."
+    "napomena_cijene": "Konačna cijena razlikuje se ovisno o utrošenom materijalu, vremenu te duljini i gustoći kose. Vlasnica salona obračunava i potvrđuje konačnu cijenu s klijentom prije početka usluge."
   },
   "rasponi": [
     {
@@ -49,7 +49,6 @@
       "okvirno_trajanje_min": 40,
       "kalendar_slot_min": 45,
       "napomena": "pranje + fen/oblikovanje",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -62,7 +61,6 @@
       "okvirno_trajanje_min": 120,
       "kalendar_slot_min": 135,
       "napomena": "uključuje vrijeme djelovanja boje; šišanje po želji",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -75,7 +73,6 @@
       "okvirno_trajanje_min": 120,
       "kalendar_slot_min": 135,
       "napomena": "izrast/kratka kosa do 3 cm",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -88,7 +85,6 @@
       "okvirno_trajanje_min": 150,
       "kalendar_slot_min": 165,
       "napomena": "dvije nijanse = dulje folije",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -101,7 +97,6 @@
       "okvirno_trajanje_min": 165,
       "kalendar_slot_min": 180,
       "napomena": "kombinirana tehnika",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -114,7 +109,6 @@
       "okvirno_trajanje_min": 120,
       "kalendar_slot_min": 135,
       "napomena": "trajna (minival) kratka kosa",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -127,7 +121,6 @@
       "okvirno_trajanje_min": 50,
       "kalendar_slot_min": 60,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -140,7 +133,6 @@
       "okvirno_trajanje_min": 90,
       "kalendar_slot_min": 105,
       "napomena": "preporuka: probna frizura zasebno",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": true
     },
     {
@@ -153,7 +145,6 @@
       "okvirno_trajanje_min": 20,
       "kalendar_slot_min": 30,
       "napomena": "kratka kosa",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -166,7 +157,6 @@
       "okvirno_trajanje_min": 30,
       "kalendar_slot_min": 30,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -179,7 +169,6 @@
       "okvirno_trajanje_min": 10,
       "kalendar_slot_min": 15,
       "napomena": "dodatak uz drugu uslugu",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -192,33 +181,6 @@
       "okvirno_trajanje_min": 90,
       "kalendar_slot_min": 105,
       "napomena": "samo izrast/nanos boje",
-      "isLengthSurcharge": false,
-      "requiresSalonApproval": false
-    },
-    {
-      "id": "srednje-duga-kosa",
-      "kategorija": "Dodatak za duljinu",
-      "naziv": "Srednje duga kosa",
-      "cijena_eur": 15,
-      "bazna_cijena_eur": 15,
-      "posebni_oblik_prodaje": "NE",
-      "okvirno_trajanje_min": 15,
-      "kalendar_slot_min": 15,
-      "napomena": "doplata za duljinu — dodaje vrijeme glavnoj usluzi",
-      "isLengthSurcharge": true,
-      "requiresSalonApproval": false
-    },
-    {
-      "id": "duga-kosa-50cm-i-vise",
-      "kategorija": "Dodatak za duljinu",
-      "naziv": "Duga kosa 50cm i više",
-      "cijena_eur": 20,
-      "bazna_cijena_eur": 20,
-      "posebni_oblik_prodaje": "NE",
-      "okvirno_trajanje_min": 30,
-      "kalendar_slot_min": 30,
-      "napomena": "doplata za duljinu — dodaje vrijeme glavnoj usluzi",
-      "isLengthSurcharge": true,
       "requiresSalonApproval": false
     },
     {
@@ -231,7 +193,6 @@
       "okvirno_trajanje_min": 45,
       "kalendar_slot_min": 45,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -244,7 +205,6 @@
       "okvirno_trajanje_min": 105,
       "kalendar_slot_min": 120,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": true
     },
     {
@@ -257,7 +217,6 @@
       "okvirno_trajanje_min": 45,
       "kalendar_slot_min": 60,
       "napomena": "vrijeme djelovanja varira; dodatak uz bojanje",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -270,7 +229,6 @@
       "okvirno_trajanje_min": 10,
       "kalendar_slot_min": 15,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -283,7 +241,6 @@
       "okvirno_trajanje_min": 75,
       "kalendar_slot_min": 90,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -296,7 +253,6 @@
       "okvirno_trajanje_min": 50,
       "kalendar_slot_min": 60,
       "napomena": "srednja kosa",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -309,7 +265,6 @@
       "okvirno_trajanje_min": 45,
       "kalendar_slot_min": 60,
       "napomena": "duga kosa",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -322,7 +277,6 @@
       "okvirno_trajanje_min": 40,
       "kalendar_slot_min": 45,
       "napomena": "tretman kose",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -335,7 +289,6 @@
       "okvirno_trajanje_min": 10,
       "kalendar_slot_min": 15,
       "napomena": "dodatak",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -348,7 +301,6 @@
       "okvirno_trajanje_min": 45,
       "kalendar_slot_min": 45,
       "napomena": "duga kosa",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -361,7 +313,6 @@
       "okvirno_trajanje_min": 60,
       "kalendar_slot_min": 75,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -374,7 +325,6 @@
       "okvirno_trajanje_min": 60,
       "kalendar_slot_min": 75,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -387,7 +337,6 @@
       "okvirno_trajanje_min": 60,
       "kalendar_slot_min": 75,
       "napomena": "duga kosa",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -400,7 +349,6 @@
       "okvirno_trajanje_min": 60,
       "kalendar_slot_min": 60,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -413,7 +361,6 @@
       "okvirno_trajanje_min": 30,
       "kalendar_slot_min": 45,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -426,7 +373,6 @@
       "okvirno_trajanje_min": 75,
       "kalendar_slot_min": 90,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -439,7 +385,6 @@
       "okvirno_trajanje_min": 25,
       "kalendar_slot_min": 30,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -452,7 +397,6 @@
       "okvirno_trajanje_min": 45,
       "kalendar_slot_min": 60,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -465,7 +409,6 @@
       "okvirno_trajanje_min": 15,
       "kalendar_slot_min": 15,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -478,7 +421,6 @@
       "okvirno_trajanje_min": 40,
       "kalendar_slot_min": 45,
       "napomena": "preljev ~20 min djelovanja",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -491,7 +433,6 @@
       "okvirno_trajanje_min": 60,
       "kalendar_slot_min": 75,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -504,7 +445,6 @@
       "okvirno_trajanje_min": 40,
       "kalendar_slot_min": 45,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -517,7 +457,6 @@
       "okvirno_trajanje_min": 30,
       "kalendar_slot_min": 30,
       "napomena": "srednja kosa",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -530,7 +469,6 @@
       "okvirno_trajanje_min": 165,
       "kalendar_slot_min": 180,
       "napomena": "duga kosa",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -543,7 +481,6 @@
       "okvirno_trajanje_min": 165,
       "kalendar_slot_min": 180,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -556,7 +493,6 @@
       "okvirno_trajanje_min": 135,
       "kalendar_slot_min": 150,
       "napomena": "srednja kosa",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -569,7 +505,6 @@
       "okvirno_trajanje_min": 10,
       "kalendar_slot_min": 15,
       "napomena": "dodatak",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -582,7 +517,6 @@
       "okvirno_trajanje_min": 40,
       "kalendar_slot_min": 45,
       "napomena": "srednja kosa",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -595,7 +529,6 @@
       "okvirno_trajanje_min": 40,
       "kalendar_slot_min": 45,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -608,7 +541,6 @@
       "okvirno_trajanje_min": 75,
       "kalendar_slot_min": 90,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -621,7 +553,6 @@
       "okvirno_trajanje_min": 45,
       "kalendar_slot_min": 45,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -634,7 +565,6 @@
       "okvirno_trajanje_min": 135,
       "kalendar_slot_min": 150,
       "napomena": "kratka kosa",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -647,7 +577,6 @@
       "okvirno_trajanje_min": 40,
       "kalendar_slot_min": 45,
       "napomena": "duga kosa",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -660,7 +589,6 @@
       "okvirno_trajanje_min": 30,
       "kalendar_slot_min": 45,
       "napomena": "duga kosa",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -673,7 +601,6 @@
       "okvirno_trajanje_min": 30,
       "kalendar_slot_min": 45,
       "napomena": "fade traje dulje od klasike",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -686,7 +613,6 @@
       "okvirno_trajanje_min": 30,
       "kalendar_slot_min": 30,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -699,7 +625,6 @@
       "okvirno_trajanje_min": 165,
       "kalendar_slot_min": 180,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -712,7 +637,6 @@
       "okvirno_trajanje_min": 15,
       "kalendar_slot_min": 15,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -725,20 +649,6 @@
       "okvirno_trajanje_min": 135,
       "kalendar_slot_min": 150,
       "napomena": "srednja kosa",
-      "isLengthSurcharge": false,
-      "requiresSalonApproval": false
-    },
-    {
-      "id": "duga-i-gusta-kosa-sifra-30",
-      "kategorija": "Dodatak za duljinu",
-      "naziv": "Duga i gusta kosa (šifra 30)",
-      "cijena_eur": 30,
-      "bazna_cijena_eur": 30,
-      "posebni_oblik_prodaje": "NE",
-      "okvirno_trajanje_min": 30,
-      "kalendar_slot_min": 30,
-      "napomena": "doplata — dodaje vrijeme glavnoj usluzi",
-      "isLengthSurcharge": true,
       "requiresSalonApproval": false
     },
     {
@@ -751,7 +661,6 @@
       "okvirno_trajanje_min": 30,
       "kalendar_slot_min": 30,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -764,7 +673,6 @@
       "okvirno_trajanje_min": 25,
       "kalendar_slot_min": 30,
       "napomena": "srednja kosa",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -777,7 +685,6 @@
       "okvirno_trajanje_min": 180,
       "kalendar_slot_min": 195,
       "napomena": "najdulja usluga; jedan termin po frizeru",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -790,7 +697,6 @@
       "okvirno_trajanje_min": 15,
       "kalendar_slot_min": 15,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -803,7 +709,6 @@
       "okvirno_trajanje_min": 15,
       "kalendar_slot_min": 15,
       "napomena": "tretman uz pranje",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -816,7 +721,6 @@
       "okvirno_trajanje_min": 15,
       "kalendar_slot_min": 15,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -829,7 +733,6 @@
       "okvirno_trajanje_min": 10,
       "kalendar_slot_min": 15,
       "napomena": "dodatak njege",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -842,7 +745,6 @@
       "okvirno_trajanje_min": 30,
       "kalendar_slot_min": 45,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     },
     {
@@ -855,7 +757,6 @@
       "okvirno_trajanje_min": 45,
       "kalendar_slot_min": 45,
       "napomena": "",
-      "isLengthSurcharge": false,
       "requiresSalonApproval": false
     }
   ]

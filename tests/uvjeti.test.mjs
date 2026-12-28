@@ -194,7 +194,8 @@ async function main() {
         has(formText, "salon ovaj termin ne prima", "prije slanja: salon termin ne prima");
         has(formText, "prihvaćanje uvjeta nije privola", "privatnost odvojena od prihvaćanja uvjeta");
         hasNot(formText, /točna cijena potvrđuje se u salonu/, "obrazac ne sugerira cijenu iznad istaknute");
-        has(formText, "ne prelazi istaknutu cijenu", "obrazac: cijena ne prelazi istaknutu");
+        has(formText, "konačnu cijenu potvrđujete s vlasnicom salona prije početka usluge", "obrazac: konačna cijena potvrđuje se prije usluge");
+        has(formText, "ne prelazi tako dogovorenu cijenu", "obrazac: cijena ne prelazi dogovorenu");
         check(await p.eval("document.querySelector('#terms-accept a[data-terms-modal]').getAttribute('target') === '_blank'"), "poveznica na uvjete bez JS-a otvara novu karticu");
 
         // unos podataka, zatim otvaranje uvjeta u prozoru
@@ -284,7 +285,10 @@ async function main() {
         check(await p.eval("document.documentElement.scrollWidth <= innerWidth"), "puna adresa ne širi stranicu (bez vodoravnog pomicanja)", await p.eval("document.documentElement.scrollWidth + ' > ' + innerWidth"));
         await phonesOneLine(p, "#uvjeti-tekst", "stalna stranica uvjeta");
         has(t, "čeka odobrenje vlasnice obrta", "oznaka prijedloga u podnožju stranice");
-        has(t, "ne prelazi istaknutu cijenu", "cijena ne prelazi istaknutu cijenu");
+        has(t, "ne prelazi cijenu na koju je klijent pristao", "cijena ne prelazi cijenu na koju je klijent pristao");
+        has(t, "utrošenom materijalu, vremenu te duljini i gustoći kose", "uvjeti objašnjavaju određivanje konačne cijene");
+        hasNot(t, /doplat/i, "uvjeti ne navode doplate za duljinu i gustoću kose");
+        has(t, "Svadbene i druge svečane frizure po dogovoru", "uvjeti: svadbene i druge svečane frizure po dogovoru");
         has(t, "samo ako klijent prije početka usluge izričito pristane", "druga/dodatna usluga samo uz izričit pristanak prije usluge");
         has(t, "ne predviđaju naknadu", "bez izmišljenih naknada");
         check((t.match(/naknad/gi) || []).length === 1, "riječ „naknada” javlja se samo u rečenici da je nema", String((t.match(/[^.]*naknad[^.]*\./gi) || []).join(" | ")));

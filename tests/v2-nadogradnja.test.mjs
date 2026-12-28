@@ -55,7 +55,7 @@ class CDP {
   constructor(ws) { this.ws = ws; this.id = 0; this.pending = new Map(); this.events = []; ws.addEventListener("message", (ev) => { const m = JSON.parse(ev.data); if (m.id) { const p = this.pending.get(m.id); if (p) { this.pending.delete(m.id); m.error ? p.reject(new Error(m.error.message)) : p.resolve(m.result); } } else { this.events.push(m); } }); }
   static async connect(url) { const ws = new WebSocket(url); await new Promise((res, rej) => { ws.addEventListener("open", res, { once: true }); ws.addEventListener("error", rej, { once: true }); }); return new CDP(ws); }
   send(method, params = {}, sessionId) { const id = ++this.id; const p = new Promise((resolve, reject) => this.pending.set(id, { resolve, reject })); this.ws.send(JSON.stringify(sessionId ? { id, method, params, sessionId } : { id, method, params })); return p; }
-  async eval(sid, expr) { const r = await this.send("Runtime.evaluate", { expression: `(async () => { ${expr} })()`, awaitPromise: true, returnByValue: true }, sid); if (r.exceptionDetails) throw new Error(r.exceptionDetails.text || JSON.stringify(r.exceptionDetails)); return r.result?.value; }
+  async eval(sid, expr) { const r = await this.send("Runtime.evaluate", { expression: `(async () => { ${expr} })()`, awaitPromise: true, returnByValue: true }, sid); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text || JSON.stringify(r.exceptionDetails)); return r.result?.value; }
 }
 
 let total = 0, failed = 0;
@@ -80,6 +80,7 @@ try {
     cdp.ws.addEventListener("message", (ev) => {
       const m = JSON.parse(ev.data);
       if (m.sessionId === sid && m.method === "Runtime.exceptionThrown") errors.push(m.params?.exceptionDetails?.text || "exception");
+      if (m.sessionId === sid && m.method === "Runtime.consoleAPICalled" && m.params?.type === "error") errors.push("console.error");
     });
 
     await cdp.send("Page.navigate", { url: url + "/" }, sid);
@@ -154,6 +155,167 @@ try {
     check("termin po dogovoru odbija prošli datum", /prošlosti/i.test(customRes.pastMsg));
     check("termin po dogovoru prihvaća budući datum", /zaprimljen|zabilježen|probni|upit/i.test(customRes.okMsg) && customRes.okMsg.includes("Svadbena frizura"));
     check("termin po dogovoru ne dopušta XSS", !customRes.xssBold);
+    // 4. Izmjene 28. 12. 2026.: svečane frizure, uklonjene doplate, istaknuta napomena
+    const changes = await cdp.eval(sid, String.raw`
+      const $ = (id) => document.getElementById(id);
+      const norm = (s) => (s || "").replace(/\s+/g, " ").trim();
+      const phrase = /svadbene i druge svečane frizure/i;
+      const termsDoc = new DOMParser().parseFromString(await (await fetch("/uvjeti/index.html")).text(), "text/html");
+      const termsText = norm(termsDoc.querySelector("article")?.textContent);
+      const locations = [
+        document.querySelector(".hero-hours-note"),
+        document.querySelector("#calendar-section .hours-inquiry-note"),
+        document.querySelector("#approval-section h3"),
+        document.querySelector("#termin-po-dogovoru h3"),
+        document.querySelector(".hours-special-note"),
+        document.querySelector(".price-jump"),
+        $("formal-booking-note")
+      ];
+      const formalCopy = locations.every((el) => el && phrase.test(norm(el.textContent)));
+      const termsCopy = phrase.test(termsText) && /svadbene i druge svečane frizure te veće narudžbe/i.test(termsText);
+
+      const data = await (await fetch("/data/usluge.json")).json();
+      const config = await (await fetch("/data/config.json")).json();
+      const removed = ["Srednje duga kosa", "Duga kosa 50cm i više", "Duga i gusta kosa (šifra 30)"];
+      const removedIds = ["srednje-duga-kosa", "duga-kosa-50cm-i-vise", "duga-i-gusta-kosa-sifra-30"];
+      const choose = (u) => {
+        $("book-category").value = u.kategorija;
+        $("book-category").dispatchEvent(new Event("change", { bubbles: true }));
+        $("book-service").value = u.id;
+        $("book-service").dispatchEvent(new Event("change", { bubbles: true }));
+      };
+      const priceErrors = [];
+      const formalErrors = [];
+      for (const u of data.usluge) {
+        choose(u);
+        const expected = Number(u.cijena_eur).toFixed(2).replace(".", ",") + " EUR";
+        if (norm($("sum-total").textContent) !== expected || norm($("sum-slot-len").textContent) !== u.kalendar_slot_min + " min (okvirno)") {
+          priceErrors.push({ id: u.id, total: $("sum-total").textContent, duration: $("sum-slot-len").textContent });
+        }
+        const formal = u.kategorija === "Svečane frizure" || u.requiresSalonApproval;
+        const visible = getComputedStyle($("formal-booking-note")).display !== "none";
+        if (visible !== formal) formalErrors.push(u.id);
+      }
+      const otherFormal = data.usluge.find((u) => u.kategorija === "Svečane frizure" && !u.requiresSalonApproval);
+      choose(otherFormal);
+      $("formal-booking-link").dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+      const otherPreselected = $("custom-type").value === "Svečana frizura";
+      const otherStillBookable = !$("calendar-section").hidden;
+      const wedding = data.usluge.find((u) => u.requiresSalonApproval);
+      choose(wedding);
+      $("formal-booking-link").dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+      const weddingPreselected = $("custom-type").value === "Svadbena frizura";
+      const weddingRequest = !$("approval-section").hidden;
+
+      $("custom-type").value = "Svečana frizura";
+      $("custom-date").value = "2027-06-12";
+      $("custom-time").value = "07:00";
+      $("custom-name").value = "Ana Test";
+      $("custom-contact").value = "ana@example.com";
+      $("custom-hours-form").dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+      const otherCustomAccepted = !$("custom-confirm").hidden && $("custom-confirm").textContent.includes("Svečana frizura");
+
+      $("btn-jump-full-price").dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+      const rows = [...document.querySelectorAll("#price-list .price-row-compact")];
+      const rowNames = rows.map((r) => norm(r.querySelector(".price-title").textContent));
+      const categories = [...$("book-category").options].map((o) => o.value);
+      const noControls = !document.querySelector('#length-section, #length-options, #sum-length, [name="hair-length"], .length-chip, .surcharge-banner, #surcharge-note');
+      const currentText = norm(document.body.textContent + " " + termsText);
+      const noSurchargeText = !/doplat/i.test(currentText) && !removed.some((n) => currentText.includes(n));
+
+      const csvRes = await fetch("/cjenik.csv");
+      const csvBytes = new Uint8Array(await csvRes.arrayBuffer());
+      const csv = new TextDecoder("utf-8", { fatal: true }).decode(csvBytes);
+      const lines = csv.replace(/^\uFEFF/, "").trimEnd().split(/\r?\n/);
+      const parsed = lines.slice(1).map((l) => l.split(";"));
+      const csvValid = csvRes.ok &&
+        lines[0] === "Naziv usluge;Maloprodajna cijena (EUR);Posebni oblik prodaje;Bazna cijena 10.09.2026. (EUR);Datum važenja" &&
+        parsed.length === 60 && parsed.length === data.usluge.length &&
+        parsed.every((r, i) => r.length === 5 && r[0] === data.usluge[i].naziv &&
+          /^\d+,\d{2}$/.test(r[1]) && ["DA", "NE"].includes(r[2]) && /^\d+,\d{2}$/.test(r[3]) &&
+          r[4] === config.cjenikMeta.datumVazenja && !removed.includes(r[0]));
+      const prescribed = await fetch("/" + config.cjenikMeta.propisaniCsvNaziv);
+      const prescribedSame = prescribed.ok && (await prescribed.text()) === csv;
+      const archiveRes = await fetch("/" + config.cjenikMeta.arhivaPrethodniCsv);
+      const archiveText = archiveRes.ok ? await archiveRes.text() : "";
+      const archiveDoc = new DOMParser().parseFromString(await (await fetch("/arhiva/index.html")).text(), "text/html");
+      const archiveLinks = [...archiveDoc.querySelectorAll("a[download]")].map((a) => new URL(a.getAttribute("href"), location.origin + "/arhiva/index.html").href);
+      const archiveStatuses = await Promise.all(archiveLinks.map(async (u) => (await fetch(u)).status));
+      const robots = await (await fetch("/robots.txt")).text();
+      const archiveValid = archiveRes.ok && archiveText.trim().split(/\r?\n/).length === 64 &&
+        removed.every((n) => archiveText.includes(n + ";")) &&
+        archiveLinks.some((u) => u.endsWith("/" + config.cjenikMeta.arhivaPrethodniCsv)) &&
+        archiveStatuses.length === 4 && archiveStatuses.every((s) => s === 200) &&
+        !/Disallow:/i.test(robots) && robots.includes("Allow: /arhiva/") &&
+        robots.includes("Allow: /" + config.cjenikMeta.propisaniCsvNaziv);
+
+      const note = $("price-regular-note");
+      await document.fonts.ready;
+      note.scrollIntoView({ behavior: "instant", block: "start" });
+      const rect = note.getBoundingClientRect();
+      const ns = getComputedStyle(note);
+      const rgb = (s) => (s.match(/[\d.]+/g) || []).map(Number);
+      const lum = (s) => {
+        const v = rgb(s).slice(0, 3).map((x) => { x /= 255; return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); });
+        return .2126 * v[0] + .7152 * v[1] + .0722 * v[2];
+      };
+      const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+      const textEls = [note, ...note.querySelectorAll("*")].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
+      const contrasts = textEls.map((el) => {
+        let bgEl = el;
+        while (bgEl && (getComputedStyle(bgEl).backgroundColor === "rgba(0, 0, 0, 0)" || getComputedStyle(bgEl).backgroundColor === "transparent")) bgEl = bgEl.parentElement;
+        return contrast(getComputedStyle(el).color, getComputedStyle(bgEl || document.body).backgroundColor);
+      });
+      const noteText = norm(note.innerText);
+      const noteVisible = rect.width > 0 && rect.height > 0 && rect.left >= 0 && rect.right <= window.innerWidth + 1 &&
+        ns.display !== "none" && ns.visibility === "visible" && Number(ns.opacity) === 1 &&
+        !note.closest("details") && !!note.closest("#cjenik") &&
+        !!(note.compareDocumentPosition($("ranges-grid")) & Node.DOCUMENT_POSITION_FOLLOWING);
+      const noteContent = /Konačna cijena razlikuje se ovisno o utrošenom materijalu, vremenu te duljini i gustoći kose/i.test(noteText) &&
+        /Vlasnica salona.*prije početka usluge/i.test(noteText);
+      const legalContent = /redovne maloprodajne cijene u eurima \(EUR\)/.test(noteText) &&
+        /posebnom obliku prodaje/.test(noteText) && /osnovni opseg usluge/.test(noteText) &&
+        /bez prethodnog pristanka klijenta/i.test($("cjenik-pravila-detalji").textContent) &&
+        /pisano na zahtjev/i.test($("cjenik-pravila-detalji").textContent);
+      const prominent = parseFloat(getComputedStyle(note.querySelector(".price-note-main")).fontSize) >= 16 &&
+        parseFloat(ns.borderLeftWidth) >= 3 && !!note.querySelector("h3");
+      choose(data.usluge[0]);
+      return {
+        formalCopy, termsCopy, otherPreselected, otherStillBookable, weddingPreselected, weddingRequest, otherCustomAccepted,
+        priceErrors, formalErrors, serviceCount: data.usluge.length, rowCount: rows.length,
+        noControls, noSurchargeText,
+        noData: !data.usluge.some((u) => u.isLengthSurcharge || removed.includes(u.naziv) || removedIds.includes(u.id)) && !categories.includes("Dodatak za duljinu"),
+        noRows: !removed.some((n) => rowNames.includes(n)),
+        csvValid, prescribedSame, archiveValid, archiveStatuses,
+        noteVisible, noteContent, legalContent, prominent,
+        minContrast: Math.min(...contrasts),
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+`);
+    check("svadbene i druge svečane frizure po dogovoru navedene su na početnoj stranici", changes.formalCopy);
+    check("uvjeti navode svadbene i druge svečane frizure te veće narudžbe", changes.termsCopy);
+    check("odabir svečane ili svadbene frizure vodi na odgovarajući upit po dogovoru", changes.formalErrors.length === 0 && changes.otherPreselected && changes.otherStillBookable && changes.weddingPreselected && changes.weddingRequest);
+    check("upit po dogovoru prihvaća drugu svečanu frizuru", changes.otherCustomAccepted);
+    check("uklonjeni su odabir i prikaz doplata za duljinu i gustoću kose", changes.noControls && changes.noSurchargeText && changes.noData && changes.noRows);
+    check("svih 60 usluga prikazuje samo svoju cijenu i trajanje", changes.serviceCount === 60 && changes.rowCount === 60 && changes.priceErrors.length === 0);
+    if (changes.priceErrors.length || changes.formalErrors.length) console.error(changes.priceErrors, changes.formalErrors);
+    check("oba aktualna CSV-a imaju 60 ispravnih numeričkih stavki bez doplata", changes.csvValid && changes.prescribedSame);
+    check("prethodni cjenik ostaje javno dostupan u arhivi", changes.archiveValid);
+    check("istaknuta napomena uz cjenik vidljiva je i objašnjava konačnu cijenu", changes.noteVisible && changes.noteContent && changes.prominent);
+    check("napomena čuva zakonske informacije o cijenama i prethodnom pristanku", changes.legalContent);
+    check("kontrast svih tekstova napomene je najmanje 4,5:1 (" + changes.minContrast.toFixed(2) + ":1)", changes.minContrast >= 4.5);
+    check("nema horizontalnog preljeva nakon provjere izmjena", changes.overflow <= 1);
+
+    if (process.env.VANNA_SHOT_DIR) {
+      await cdp.eval(sid, `
+        document.getElementById("cjenik").scrollIntoView({ behavior: "instant", block: "start" });
+        await new Promise((r) => setTimeout(r, 200));
+`);
+      const shot = await cdp.send("Page.captureScreenshot", { format: "png" }, sid);
+      fs.mkdirSync(process.env.VANNA_SHOT_DIR, { recursive: true });
+      fs.writeFileSync(path.join(process.env.VANNA_SHOT_DIR, "cjenik-" + vp.name + ".png"), Buffer.from(shot.data, "base64"));
+    }
+
     check("nema JS grešaka u konzoli", errors.length === 0);
 
     await cdp.send("Target.closeTarget", { targetId });

@@ -28,7 +28,7 @@
       "doMin": 840
     },
     "ned": null,
-    "poDogovoruNapomena": "Za svadbene, svečane frizure i veće narudžbe mogući su termini po dogovoru i izvan redovnog radnog vremena."
+    "poDogovoruNapomena": "Za svadbene i druge svečane frizure te veće narudžbe mogući su termini po dogovoru i izvan redovnog radnog vremena."
   },
   "kalendar": {
     "pocetakRezervacija": "2027-01-04",
@@ -69,11 +69,11 @@
     }
   },
   "cjenikMeta": {
-    "datumVazenja": "2026-12-21",
+    "datumVazenja": "2026-12-28",
     "referentniDatumBazneCijene": "10. 9. 2026.",
-    "propisaniCsvNaziv": "64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261221_1100.csv",
-    "arhivaPrethodniCsv": "arhiva/64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261218_1100.csv",
-    "arhivaPrethodniDatum": "18. 12. 2026."
+    "propisaniCsvNaziv": "64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261228_1735.csv",
+    "arhivaPrethodniCsv": "arhiva/64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261221_1100.csv",
+    "arhivaPrethodniDatum": "21. 12. 2026."
   },
   "drustveneMreze": {
     "instagram": "",

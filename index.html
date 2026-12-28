@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vanna Style — Frizerski salon Ludbreg (DEMO)</title>
-  <meta name="description" content="Frizerski salon Obrt Vanna Style, Koprivnička 28, Ludbreg. Cjenik svih 63 frizerskih usluga, pametno online naručivanje termina bez preklapanja, termini po dogovoru i poklon-bonovi.">
+  <meta name="description" content="Frizerski salon Obrt Vanna Style, Koprivnička 28, Ludbreg. Cjenik svih 60 frizerskih usluga, pametno online naručivanje termina bez preklapanja, termini po dogovoru i poklon-bonovi.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171412'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23D6B67B' stroke-width='2'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='27' font-weight='600' fill='%23D6B67B' text-anchor='middle'%3EVS%3C/text%3E%3C/svg%3E" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -28,7 +28,7 @@
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Glavna navigacija">
-        <a href="#cjenik">Cjenik (63)</a>
+        <a href="#cjenik">Cjenik (60)</a>
         <a href="#rezervacija">Rezervacija</a>
         <a href="#posjet">Vaš posjet</a>
         <a href="#poklon-bon">Poklon-bonovi</a>
@@ -132,7 +132,7 @@
             </div>
             <div>
               <dt>Radno vrijeme</dt>
-              <dd>Pon–Pet 09–17<br>Sub 09–14<br><span class="hero-hours-note">Svadbene i svečane po dogovoru</span></dd>
+              <dd>Pon–Pet 09–17<br>Sub 09–14<br><span class="hero-hours-note">Svadbene i druge svečane frizure po dogovoru</span></dd>
             </div>
             <div>
               <dt>Telefon</dt>
@@ -157,39 +157,46 @@
           </div>
           <div>
             <span class="hero-fact-label">Cjenik</span>
-            <span class="hero-fact-val">63 usluge, javno objavljene cijene</span>
+            <span class="hero-fact-val">60 usluge, javno objavljene cijene</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- USLUGE I OBVEZNI RH B2C CJENIK (63 USLUGE) -->
+    <!-- USLUGE I OBVEZNI RH B2C CJENIK (60 USLUGE) -->
     <section class="section" id="cjenik">
       <div class="container">
         <div class="section-head">
-          <span class="section-eyebrow">Cjenik · 63 usluge</span>
+          <span class="section-eyebrow">Cjenik · 60 usluge</span>
           <h2>Usluge i <em>cijene</em></h2>
           <p>Plaćate u salonu nakon usluge. Uz svaku uslugu navedena je i bazna cijena na dan 10. 9. 2026.</p>
         </div>
 
-        <p class="price-regular-note" id="price-regular-note"><strong>Napomena uz cjenik usluga:</strong> Sve istaknute cijene su redovne maloprodajne cijene u eurima (EUR), osim ako je uz pojedinu uslugu izričito označeno da se radi o posebnom obliku prodaje. Cijene usluga bojanja, pramenova, njege i zahtjevnijih tretmana odnose se na <strong>osnovni opseg usluge</strong> (standardna dužina, gustoća i utrošak materijala naveden uz pojedinu stavku). Za dodatni utrošak materijala ili dodatno vrijeme rada kod iznimno duge, guste ili zahtjevne kose primjenjuju se stavke dodataka iz cjenika. Točan iznos ukupne usluge dogovara se s klijentom <strong>unaprijed, prije početka pružanja usluge</strong>, na temelju kratkog pregleda kose.</p>
+        <div class="price-regular-note" id="price-regular-note" role="note" aria-labelledby="price-regular-note-title">
+          <div class="price-note-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7.5h.01"></path></svg>
+          </div>
+          <div class="price-note-content">
+            <h3 id="price-regular-note-title">Kako se određuje konačna cijena</h3>
+            <p class="price-note-main">Konačna cijena razlikuje se ovisno o <strong>utrošenom materijalu, vremenu te duljini i gustoći kose</strong>.</p>
+            <p class="price-note-confirm">Vlasnica salona sama obračunava cijenu i potvrđuje je s vama <strong>prije početka usluge</strong>.</p>
+            <p class="price-note-legal"><strong>Napomena uz cjenik usluga:</strong> Sve istaknute cijene su redovne maloprodajne cijene u eurima (EUR), osim ako je uz pojedinu uslugu izričito označeno da se radi o posebnom obliku prodaje. Cijene usluga bojanja, pramenova, njege i zahtjevnijih tretmana odnose se na <strong>osnovni opseg usluge</strong> (standardna dužina, gustoća i utrošak materijala naveden uz pojedinu stavku). Dodatni utrošak materijala i dodatno vrijeme rada vlasnica obračunava pojedinačno. Točan iznos ukupne usluge dogovara se s klijentom <strong>unaprijed, prije početka pružanja usluge</strong>, na temelju kratkog pregleda kose.</p>
+          </div>
+        </div>
 
         <!-- Početne cijene "od" po grupama (iz data/usluge.json) -->
         <div class="ranges-grid" id="ranges-grid" aria-label="Početne cijene po glavnim grupama usluga"></div>
 
-        <div class="surcharge-banner">
-          <div>
-            <strong>Doplate za duljinu i gustoću kose:</strong>
-            <span id="surcharge-note">srednja +15 €, duga (50 cm+) +20 €, duga i gusta +30 €. Točna cijena prema cjeniku potvrđuje se prije početka usluge.</span>
-          </div>
-          <a href="#puni-cjenik" class="btn btn-dark btn-sm" id="btn-jump-full-price">Puni cjenik (63 usluge)</a>
+        <div class="price-jump">
+          <p>Svadbene i druge svečane frizure po dogovoru — <a href="#termin-po-dogovoru" class="inline-link">pošaljite upit za termin</a>.</p>
+          <a href="#puni-cjenik" class="btn btn-dark btn-sm" id="btn-jump-full-price">Puni cjenik (60 usluga)</a>
         </div>
 
         <div class="price-card" id="puni-cjenik">
           <div class="price-controls">
             <div class="price-controls-top">
               <input type="search" id="price-search" class="price-search" placeholder="Pretraži usluge (npr. pramenovi, fade, K18, vjenčana...)" aria-label="Pretraži usluge u cjeniku">
-              <span id="price-count-label" style="font-size:0.84rem;color:var(--muted);font-weight:600;">Prikazano 63 usluge</span>
+              <span id="price-count-label" style="font-size:0.84rem;color:var(--muted);font-weight:600;">Prikazano 60 usluge</span>
             </div>
             <div class="cat-chips" id="cat-chips" role="tablist" aria-label="Kategorije usluga"></div>
           </div>
@@ -197,24 +204,24 @@
           <div class="price-list" id="price-list" role="table" aria-label="Potpuni cjenik usluga Obrta Vanna Style"></div>
 
           <div class="price-toggle-bar" id="price-toggle-bar">
-            <button type="button" class="btn btn-outline-dark btn-sm" id="btn-toggle-all-prices">Prikaži svih 63 usluga</button>
+            <button type="button" class="btn btn-outline-dark btn-sm" id="btn-toggle-all-prices">Prikaži svih 60 usluga</button>
           </div>
 
           <div class="price-legal-bar">
             <p class="price-legal-note">
-              <strong>Zakonska objava cjenika (RH, NN 132/2026):</strong> Strojno čitljiv cjenik svih 63 usluga (uključujući 3 doplate za duljinu kose) dostupan je u UTF-8 CSV formatu (separator <code>;</code>) pod propisanim nazivom <code>64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261221_1100.csv</code>, a isti sadržaj dostupan je i na <code>/cjenik.csv</code>. Svaka izmjena cijena objavljuje se najkasnije do 11:00 sati na dan primjene, a prethodni cjenik ostaje javno dostupan 15 dana u arhivi. Navedena trajanja usluga su okvirna.
+              <strong>Zakonska objava cjenika (RH, NN 132/2026):</strong> Strojno čitljiv cjenik svih 60 usluga dostupan je u UTF-8 CSV formatu (separator <code>;</code>) pod propisanim nazivom <code>64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261228_1735.csv</code>, a isti sadržaj dostupan je i na <code>/cjenik.csv</code>. Svaka izmjena cijena objavljuje se najkasnije do 11:00 sati na dan primjene, a prethodni cjenik ostaje javno dostupan 15 dana u arhivi. Navedena trajanja usluga su okvirna.
             </p>
             <details class="legal-details" id="cjenik-pravila-detalji">
               <summary>Način određivanja cijene kod zahtjevnijih frizerskih usluga (detaljna napomena)</summary>
               <ol class="legal-details-list">
                 <li>Svaka usluga u cjeniku sadrži naziv, vrstu i osnovni opseg usluge te njezinu redovnu maloprodajnu cijenu i baznu cijenu (primijenjenu na dan 10. 9. 2026. odnosno na dan uvođenja usluge u ponudu).</li>
-                <li>Kod usluga kod kojih konačni utrošak materijala ili trajanje rada ovise o stvarnom stanju, dužini, gustoći ili prethodnoj kemijskoj obradi kose, istaknuta cijena predstavlja cijenu <strong>osnovnog paketa / standardnog opsega</strong>, a svaki dodatni utrošak materijala (npr. dodatna doza boje ili preljeva) i/ili dodatno vrijeme rada obračunava se prema zasebno istaknutim jediničnim cijenama u ovom cjeniku.</li>
+                <li>Kod usluga kod kojih konačni utrošak materijala ili trajanje rada ovise o stvarnom stanju, dužini, gustoći ili prethodnoj kemijskoj obradi kose, istaknuta cijena predstavlja cijenu <strong>osnovnog paketa / standardnog opsega</strong>, a konačnu cijenu vlasnica salona obračunava pojedinačno, ovisno o utrošenom materijalu (npr. dodatna doza boje ili preljeva), vremenu te duljini i gustoći kose.</li>
                 <li>Prije početka svakog tretmana frizerka obavlja kratki pregled kose i <strong>unaprijed usmeno (ili pisano na zahtjev) potvrđuje klijentu točnu konačnu cijenu</strong> prema važećem cjeniku. Bez prethodnog pristanka klijenta ne izvode se dodatni zahvati koji povećavaju dogovorenu cijenu.</li>
                 <li>Cjenik je dostupan u strojno čitljivom <code>.csv</code> formatu putem poveznice ispod tablice, zajedno s 15-dnevnom arhivom prethodnog cjenika u slučaju izmjene.</li>
               </ol>
             </details>
             <div class="price-legal-links">
-              <a href="64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261221_1100.csv" class="btn btn-dark btn-sm" download>Strojno čitljiv cjenik (.csv)</a>
+              <a href="64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261228_1735.csv" class="btn btn-dark btn-sm" download>Strojno čitljiv cjenik (.csv)</a>
               <a href="cjenik.csv" class="btn btn-outline-dark btn-sm" download>Prečac /cjenik.csv</a>
               <a href="arhiva/index.html" class="btn btn-outline-dark btn-sm">Arhiva cjenika (15 dana)</a>
             </div>
@@ -230,13 +237,13 @@
           <span class="section-eyebrow">Online rezervacija · DEMO</span>
           <h2>Odaberite termin <em>koji vam odgovara</em></h2>
           <p>
-            Odaberite uslugu i po potrebi doplatu za duljinu kose. Prikazat ćemo vam slobodne termine.
+            Odaberite uslugu i prikazat ćemo vam slobodne termine.
           </p>
         </div>
 
         <div class="booking-shell">
           <div class="panel">
-            <p class="step-label"><span class="step-num">1</span> Odaberite glavnu uslugu</p>
+            <p class="step-label"><span class="step-num">1</span> Odaberite uslugu</p>
             <div class="booking-picker-row">
               <div class="field" style="margin-bottom:0;">
                 <label for="book-category">Kategorija</label>
@@ -249,14 +256,13 @@
             </div>
             <p id="book-service-info" style="font-size:0.84rem;color:var(--muted);margin:0 0 1.25rem;"></p>
 
-            <div id="length-section">
-              <p class="step-label"><span class="step-num">2</span> Doplata za duljinu i gustoću kose (uz glavnu uslugu)</p>
-              <div class="length-grid" id="length-options"></div>
-            </div>
+            <p class="hours-inquiry-note formal-booking-note" id="formal-booking-note" hidden>
+              Svadbene i druge svečane frizure po dogovoru moguće su i izvan redovnog radnog vremena — <a href="#termin-po-dogovoru" class="inline-link" id="formal-booking-link">pošaljite upit za termin po dogovoru ↓</a>.
+            </p>
 
             <!-- Standardni kalendar (skriva se za Vjenčane frizure) -->
             <div id="calendar-section">
-              <p class="step-label"><span class="step-num">3</span> Odaberite datum i slobodan početak termina</p>
+              <p class="step-label"><span class="step-num">2</span> Odaberite datum i slobodan početak termina</p>
               <div class="cal-head">
                 <span class="cal-month" id="cal-month"></span>
                 <div class="cal-nav">
@@ -275,7 +281,7 @@
                 <span>Ned i državni blagdani RH: zatvoreno</span>
               </div>
               <p class="hours-inquiry-note">
-                Za svadbene, svečane frizure i veće narudžbe mogući su termini po dogovoru i izvan redovnog radnog vremena — <a href="#termin-po-dogovoru" class="inline-link">pošaljite upit za termin po dogovoru ↓</a>.
+                Za svadbene i druge svečane frizure te veće narudžbe mogući su termini po dogovoru i izvan redovnog radnog vremena — <a href="#termin-po-dogovoru" class="inline-link">pošaljite upit za termin po dogovoru ↓</a>.
               </p>
 
               <div class="slots-wrap">
@@ -287,9 +293,9 @@
 
             <!-- Poseban režim za Vjenčane frizure -->
             <div id="approval-section" class="approval-box" hidden>
-              <h3>Zahtjev na potvrdu salona (Vjenčana frizura)</h3>
+              <h3>Svadbene i druge svečane frizure po dogovoru</h3>
               <p>
-                Vjenčane frizure ne rezerviraju se automatskim zaključavanjem termina. Pošaljite željeni datum, okvirno vrijeme i napomenu (npr. termin za probnu frizuru), a salon vam osobno potvrđuje termin.
+                Svadbene frizure ne rezerviraju se automatskim zaključavanjem termina. Pošaljite željeni datum, okvirno vrijeme i napomenu (npr. termin za probnu frizuru), a salon vam osobno potvrđuje termin. I za druge svečane frizure možete dogovoriti termin sa salonom.
               </p>
               <div class="booking-picker-row" style="margin-bottom:0;">
                 <div class="field" style="margin-bottom:0;">
@@ -305,14 +311,13 @@
           </div>
 
           <div class="panel">
-            <p class="step-label"><span class="step-num">4</span> Sažetak i potvrda (DEMO)</p>
+            <p class="step-label"><span class="step-num">3</span> Sažetak i potvrda (DEMO)</p>
 
             <div class="edit-notice" id="edit-notice" hidden></div>
 
             <form id="booking-form" novalidate>
               <div class="booking-summary-box">
                 <div class="summary-row"><span>Usluga</span><strong id="sum-services">—</strong></div>
-                <div class="summary-row"><span>Duljina kose</span><strong id="sum-length">Kratka / standardna</strong></div>
                 <div class="summary-row"><span>Trajanje</span><strong id="sum-slot-len">—</strong></div>
                 <div class="summary-row"><span>Datum</span><strong id="sum-date">—</strong></div>
                 <div class="summary-row"><span>Vrijeme</span><strong id="sum-slot">—</strong></div>
@@ -338,7 +343,7 @@
               <ul class="rules-list">
                 <li>Online rezervacija najmanje <strong>2 sata unaprijed</strong>.</li>
                 <li>Besplatan otkaz ili izmjena termina <strong>do 24 sata prije</strong> termina.</li>
-                <li>Ne plaća se unaprijed; cijena ne prelazi istaknutu cijenu iz cjenika (druga ili dodatna usluga samo uz vaš izričit pristanak prije usluge).</li>
+                <li>Ne plaća se unaprijed; konačnu cijenu potvrđujete s vlasnicom salona prije početka usluge. Naplaćena cijena ne prelazi tako dogovorenu cijenu.</li>
                 <li>DEMO način: ne šalju se stvarni e-mailovi ni poruke.</li>
               </ul>
 
@@ -361,13 +366,13 @@
           </div>
         </div>
 
-        <!-- TERMIN PO DOGOVORU (SVADBENE, SVEČANE FRIZURE I VEĆE NARUDŽBE) -->
+        <!-- TERMIN PO DOGOVORU (SVADBENE I DRUGE SVEČANE FRIZURE TE VEĆE NARUDŽBE) -->
         <div class="panel custom-hours-card" id="termin-po-dogovoru">
           <div class="custom-hours-head">
             <div>
               <span class="section-eyebrow">Termini po dogovoru · Izvan redovnog radnog vremena</span>
-              <h3>Svadbene, svečane frizure i veće narudžbe</h3>
-              <p>Za vjenčanja, svečane prigode i grupne dolaske (više osoba) moguće je dogovoriti termin i izvan redovnog radnog vremena. Pošaljite upit i salon će vam potvrditi mogućnosti.</p>
+              <h3>Svadbene i druge svečane frizure te veće narudžbe</h3>
+              <p>Svadbene i druge svečane frizure po dogovoru, kao i veće narudžbe (više osoba), moguće su i izvan redovnog radnog vremena. Pošaljite upit i salon će vam potvrditi mogućnosti.</p>
             </div>
           </div>
           <form id="custom-hours-form" class="custom-hours-form" novalidate>
@@ -376,7 +381,7 @@
                 <label for="custom-type">Vrsta narudžbe</label>
                 <select id="custom-type">
                   <option value="Svadbena frizura">Svadbena frizura</option>
-                  <option value="Svečana frizura">Svečana frizura</option>
+                  <option value="Svečana frizura">Druga svečana frizura</option>
                   <option value="Veća narudžba (više osoba)">Veća narudžba (više osoba)</option>
                   <option value="Ostalo po dogovoru">Ostalo po dogovoru</option>
                 </select>
@@ -444,12 +449,12 @@
           <li>
             <span class="visit-num" aria-hidden="true">03</span>
             <h3>Dogovor prije početka</h3>
-            <p>Prije usluge zajedno potvrđujemo želje i točnu cijenu prema važećem cjeniku, uključujući doplatu za duljinu i gustoću kose.</p>
+            <p>Prije usluge zajedno potvrđujemo želje i konačnu cijenu, koja ovisi o utrošenom materijalu, vremenu te duljini i gustoći kose.</p>
           </li>
           <li>
             <span class="visit-num" aria-hidden="true">04</span>
             <h3>Plaćanje nakon usluge</h3>
-            <p>Plaćate u salonu tek kada je usluga gotova. Za vjenčane frizure termin salon potvrđuje osobno.</p>
+            <p>Plaćate u salonu tek kada je usluga gotova. Za svadbene i druge svečane frizure po dogovoru termin salon potvrđuje osobno.</p>
           </li>
         </ol>
 
@@ -460,7 +465,7 @@
           <span>Pramenovi</span>
           <span>Minival</span>
           <span>Muško</span>
-          <span>Svečane frizure</span>
+          <span>Svadbene i druge svečane frizure po dogovoru</span>
           <span>Styling</span>
           <span>Njega</span>
           <span>Obrve i trepavice</span>
@@ -660,7 +665,7 @@
           <p>Ponedjeljak – Petak: 09:00 – 17:00</p>
           <p>Subota: 09:00 – 14:00</p>
           <p>Nedjelja i državni blagdani RH: zatvoreno</p>
-          <p class="hours-special-note">Svadbene, svečane frizure i veće narudžbe: termini po dogovoru (moguće i izvan redovnog radnog vremena).</p>
+          <p class="hours-special-note">Svadbene i druge svečane frizure te veće narudžbe: termini po dogovoru (moguće i izvan redovnog radnog vremena).</p>
         </div>
       </div>
 
@@ -675,7 +680,7 @@
             <a href="uvjeti/index.html" class="link-btn" target="_blank" rel="noopener" id="footer-terms-link">Opći uvjeti rezervacije (prijedlog) ↗</a>
             <a href="uvjeti/index.html" class="link-btn" download="vanna-style-opci-uvjeti-rezervacije-prijedlog-2026-12-27.html">Uvjeti — preuzmi kopiju</a>
             <button type="button" class="link-btn" data-open-modal="modal-privacy">Politika privatnosti i kolačići</button>
-            <a href="64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261221_1100.csv" class="link-btn" download>Cjenik (.csv)</a>
+            <a href="64885821404_ZA_SVA_PRODAJNA_MJESTA_USLUGE_001_20261228_1735.csv" class="link-btn" download>Cjenik (.csv)</a>
             <a href="cjenik.csv" class="link-btn" download>/cjenik.csv</a>
             <a href="arhiva/index.html" class="link-btn">Arhiva cjenika</a>
           </div>

@@ -271,7 +271,6 @@ function doPost(e) {
       const startStr = String(body.start || "").trim();
       const durMin = Math.round(Number(body.durationMin || 0));
       const service = String(body.service || "").trim();
-      const lengthOpt = String(body.lengthOption || "Bez doplate").trim();
       const approxPrice = String(body.approxPrice || "").trim();
       const client = String(body.name || "").trim();
       const contact = String(body.contact || "").trim();
@@ -307,27 +306,27 @@ function doPost(e) {
         startDt,
         endDt,
         {
-          description: "ID: " + id + "\nUsluga: " + service + " (" + lengthOpt + ")\nOkvirna cijena: " + approxPrice + "\nKlijent: " + client + "\nKontakt: " + contact + "\nNapomena: " + (note || "-")
+          description: "ID: " + id + "\nUsluga: " + service + "\nOkvirna cijena: " + approxPrice + "\nKlijent: " + client + "\nKontakt: " + contact + "\nNapomena: " + (note || "-")
         }
       );
 
       sh.appendRow([
         id, now, dateStr, startStr, endStr, durMin,
-        service, lengthOpt, approxPrice, client, contact,
+        service, "", approxPrice, client, contact,
         note, "Potvrđeno", ev.getId(), cancelToken
       ]);
 
       MailApp.sendEmail({
         to: CONFIG.OWNER_EMAIL,
         subject: "Nova rezervacija (" + dateStr + " " + startStr + ") — " + client,
-        body: "ID: " + id + "\nDatum: " + dateStr + " (" + startStr + "–" + endStr + ")\nUsluga: " + service + " (" + lengthOpt + ")\nOkvirna cijena: " + approxPrice + "\nKlijent: " + client + " (" + contact + ")\nNapomena: " + (note || "-")
+        body: "ID: " + id + "\nDatum: " + dateStr + " (" + startStr + "–" + endStr + ")\nUsluga: " + service + "\nOkvirna cijena: " + approxPrice + "\nKlijent: " + client + " (" + contact + ")\nNapomena: " + (note || "-")
       });
 
       if (contact.indexOf("@") > 0) {
         MailApp.sendEmail({
           to: contact,
           subject: CONFIG.SALON_NAME + " — Potvrda rezervacije (" + dateStr + " u " + startStr + ")",
-          body: "Poštovani " + client + ",\n\nvaš termin u salonu " + CONFIG.SALON_NAME + " je potvrđen:\n- Datum: " + dateStr + "\n- Vrijeme: " + startStr + "–" + endStr + "\n- Usluga: " + service + " (" + lengthOpt + ")\n- Okvirna cijena: " + approxPrice + "\n- Oznaka za otkazivanje (najkasnije 24 h ranije): " + cancelToken + "\n\nAdresa: Koprivnička 28, Ludbreg | Tel: 042 810 586\n\nSrdačan pozdrav,\n" + CONFIG.SALON_NAME
+          body: "Poštovani " + client + ",\n\nvaš termin u salonu " + CONFIG.SALON_NAME + " je potvrđen:\n- Datum: " + dateStr + "\n- Vrijeme: " + startStr + "–" + endStr + "\n- Usluga: " + service + "\n- Okvirna cijena: " + approxPrice + "\n- Oznaka za otkazivanje (najkasnije 24 h ranije): " + cancelToken + "\n\nAdresa: Koprivnička 28, Ludbreg | Tel: 042 810 586\n\nSrdačan pozdrav,\n" + CONFIG.SALON_NAME
         });
       }
 
