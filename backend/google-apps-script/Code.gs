@@ -264,6 +264,76 @@ function doPost(e) {
       return jsonOut_({ ok: true, id: id });
     }
 
+    if (action === "create_booking") {
+      const sh = ss.getSheetByName(CONFIG.SHEETS.BOOKINGS);
+      if (!sh) return jsonOut_({ ok: false, error: "Tablica Rezervacije nije inicijalizirana." });
+      const dateStr = String(body.date || "").trim();
+      const startStr = String(body.start || "").trim();
+      const durMin = Math.round(Number(body.durationMin || 0));
+      const service = String(body.service || "").trim();
+      const lengthOpt = String(body.lengthOption || "Bez doplate").trim();
+      const approxPrice = String(body.approxPrice || "").trim();
+      const client = String(body.name || "").trim();
+      const contact = String(body.contact || "").trim();
+      const note = String(body.note || "").trim();
+
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr) || !/^\d{2}:\d{2}$/.test(startStr)) {
+        return jsonOut_({ ok: false, error: "Neispravan datum ili vrijeme početka termina." });
+      }
+      if (!Number.isFinite(durMin) || durMin < 15 || durMin > 480) {
+        return jsonOut_({ ok: false, error: "Neispravno trajanje usluge." });
+      }
+      if (!service || !client || !contact) {
+        return jsonOut_({ ok: false, error: "Nedostaju obvezni podaci za rezervaciju." });
+      }
+
+      const startDt = new Date(dateStr + "T" + startStr + ":00");
+      const endDt = new Date(startDt.getTime() + durMin * 60000);
+      if (isNaN(startDt.getTime()) || startDt.getTime() < Date.now() + 2 * 3600000) {
+        return jsonOut_({ ok: false, error: "Termin mora biti najmanje 2 sata u budućnosti." });
+      }
+
+      const cal = CalendarApp.getCalendarById(CONFIG.CALENDAR_ID);
+      const conflicts = cal.getEvents(startDt, endDt);
+      if (conflicts && conflicts.length > 0) {
+        return jsonOut_({ ok: false, error: "Odabrani termin je u međuvremenu zauzet. Molimo odaberite drugi slobodan termin." });
+      }
+
+      const endStr = Utilities.formatDate(endDt, CONFIG.TIMEZONE, "HH:mm");
+      const id = "REZ-" + Date.now();
+      const cancelToken = "OTK-" + Utilities.getUuid().slice(0, 8).toUpperCase();
+      const ev = cal.createEvent(
+        service + " — " + client,
+        startDt,
+        endDt,
+        {
+          description: "ID: " + id + "\nUsluga: " + service + " (" + lengthOpt + ")\nOkvirna cijena: " + approxPrice + "\nKlijent: " + client + "\nKontakt: " + contact + "\nNapomena: " + (note || "-")
+        }
+      );
+
+      sh.appendRow([
+        id, now, dateStr, startStr, endStr, durMin,
+        service, lengthOpt, approxPrice, client, contact,
+        note, "Potvrđeno", ev.getId(), cancelToken
+      ]);
+
+      MailApp.sendEmail({
+        to: CONFIG.OWNER_EMAIL,
+        subject: "Nova rezervacija (" + dateStr + " " + startStr + ") — " + client,
+        body: "ID: " + id + "\nDatum: " + dateStr + " (" + startStr + "–" + endStr + ")\nUsluga: " + service + " (" + lengthOpt + ")\nOkvirna cijena: " + approxPrice + "\nKlijent: " + client + " (" + contact + ")\nNapomena: " + (note || "-")
+      });
+
+      if (contact.indexOf("@") > 0) {
+        MailApp.sendEmail({
+          to: contact,
+          subject: CONFIG.SALON_NAME + " — Potvrda rezervacije (" + dateStr + " u " + startStr + ")",
+          body: "Poštovani " + client + ",\n\nvaš termin u salonu " + CONFIG.SALON_NAME + " je potvrđen:\n- Datum: " + dateStr + "\n- Vrijeme: " + startStr + "–" + endStr + "\n- Usluga: " + service + " (" + lengthOpt + ")\n- Okvirna cijena: " + approxPrice + "\n- Oznaka za otkazivanje (najkasnije 24 h ranije): " + cancelToken + "\n\nAdresa: Koprivnička 28, Ludbreg | Tel: 042 810 586\n\nSrdačan pozdrav,\n" + CONFIG.SALON_NAME
+        });
+      }
+
+      return jsonOut_({ ok: true, id: id, calendarEventId: ev.getId(), cancelToken: cancelToken, end: endStr });
+    }
+
     return jsonOut_({ ok: false, error: "Nepoznata radnja." });
   } finally {
     lock.releaseLock();

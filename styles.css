@@ -2370,10 +2370,10 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 /* Nadogradnja 28. 12. 2026.: Termin po dogovoru + Poklon-bonovi (kod, status, saldo) */
 .hero-hours-note {
   display: inline-block;
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
   font-size: 0.78rem;
-  color: var(--gold);
-  line-height: 1.3;
+  font-weight: 600;
+  color: #5c401c;
 }
 .hours-inquiry-note {
   margin: 0.75rem 0 0;
